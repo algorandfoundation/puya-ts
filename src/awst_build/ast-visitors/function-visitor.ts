@@ -1,12 +1,10 @@
 import ts from 'typescript'
 import { nodeFactory } from '../../awst/node-factory'
 import type * as awst from '../../awst/nodes'
-import type { Block } from '../../awst/nodes'
-import { Goto, ReturnStatement } from '../../awst/nodes'
 import type { SourceLocation } from '../../awst/source-location'
 import { CodeError, InternalError } from '../../errors'
 import { logger } from '../../logger'
-import { codeInvariant, hasFlags, instanceOfAny, invariant } from '../../util'
+import { codeInvariant, hasFlags, invariant } from '../../util'
 import type { Statements } from '../../visitor/syntax-names'
 import { getNodeName } from '../../visitor/syntax-names'
 import type { Visitor } from '../../visitor/visitor'
@@ -397,46 +395,41 @@ export abstract class FunctionVisitor
 
     const subject = requireInstanceBuilder(this.accept(node.expression)).singleEvaluation()
 
-    let defaultCase: Block | null = null
+    let defaultCase: { index: number; clause: ts.DefaultClause } | null = null
 
-    const clauses: awst.Statement[] = []
+    // Force evaluate the subject at least once even if no `case expr:` uses it.
+    const statements: awst.Statement[] = [nodeFactory.expressionStatement({ expr: subject.resolve() })]
     for (const [index, clause] of node.caseBlock.clauses.entries()) {
       const sourceLocation = this.sourceLocation(clause)
 
-      const statements = clause.statements.flatMap((s) => this.accept(s))
-      const isNotLastCase = index + 1 < node.caseBlock.clauses.length
-      const isObviouslyTerminated = instanceOfAny(statements.at(-1), Goto, ReturnStatement)
-      const caseBlock = nodeFactory.block(
-        {
-          sourceLocation,
-        },
-        ctx.caseTarget(index, sourceLocation),
-        statements,
-        ...(isNotLastCase && !isObviouslyTerminated ? [ctx.gotoCase(index + 1, sourceLocation)] : []),
-      )
       if (clause.kind === ts.SyntaxKind.DefaultClause) {
-        defaultCase = caseBlock
+        defaultCase = { index, clause }
       } else {
         const clauseExpr = requireInstanceBuilder(this.accept(clause.expression))
-        clauses.push(
+        statements.push(
           nodeFactory.ifElse({
             condition: subject.compare(clauseExpr, BuilderComparisonOp.eq, clauseExpr.sourceLocation).boolEval(clauseExpr.sourceLocation),
-            ifBranch: caseBlock,
+            ifBranch: nodeFactory.block({ sourceLocation }, ctx.gotoCase(index, sourceLocation)),
             elseBranch: null,
             sourceLocation,
           }),
         )
       }
     }
-    if (defaultCase !== null) clauses.push(defaultCase)
 
-    return nodeFactory.block(
-      {
-        sourceLocation,
-      },
-      ...clauses,
-      ...maybeNodes(ctx.hasBreaks, ctx.breakTarget),
-    )
+    const lastJump =
+      defaultCase === null
+        ? nodeFactory.goto({ sourceLocation, target: this.context.switchLoopCtx.getBreakTarget(undefined, sourceLocation) })
+        : ctx.gotoCase(defaultCase.index, this.sourceLocation(defaultCase.clause))
+    statements.push(nodeFactory.block({ sourceLocation }, lastJump))
+
+    for (const [index, clause] of node.caseBlock.clauses.entries()) {
+      const sourceLocation = this.sourceLocation(clause)
+      const caseStatements = clause.statements.flatMap((s) => this.accept(s))
+      statements.push(ctx.caseTarget(index, sourceLocation), ...caseStatements)
+    }
+
+    return nodeFactory.block({ sourceLocation }, ...statements, ...maybeNodes(ctx.hasBreaks, ctx.breakTarget))
   }
 
   visitLabeledStatement(node: ts.LabeledStatement): awst.Statement | awst.Statement[] {
