@@ -92,4 +92,68 @@ export class DemoContract extends Contract {
         return y * n
     }
   }
+
+  evalTrace = GlobalState<uint64>()
+
+  /**
+   * Appends `id` to `evalTrace` (`trace = trace * 10 + id`) and returns it, so the trace records
+   * which expressions were evaluated and in what order.
+   */
+  private record(id: uint64): uint64 {
+    this.evalTrace.value = this.evalTrace.value * 10 + id
+    return id
+  }
+
+  /**
+   * Case expressions are evaluated in source order, skipping `default`, stopping at the first match.
+   * `default` is only entered after every case expression was evaluated, regardless of its position.
+   * Bodies append 6 (case 1), 7 (case 2), 8 (case 3) and 9 (default) to the trace.
+   */
+  private caseEvaluationOrder(n: uint64): uint64 {
+    this.evalTrace.value = 0
+    switch (n) {
+      case this.record(1):
+        this.evalTrace.value = this.evalTrace.value * 10 + 6
+        break
+      default:
+        this.evalTrace.value = this.evalTrace.value * 10 + 9
+        break
+      case this.record(2):
+        this.evalTrace.value = this.evalTrace.value * 10 + 7
+        break
+      case this.record(3):
+        this.evalTrace.value = this.evalTrace.value * 10 + 8
+        break
+    }
+    return this.evalTrace.value
+  }
+
+  public test_case_evaluation_order() {
+    assert(this.caseEvaluationOrder(1) === 16, 'case before default matches')
+    assert(this.caseEvaluationOrder(2) === 127, 'case after default matches')
+    assert(this.caseEvaluationOrder(3) === 1238, 'last case matches')
+    assert(this.caseEvaluationOrder(4) === 1239, 'all cases are evaluated before default')
+  }
+
+  public test_subject_evaluation() {
+    // The subject is evaluated (once) even when there are no case expressions to compare it against
+    this.evalTrace.value = 0
+    switch (this.record(5)) {
+      default:
+        this.evalTrace.value = this.evalTrace.value * 10 + 9
+    }
+    assert(this.evalTrace.value === 59, 'subject is evaluated with only a default clause')
+
+    // The subject is evaluated once, before any case expression
+    this.evalTrace.value = 0
+    switch (this.record(5)) {
+      case this.record(1):
+        break
+      case this.record(2):
+        break
+      default:
+        this.evalTrace.value = this.evalTrace.value * 10 + 9
+    }
+    assert(this.evalTrace.value === 5129, 'subject is evaluated once, before the case expressions')
+  }
 }
