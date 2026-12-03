@@ -217,14 +217,18 @@ contract ReceivesTxns
   
   receivesAnyTxn(txn: group_transaction): uint64
   {
-    if (($0 = gtxns<TypeEnum>(txn)) == reinterpret_cast<uint64>(3)) {
-      #switch₁ᶜ₀:
-      return (Boolean(($1 = reinterpret_cast<uint64>(gtxns<CreatedAssetID>(txn)))) ? $1 : reinterpret_cast<uint64>(gtxns<ConfigAsset>(txn)))
+    ($0 = gtxns<TypeEnum>(txn))
+    if ($0 == reinterpret_cast<uint64>(3)) {
+      goto #switch₁ᶜ₀
     }
     if ($0 == reinterpret_cast<uint64>(6)) {
-      #switch₁ᶜ₁:
-      return (Boolean(($2 = reinterpret_cast<uint64>(gtxns<CreatedApplicationID>(txn)))) ? $2 : reinterpret_cast<uint64>(gtxns<ApplicationID>(txn)))
+      goto #switch₁ᶜ₁
     }
+    goto #switch₁ᶜ₂
+    #switch₁ᶜ₀:
+    return (Boolean(($1 = reinterpret_cast<uint64>(gtxns<CreatedAssetID>(txn)))) ? $1 : reinterpret_cast<uint64>(gtxns<ConfigAsset>(txn)))
+    #switch₁ᶜ₁:
+    return (Boolean(($2 = reinterpret_cast<uint64>(gtxns<CreatedApplicationID>(txn)))) ? $2 : reinterpret_cast<uint64>(gtxns<ApplicationID>(txn)))
     #switch₁ᶜ₂:
     return 0
   }

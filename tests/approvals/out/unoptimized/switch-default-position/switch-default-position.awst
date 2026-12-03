@@ -1,0 +1,228 @@
+subroutine defaultLast(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₀
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₁
+  }
+  goto #switch₁ᶜ₂
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 1
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 2
+  #switch₁ᶜ₂:
+  t: uint64 = t * 10 + 9
+  return t
+}
+subroutine noDefault(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₀
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₁
+  }
+  goto #switch₁ᵇ
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 1
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 2
+  #switch₁ᵇ:
+  return t
+}
+subroutine onlyDefault(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  goto #switch₁ᶜ₀
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 9
+  return t
+}
+subroutine defaultFirstWithBreaks(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₁
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₂
+  }
+  goto #switch₁ᶜ₀
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 9
+  goto #switch₁ᵇ
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 1
+  goto #switch₁ᵇ
+  #switch₁ᶜ₂:
+  t: uint64 = t * 10 + 2
+  #switch₁ᵇ:
+  return t
+}
+subroutine defaultFirstFallthrough(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₁
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₂
+  }
+  goto #switch₁ᶜ₀
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 9
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 1
+  #switch₁ᶜ₂:
+  t: uint64 = t * 10 + 2
+  return t
+}
+subroutine defaultMiddleWithBreaks(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₀
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₂
+  }
+  goto #switch₁ᶜ₁
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 1
+  goto #switch₁ᵇ
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 9
+  goto #switch₁ᵇ
+  #switch₁ᶜ₂:
+  t: uint64 = t * 10 + 2
+  #switch₁ᵇ:
+  return t
+}
+subroutine defaultMiddleFallthrough(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₀
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₂
+  }
+  goto #switch₁ᶜ₁
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 1
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 9
+  #switch₁ᶜ₂:
+  t: uint64 = t * 10 + 2
+  return t
+}
+subroutine defaultSharedWithEmptyCases(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₀
+  }
+  if (x == 2) {
+    goto #switch₁ᶜ₁
+  }
+  if (x == 3) {
+    goto #switch₁ᶜ₃
+  }
+  goto #switch₁ᶜ₂
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 1
+  goto #switch₁ᵇ
+  #switch₁ᶜ₁:
+  #switch₁ᶜ₂:
+  #switch₁ᶜ₃:
+  t: uint64 = t * 10 + 3
+  #switch₁ᵇ:
+  return t
+}
+subroutine defaultFirstTrailingReturn(x: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₁
+  }
+  goto #switch₁ᶜ₀
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 9
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 1
+  return t
+}
+subroutine defaultFirstTrailingConditionalReturn(x: uint64, y: uint64): uint64
+{
+  t: uint64 = 0
+  x
+  if (x == 1) {
+    goto #switch₁ᶜ₁
+  }
+  goto #switch₁ᶜ₀
+  #switch₁ᶜ₀:
+  t: uint64 = t * 10 + 9
+  goto #switch₁ᵇ
+  #switch₁ᶜ₁:
+  t: uint64 = t * 10 + 1
+  if (y == 0) {
+    return t
+  } else {
+    return t * 10 + 8
+  }
+  #switch₁ᵇ:
+  return t
+}
+contract SwitchDefaultPosition
+{
+  approvalProgram(): bool
+  {
+    assert(tests/approvals/switch-default-position.algo.ts::defaultLast(1) == 129)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultLast(2) == 29)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultLast(3) == 9)
+    assert(tests/approvals/switch-default-position.algo.ts::noDefault(1) == 12)
+    assert(tests/approvals/switch-default-position.algo.ts::noDefault(2) == 2)
+    assert(tests/approvals/switch-default-position.algo.ts::noDefault(3) == 0)
+    assert(tests/approvals/switch-default-position.algo.ts::onlyDefault(1) == 9)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstWithBreaks(1) == 1)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstWithBreaks(2) == 2, comment=last case must not fall into a preceding default)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstWithBreaks(3) == 9)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstFallthrough(1) == 12)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstFallthrough(2) == 2, comment=last case must not fall into a preceding default)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstFallthrough(3) == 912)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleWithBreaks(1) == 1)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleWithBreaks(2) == 2, comment=last case must not fall into a preceding default)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleWithBreaks(3) == 9)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleFallthrough(1) == 192)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleFallthrough(2) == 2, comment=last case must not fall into a preceding default)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultMiddleFallthrough(3) == 92)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultSharedWithEmptyCases(1) == 1)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultSharedWithEmptyCases(2) == 3)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultSharedWithEmptyCases(3) == 3, comment=last case must not fall into a preceding default)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultSharedWithEmptyCases(4) == 3)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingReturn(1) == 1)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingReturn(2) == 91)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingConditionalReturn(1, 0) == 1)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingConditionalReturn(1, 1) == 18)
+    assert(tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingConditionalReturn(2, 0) == 9)
+    return True
+  }
+  
+  clearProgram(): bool
+  {
+    return True
+  }
+  
+}

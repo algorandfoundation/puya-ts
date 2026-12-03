@@ -1,0 +1,1080 @@
+#pragma version 11
+#pragma typetrack false
+
+// tests/approvals/switch-default-position.algo.ts::SwitchDefaultPosition.approvalProgram() -> uint64:
+main:
+    intcblock 1 2 0 10
+    bytecblock ""
+    b main_block@0
+
+main_block@0:
+    // tests/approvals/switch-default-position.algo.ts:149
+    // assert(defaultLast(1) === 129)
+    intc_0 // 1
+    callsub defaultLast
+    pushint 129
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:150
+    // assert(defaultLast(2) === 29)
+    intc_1 // 2
+    callsub defaultLast
+    pushint 29
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:151
+    // assert(defaultLast(3) === 9)
+    pushint 3
+    callsub defaultLast
+    pushint 9
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:153
+    // assert(noDefault(1) === 12)
+    intc_0 // 1
+    callsub noDefault
+    pushint 12
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:154
+    // assert(noDefault(2) === 2)
+    intc_1 // 2
+    callsub noDefault
+    intc_1 // 2
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:155
+    // assert(noDefault(3) === 0)
+    pushint 3
+    callsub noDefault
+    intc_2 // 0
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:157
+    // assert(onlyDefault(1) === 9)
+    intc_0 // 1
+    callsub onlyDefault
+    pushint 9
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:159
+    // assert(defaultFirstWithBreaks(1) === 1)
+    intc_0 // 1
+    callsub defaultFirstWithBreaks
+    intc_0 // 1
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:160
+    // assert(defaultFirstWithBreaks(2) === 2, 'last case must not fall into a preceding default')
+    intc_1 // 2
+    callsub defaultFirstWithBreaks
+    intc_1 // 2
+    ==
+    assert // last case must not fall into a preceding default
+    // tests/approvals/switch-default-position.algo.ts:161
+    // assert(defaultFirstWithBreaks(3) === 9)
+    pushint 3
+    callsub defaultFirstWithBreaks
+    pushint 9
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:163
+    // assert(defaultFirstFallthrough(1) === 12)
+    intc_0 // 1
+    callsub defaultFirstFallthrough
+    pushint 12
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:164
+    // assert(defaultFirstFallthrough(2) === 2, 'last case must not fall into a preceding default')
+    intc_1 // 2
+    callsub defaultFirstFallthrough
+    intc_1 // 2
+    ==
+    assert // last case must not fall into a preceding default
+    // tests/approvals/switch-default-position.algo.ts:165
+    // assert(defaultFirstFallthrough(3) === 912)
+    pushint 3
+    callsub defaultFirstFallthrough
+    pushint 912
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:167
+    // assert(defaultMiddleWithBreaks(1) === 1)
+    intc_0 // 1
+    callsub defaultMiddleWithBreaks
+    intc_0 // 1
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:168
+    // assert(defaultMiddleWithBreaks(2) === 2, 'last case must not fall into a preceding default')
+    intc_1 // 2
+    callsub defaultMiddleWithBreaks
+    intc_1 // 2
+    ==
+    assert // last case must not fall into a preceding default
+    // tests/approvals/switch-default-position.algo.ts:169
+    // assert(defaultMiddleWithBreaks(3) === 9)
+    pushint 3
+    callsub defaultMiddleWithBreaks
+    pushint 9
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:171
+    // assert(defaultMiddleFallthrough(1) === 192)
+    intc_0 // 1
+    callsub defaultMiddleFallthrough
+    pushint 192
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:172
+    // assert(defaultMiddleFallthrough(2) === 2, 'last case must not fall into a preceding default')
+    intc_1 // 2
+    callsub defaultMiddleFallthrough
+    intc_1 // 2
+    ==
+    assert // last case must not fall into a preceding default
+    // tests/approvals/switch-default-position.algo.ts:173
+    // assert(defaultMiddleFallthrough(3) === 92)
+    pushint 3
+    callsub defaultMiddleFallthrough
+    pushint 92
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:175
+    // assert(defaultSharedWithEmptyCases(1) === 1)
+    intc_0 // 1
+    callsub defaultSharedWithEmptyCases
+    intc_0 // 1
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:176
+    // assert(defaultSharedWithEmptyCases(2) === 3)
+    intc_1 // 2
+    callsub defaultSharedWithEmptyCases
+    pushint 3
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:177
+    // assert(defaultSharedWithEmptyCases(3) === 3, 'last case must not fall into a preceding default')
+    pushint 3
+    callsub defaultSharedWithEmptyCases
+    pushint 3
+    ==
+    assert // last case must not fall into a preceding default
+    // tests/approvals/switch-default-position.algo.ts:178
+    // assert(defaultSharedWithEmptyCases(4) === 3)
+    pushint 4
+    callsub defaultSharedWithEmptyCases
+    pushint 3
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:180
+    // assert(defaultFirstTrailingReturn(1) === 1)
+    intc_0 // 1
+    callsub defaultFirstTrailingReturn
+    intc_0 // 1
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:181
+    // assert(defaultFirstTrailingReturn(2) === 91)
+    intc_1 // 2
+    callsub defaultFirstTrailingReturn
+    pushint 91
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:183
+    // assert(defaultFirstTrailingConditionalReturn(1, 0) === 1)
+    intc_0 // 1
+    intc_2 // 0
+    callsub defaultFirstTrailingConditionalReturn
+    intc_0 // 1
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:184
+    // assert(defaultFirstTrailingConditionalReturn(1, 1) === 18)
+    intc_0 // 1
+    intc_0 // 1
+    callsub defaultFirstTrailingConditionalReturn
+    pushint 18
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:185
+    // assert(defaultFirstTrailingConditionalReturn(2, 0) === 9)
+    intc_1 // 2
+    intc_2 // 0
+    callsub defaultFirstTrailingConditionalReturn
+    pushint 9
+    ==
+    assert
+    // tests/approvals/switch-default-position.algo.ts:186
+    // return true
+    intc_0 // 1
+    return
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultLast(x: uint64) -> uint64:
+defaultLast:
+    // tests/approvals/switch-default-position.algo.ts:16
+    // function defaultLast(x: uint64): uint64 {
+    proto 1 1
+    b defaultLast_block@0
+
+defaultLast_block@0:
+    // tests/approvals/switch-default-position.algo.ts:17
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:19
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:19-20
+    // case 1:
+    //   t = t * 10 + 1
+    bz defaultLast_after_if_else@2
+    b defaultLast_if_body@1
+
+defaultLast_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:19-20
+    // case 1:
+    //   t = t * 10 + 1
+    b defaultLast_block@5
+
+defaultLast_block@5:
+    // tests/approvals/switch-default-position.algo.ts:17
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:20
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    b defaultLast_block@6
+
+defaultLast_block@6:
+    // tests/approvals/switch-default-position.algo.ts:22
+    // t = t * 10 + 2
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    frame_bury 0
+    b defaultLast_block@7
+
+defaultLast_block@7:
+    // tests/approvals/switch-default-position.algo.ts:24
+    // t = t * 10 + 9
+    frame_dig 0
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    // tests/approvals/switch-default-position.algo.ts:26
+    // return t
+    uncover 1
+    retsub
+
+defaultLast_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:21
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:21-22
+    // case 2:
+    //   t = t * 10 + 2
+    bz defaultLast_after_if_else@4
+    b defaultLast_if_body@3
+
+defaultLast_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:21-22
+    // case 2:
+    //   t = t * 10 + 2
+    b defaultLast_block@6
+
+defaultLast_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:23-24
+    // default:
+    //   t = t * 10 + 9
+    b defaultLast_block@7
+
+
+// tests/approvals/switch-default-position.algo.ts::noDefault(x: uint64) -> uint64:
+noDefault:
+    // tests/approvals/switch-default-position.algo.ts:29
+    // function noDefault(x: uint64): uint64 {
+    proto 1 1
+    b noDefault_block@0
+
+noDefault_block@0:
+    // tests/approvals/switch-default-position.algo.ts:30
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:32
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:32-33
+    // case 1:
+    //   t = t * 10 + 1
+    bz noDefault_after_if_else@2
+    b noDefault_if_body@1
+
+noDefault_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:32-33
+    // case 1:
+    //   t = t * 10 + 1
+    b noDefault_block@5
+
+noDefault_block@5:
+    // tests/approvals/switch-default-position.algo.ts:30
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:33
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    b noDefault_block@6
+
+noDefault_block@6:
+    // tests/approvals/switch-default-position.algo.ts:35
+    // t = t * 10 + 2
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    frame_bury 0
+    b noDefault_block@7
+
+noDefault_block@7:
+    // tests/approvals/switch-default-position.algo.ts:37
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub
+
+noDefault_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:34
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:34-35
+    // case 2:
+    //   t = t * 10 + 2
+    bz noDefault_after_if_else@4
+    b noDefault_if_body@3
+
+noDefault_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:34-35
+    // case 2:
+    //   t = t * 10 + 2
+    b noDefault_block@6
+
+noDefault_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:31-36
+    // switch (x) {
+    //   case 1:
+    //     t = t * 10 + 1
+    //   case 2:
+    //     t = t * 10 + 2
+    // }
+    b noDefault_block@7
+
+
+// tests/approvals/switch-default-position.algo.ts::onlyDefault(x: uint64) -> uint64:
+onlyDefault:
+    // tests/approvals/switch-default-position.algo.ts:40
+    // function onlyDefault(x: uint64): uint64 {
+    proto 1 1
+    b onlyDefault_block@0
+
+onlyDefault_block@0:
+    // tests/approvals/switch-default-position.algo.ts:43-44
+    // default:
+    //   t = t * 10 + 9
+    b onlyDefault_block@1
+
+onlyDefault_block@1:
+    // tests/approvals/switch-default-position.algo.ts:41
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:44
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    // tests/approvals/switch-default-position.algo.ts:46
+    // return t
+    retsub
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultFirstWithBreaks(x: uint64) -> uint64:
+defaultFirstWithBreaks:
+    // tests/approvals/switch-default-position.algo.ts:49
+    // function defaultFirstWithBreaks(x: uint64): uint64 {
+    proto 1 1
+    bytec_0 // ""
+    b defaultFirstWithBreaks_block@0
+
+defaultFirstWithBreaks_block@0:
+    // tests/approvals/switch-default-position.algo.ts:55
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:55-57
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    bz defaultFirstWithBreaks_after_if_else@2
+    b defaultFirstWithBreaks_if_body@1
+
+defaultFirstWithBreaks_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:55-57
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    b defaultFirstWithBreaks_block@6
+
+defaultFirstWithBreaks_block@6:
+    // tests/approvals/switch-default-position.algo.ts:50
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:56
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:57
+    // break
+    b defaultFirstWithBreaks_block@8
+
+defaultFirstWithBreaks_block@8:
+    // tests/approvals/switch-default-position.algo.ts:61
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub
+
+defaultFirstWithBreaks_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:58
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:58-59
+    // case 2:
+    //   t = t * 10 + 2
+    bz defaultFirstWithBreaks_after_if_else@4
+    b defaultFirstWithBreaks_if_body@3
+
+defaultFirstWithBreaks_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:58-59
+    // case 2:
+    //   t = t * 10 + 2
+    b defaultFirstWithBreaks_block@7
+
+defaultFirstWithBreaks_block@7:
+    // tests/approvals/switch-default-position.algo.ts:50
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:59
+    // t = t * 10 + 2
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    frame_bury 0
+    b defaultFirstWithBreaks_block@8
+
+defaultFirstWithBreaks_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:52-54
+    // default:
+    //   t = t * 10 + 9
+    //   break
+    b defaultFirstWithBreaks_block@5
+
+defaultFirstWithBreaks_block@5:
+    // tests/approvals/switch-default-position.algo.ts:50
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:53
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:54
+    // break
+    b defaultFirstWithBreaks_block@8
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultFirstFallthrough(x: uint64) -> uint64:
+defaultFirstFallthrough:
+    // tests/approvals/switch-default-position.algo.ts:64
+    // function defaultFirstFallthrough(x: uint64): uint64 {
+    proto 1 1
+    b defaultFirstFallthrough_block@0
+
+defaultFirstFallthrough_block@0:
+    // tests/approvals/switch-default-position.algo.ts:65
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:69
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:69-70
+    // case 1:
+    //   t = t * 10 + 1
+    bz defaultFirstFallthrough_after_if_else@2
+    b defaultFirstFallthrough_if_body@1
+
+defaultFirstFallthrough_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:69-70
+    // case 1:
+    //   t = t * 10 + 1
+    b defaultFirstFallthrough_block@6
+
+defaultFirstFallthrough_block@6:
+    // tests/approvals/switch-default-position.algo.ts:70
+    // t = t * 10 + 1
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    b defaultFirstFallthrough_block@7
+
+defaultFirstFallthrough_block@7:
+    // tests/approvals/switch-default-position.algo.ts:72
+    // t = t * 10 + 2
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    // tests/approvals/switch-default-position.algo.ts:74
+    // return t
+    uncover 1
+    retsub
+
+defaultFirstFallthrough_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:71
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:71-72
+    // case 2:
+    //   t = t * 10 + 2
+    bz defaultFirstFallthrough_after_if_else@4
+    b defaultFirstFallthrough_if_body@3
+
+defaultFirstFallthrough_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:71-72
+    // case 2:
+    //   t = t * 10 + 2
+    b defaultFirstFallthrough_block@7
+
+defaultFirstFallthrough_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:67-68
+    // default:
+    //   t = t * 10 + 9
+    b defaultFirstFallthrough_block@5
+
+defaultFirstFallthrough_block@5:
+    // tests/approvals/switch-default-position.algo.ts:65
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:68
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    b defaultFirstFallthrough_block@6
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultMiddleWithBreaks(x: uint64) -> uint64:
+defaultMiddleWithBreaks:
+    // tests/approvals/switch-default-position.algo.ts:77
+    // function defaultMiddleWithBreaks(x: uint64): uint64 {
+    proto 1 1
+    bytec_0 // ""
+    b defaultMiddleWithBreaks_block@0
+
+defaultMiddleWithBreaks_block@0:
+    // tests/approvals/switch-default-position.algo.ts:80
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:80-82
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    bz defaultMiddleWithBreaks_after_if_else@2
+    b defaultMiddleWithBreaks_if_body@1
+
+defaultMiddleWithBreaks_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:80-82
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    b defaultMiddleWithBreaks_block@5
+
+defaultMiddleWithBreaks_block@5:
+    // tests/approvals/switch-default-position.algo.ts:78
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:81
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:82
+    // break
+    b defaultMiddleWithBreaks_block@8
+
+defaultMiddleWithBreaks_block@8:
+    // tests/approvals/switch-default-position.algo.ts:89
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub
+
+defaultMiddleWithBreaks_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:86
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:86-87
+    // case 2:
+    //   t = t * 10 + 2
+    bz defaultMiddleWithBreaks_after_if_else@4
+    b defaultMiddleWithBreaks_if_body@3
+
+defaultMiddleWithBreaks_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:86-87
+    // case 2:
+    //   t = t * 10 + 2
+    b defaultMiddleWithBreaks_block@7
+
+defaultMiddleWithBreaks_block@7:
+    // tests/approvals/switch-default-position.algo.ts:78
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:87
+    // t = t * 10 + 2
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    frame_bury 0
+    b defaultMiddleWithBreaks_block@8
+
+defaultMiddleWithBreaks_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:83-85
+    // default:
+    //   t = t * 10 + 9
+    //   break
+    b defaultMiddleWithBreaks_block@6
+
+defaultMiddleWithBreaks_block@6:
+    // tests/approvals/switch-default-position.algo.ts:78
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:84
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:85
+    // break
+    b defaultMiddleWithBreaks_block@8
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultMiddleFallthrough(x: uint64) -> uint64:
+defaultMiddleFallthrough:
+    // tests/approvals/switch-default-position.algo.ts:92
+    // function defaultMiddleFallthrough(x: uint64): uint64 {
+    proto 1 1
+    b defaultMiddleFallthrough_block@0
+
+defaultMiddleFallthrough_block@0:
+    // tests/approvals/switch-default-position.algo.ts:93
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:95
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:95-96
+    // case 1:
+    //   t = t * 10 + 1
+    bz defaultMiddleFallthrough_after_if_else@2
+    b defaultMiddleFallthrough_if_body@1
+
+defaultMiddleFallthrough_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:95-96
+    // case 1:
+    //   t = t * 10 + 1
+    b defaultMiddleFallthrough_block@5
+
+defaultMiddleFallthrough_block@5:
+    // tests/approvals/switch-default-position.algo.ts:93
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:96
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    b defaultMiddleFallthrough_block@6
+
+defaultMiddleFallthrough_block@6:
+    // tests/approvals/switch-default-position.algo.ts:98
+    // t = t * 10 + 9
+    frame_dig 0
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    b defaultMiddleFallthrough_block@7
+
+defaultMiddleFallthrough_block@7:
+    // tests/approvals/switch-default-position.algo.ts:100
+    // t = t * 10 + 2
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_1 // 2
+    +
+    // tests/approvals/switch-default-position.algo.ts:102
+    // return t
+    uncover 1
+    retsub
+
+defaultMiddleFallthrough_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:99
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    // tests/approvals/switch-default-position.algo.ts:99-100
+    // case 2:
+    //   t = t * 10 + 2
+    bz defaultMiddleFallthrough_after_if_else@4
+    b defaultMiddleFallthrough_if_body@3
+
+defaultMiddleFallthrough_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:99-100
+    // case 2:
+    //   t = t * 10 + 2
+    b defaultMiddleFallthrough_block@7
+
+defaultMiddleFallthrough_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:97-98
+    // default:
+    //   t = t * 10 + 9
+    b defaultMiddleFallthrough_block@6
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultSharedWithEmptyCases(x: uint64) -> uint64:
+defaultSharedWithEmptyCases:
+    // tests/approvals/switch-default-position.algo.ts:105
+    // function defaultSharedWithEmptyCases(x: uint64): uint64 {
+    proto 1 1
+    bytec_0 // ""
+    b defaultSharedWithEmptyCases_block@0
+
+defaultSharedWithEmptyCases_block@0:
+    // tests/approvals/switch-default-position.algo.ts:108
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:108-110
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    bz defaultSharedWithEmptyCases_after_if_else@2
+    b defaultSharedWithEmptyCases_if_body@1
+
+defaultSharedWithEmptyCases_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:108-110
+    // case 1:
+    //   t = t * 10 + 1
+    //   break
+    b defaultSharedWithEmptyCases_block@7
+
+defaultSharedWithEmptyCases_block@7:
+    // tests/approvals/switch-default-position.algo.ts:106
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:109
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:110
+    // break
+    b defaultSharedWithEmptyCases_block@11
+
+defaultSharedWithEmptyCases_block@11:
+    // tests/approvals/switch-default-position.algo.ts:116
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub
+
+defaultSharedWithEmptyCases_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:111
+    // case 2:
+    frame_dig -1
+    intc_1 // 2
+    ==
+    bz defaultSharedWithEmptyCases_after_if_else@4
+    b defaultSharedWithEmptyCases_if_body@3
+
+defaultSharedWithEmptyCases_if_body@3:
+    // tests/approvals/switch-default-position.algo.ts:111
+    // case 2:
+    b defaultSharedWithEmptyCases_block@8
+
+defaultSharedWithEmptyCases_block@8:
+    b defaultSharedWithEmptyCases_block@9
+
+defaultSharedWithEmptyCases_block@9:
+    b defaultSharedWithEmptyCases_block@10
+
+defaultSharedWithEmptyCases_block@10:
+    // tests/approvals/switch-default-position.algo.ts:106
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:114
+    // t = t * 10 + 3
+    intc_3 // 10
+    *
+    pushint 3
+    +
+    frame_bury 0
+    b defaultSharedWithEmptyCases_block@11
+
+defaultSharedWithEmptyCases_after_if_else@4:
+    // tests/approvals/switch-default-position.algo.ts:113
+    // case 3:
+    frame_dig -1
+    pushint 3
+    ==
+    // tests/approvals/switch-default-position.algo.ts:113-114
+    // case 3:
+    //   t = t * 10 + 3
+    bz defaultSharedWithEmptyCases_after_if_else@6
+    b defaultSharedWithEmptyCases_if_body@5
+
+defaultSharedWithEmptyCases_if_body@5:
+    // tests/approvals/switch-default-position.algo.ts:113-114
+    // case 3:
+    //   t = t * 10 + 3
+    b defaultSharedWithEmptyCases_block@10
+
+defaultSharedWithEmptyCases_after_if_else@6:
+    // tests/approvals/switch-default-position.algo.ts:112
+    // default:
+    b defaultSharedWithEmptyCases_block@9
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingReturn(x: uint64) -> uint64:
+defaultFirstTrailingReturn:
+    // tests/approvals/switch-default-position.algo.ts:119
+    // function defaultFirstTrailingReturn(x: uint64): uint64 {
+    proto 1 1
+    b defaultFirstTrailingReturn_block@0
+
+defaultFirstTrailingReturn_block@0:
+    // tests/approvals/switch-default-position.algo.ts:120
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:124
+    // case 1:
+    frame_dig -1
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:124-126
+    // case 1:
+    //   t = t * 10 + 1
+    //   return t
+    bz defaultFirstTrailingReturn_after_if_else@2
+    b defaultFirstTrailingReturn_if_body@1
+
+defaultFirstTrailingReturn_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:124-126
+    // case 1:
+    //   t = t * 10 + 1
+    //   return t
+    b defaultFirstTrailingReturn_block@4
+
+defaultFirstTrailingReturn_block@4:
+    // tests/approvals/switch-default-position.algo.ts:125
+    // t = t * 10 + 1
+    frame_dig 0
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    // tests/approvals/switch-default-position.algo.ts:126
+    // return t
+    uncover 1
+    retsub
+
+defaultFirstTrailingReturn_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:122-123
+    // default:
+    //   t = t * 10 + 9
+    b defaultFirstTrailingReturn_block@3
+
+defaultFirstTrailingReturn_block@3:
+    // tests/approvals/switch-default-position.algo.ts:120
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:123
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    b defaultFirstTrailingReturn_block@4
+
+
+// tests/approvals/switch-default-position.algo.ts::defaultFirstTrailingConditionalReturn(x: uint64, y: uint64) -> uint64:
+defaultFirstTrailingConditionalReturn:
+    // tests/approvals/switch-default-position.algo.ts:130
+    // function defaultFirstTrailingConditionalReturn(x: uint64, y: uint64): uint64 {
+    proto 2 1
+    bytec_0 // ""
+    b defaultFirstTrailingConditionalReturn_block@0
+
+defaultFirstTrailingConditionalReturn_block@0:
+    // tests/approvals/switch-default-position.algo.ts:136
+    // case 1:
+    frame_dig -2
+    intc_0 // 1
+    ==
+    // tests/approvals/switch-default-position.algo.ts:136-142
+    // case 1:
+    //   t = t * 10 + 1
+    //   if (y === 0) {
+    //     return t
+    //   } else {
+    //     return t * 10 + 8
+    //   }
+    bz defaultFirstTrailingConditionalReturn_after_if_else@2
+    b defaultFirstTrailingConditionalReturn_if_body@1
+
+defaultFirstTrailingConditionalReturn_if_body@1:
+    // tests/approvals/switch-default-position.algo.ts:136-142
+    // case 1:
+    //   t = t * 10 + 1
+    //   if (y === 0) {
+    //     return t
+    //   } else {
+    //     return t * 10 + 8
+    //   }
+    b defaultFirstTrailingConditionalReturn_block@4
+
+defaultFirstTrailingConditionalReturn_block@4:
+    // tests/approvals/switch-default-position.algo.ts:131
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:137
+    // t = t * 10 + 1
+    intc_3 // 10
+    *
+    intc_0 // 1
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:138
+    // if (y === 0) {
+    frame_dig -1
+    intc_2 // 0
+    ==
+    bz defaultFirstTrailingConditionalReturn_else_body@6
+    b defaultFirstTrailingConditionalReturn_if_body@5
+
+defaultFirstTrailingConditionalReturn_if_body@5:
+    // tests/approvals/switch-default-position.algo.ts:139
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub
+
+defaultFirstTrailingConditionalReturn_else_body@6:
+    // tests/approvals/switch-default-position.algo.ts:141
+    // return t * 10 + 8
+    frame_dig 0
+    intc_3 // 10
+    *
+    pushint 8
+    +
+    uncover 1
+    retsub
+
+defaultFirstTrailingConditionalReturn_after_if_else@2:
+    // tests/approvals/switch-default-position.algo.ts:133-135
+    // default:
+    //   t = t * 10 + 9
+    //   break
+    b defaultFirstTrailingConditionalReturn_block@3
+
+defaultFirstTrailingConditionalReturn_block@3:
+    // tests/approvals/switch-default-position.algo.ts:131
+    // let t: uint64 = 0
+    intc_2 // 0
+    // tests/approvals/switch-default-position.algo.ts:134
+    // t = t * 10 + 9
+    intc_3 // 10
+    *
+    pushint 9
+    +
+    frame_bury 0
+    // tests/approvals/switch-default-position.algo.ts:135
+    // break
+    b defaultFirstTrailingConditionalReturn_block@7
+
+defaultFirstTrailingConditionalReturn_block@7:
+    // tests/approvals/switch-default-position.algo.ts:144
+    // return t
+    frame_dig 0
+    uncover 1
+    retsub

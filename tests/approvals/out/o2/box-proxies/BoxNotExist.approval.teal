@@ -7,7 +7,7 @@ main:
     // tests/approvals/box-proxies.algo.ts:124
     // if (Txn.applicationId.id !== 0) {
     txn ApplicationID
-    bz main_after_if_else@11
+    bz main_after_if_else@12
     // tests/approvals/box-proxies.algo.ts:125
     // switch (Txn.applicationArgs(0).toString()) {
     txna ApplicationArgs 0
@@ -19,7 +19,7 @@ main:
     // tests/approvals/box-proxies.algo.ts:126-127
     // case 'box':
     //   return Box<boolean>({ key: 'abc' }).value
-    bz main_after_if_else@4
+    bz main_after_if_else@3
     // tests/approvals/box-proxies.algo.ts:127
     // return Box<boolean>({ key: 'abc' }).value
     bytec_0 // "abc"
@@ -28,7 +28,7 @@ main:
     btoi
     return
 
-main_after_if_else@4:
+main_after_if_else@3:
     // tests/approvals/box-proxies.algo.ts:128
     // case 'boxmap':
     dup
@@ -37,7 +37,7 @@ main_after_if_else@4:
     // tests/approvals/box-proxies.algo.ts:128-129
     // case 'boxmap':
     //   return BoxMap<string, boolean>({ keyPrefix: 'a' })('bc').value
-    bz main_after_if_else@7
+    bz main_after_if_else@5
     // tests/approvals/box-proxies.algo.ts:129
     // return BoxMap<string, boolean>({ keyPrefix: 'a' })('bc').value
     bytec_0 // "abc"
@@ -46,7 +46,7 @@ main_after_if_else@4:
     btoi
     return
 
-main_after_if_else@7:
+main_after_if_else@5:
     // tests/approvals/box-proxies.algo.ts:130
     // case 'createbox':
     pushbytes "createbox"
@@ -55,7 +55,7 @@ main_after_if_else@7:
     // case 'createbox':
     //   Box<boolean>({ key: 'abc' }).value = true
     //   return true
-    bz main_after_if_else@11
+    bz main_after_if_else@12
     // tests/approvals/box-proxies.algo.ts:131
     // Box<boolean>({ key: 'abc' }).value = true
     pushint 1
@@ -68,7 +68,7 @@ main_after_if_else@7:
     pushint 1
     return
 
-main_after_if_else@11:
+main_after_if_else@12:
     // tests/approvals/box-proxies.algo.ts:135
     // return true
     pushint 1

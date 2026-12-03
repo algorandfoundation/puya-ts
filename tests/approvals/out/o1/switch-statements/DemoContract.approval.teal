@@ -3,23 +3,23 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 1 3 2 4
-    bytecblock "evalCount" "hmmm" 0xff base64(ZHNmc2Rmc2Q=) base32(ONSGMZ3OMJTGOZDGMRSGM)
+    intcblock 1 0 10 2
+    bytecblock "evalTrace" "evalCount" "hmmm" 0xff base64(ZHNmc2Rmc2Q=) base32(ONSGMZ3OMJTGOZDGMRSGM)
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn NumAppArgs
-    bz main___algots__.defaultCreate@10
+    bz main___algots__.defaultCreate@12
     txn OnCompletion
     !
     assert
     txn ApplicationID
     assert
-    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64"
+    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab 0xe05a66e8 0xd5ce502d // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64", method "test_case_evaluation_order()void", method "test_subject_evaluation()void"
     txna ApplicationArgs 0
-    match run test_side_effects test_non_trivial_termination_of_clause
+    match run test_side_effects test_non_trivial_termination_of_clause test_case_evaluation_order test_subject_evaluation
     err
 
-main___algots__.defaultCreate@10:
+main___algots__.defaultCreate@12:
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn OnCompletion
@@ -36,28 +36,28 @@ run:
     // assert(this.test_uint64(1) === 3)
     intc_0 // 1
     callsub test_uint64
-    intc_1 // 3
+    pushint 3
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:7
     // assert(this.test_uint64(2) === 3)
-    intc_2 // 2
+    intc_3 // 2
     callsub test_uint64
-    intc_1 // 3
+    pushint 3
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:8
     // assert(this.test_uint64(3) === 1)
-    intc_1 // 3
+    pushint 3
     callsub test_uint64
     intc_0 // 1
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:9
     // assert(this.test_uint64(4) === 3)
-    intc_3 // 4
+    pushint 4
     callsub test_uint64
-    intc_1 // 3
+    pushint 3
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:11
@@ -69,21 +69,21 @@ run:
     assert
     // tests/approvals/switch-statements.algo.ts:12
     // assert(this.test_break(2) === 12)
-    intc_2 // 2
+    intc_3 // 2
     callsub test_break
     pushint 12
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:13
     // assert(this.test_break(3) === 10)
-    intc_1 // 3
+    pushint 3
     callsub test_break
-    pushint 10
+    intc_2 // 10
     ==
     assert
     // tests/approvals/switch-statements.algo.ts:14
     // assert(this.test_break(4) === 14)
-    intc_3 // 4
+    pushint 4
     callsub test_break
     pushint 14
     ==
@@ -97,22 +97,22 @@ run:
     assert
     // tests/approvals/switch-statements.algo.ts:17
     // assert(this.test_bytes(Bytes('hmmm')))
-    bytec_1 // "hmmm"
+    bytec_2 // "hmmm"
     callsub test_bytes
     assert
     // tests/approvals/switch-statements.algo.ts:18
     // assert(this.test_bytes(Bytes.fromHex('ff')))
-    bytec_2 // 0xff
+    bytec_3 // 0xff
     callsub test_bytes
     assert
     // tests/approvals/switch-statements.algo.ts:19
     // assert(this.test_bytes(Bytes.fromBase64('ZHNmc2Rmc2Q=')))
-    bytec_3 // base64(ZHNmc2Rmc2Q=)
+    bytec 4 // base64(ZHNmc2Rmc2Q=)
     callsub test_bytes
     assert
     // tests/approvals/switch-statements.algo.ts:20
     // assert(this.test_bytes(Bytes.fromBase32('ONSGMZ3OMJTGOZDGMRSGM===')))
-    bytec 4 // base32(ONSGMZ3OMJTGOZDGMRSGM)
+    bytec 5 // base32(ONSGMZ3OMJTGOZDGMRSGM)
     callsub test_bytes
     assert
     // tests/approvals/switch-statements.algo.ts:21
@@ -141,10 +141,10 @@ test_side_effects:
     dup
     // tests/approvals/switch-statements.algo.ts:61
     // evalCount = GlobalState<uint64>()
-    bytec_0 // "evalCount"
+    bytec_1 // "evalCount"
     // tests/approvals/switch-statements.algo.ts:69
     // this.evalCount.value = 0
-    pushint 0
+    intc_1 // 0
     app_global_put
     // tests/approvals/switch-statements.algo.ts:72
     // case this.increaseEvalAndReturn(n - 1):
@@ -177,15 +177,15 @@ test_side_effects:
 test_side_effects_block@11:
     // tests/approvals/switch-statements.algo.ts:80
     // assert(this.evalCount.value === 2, 'Only two functions should be evaluated')
-    pushint 0
+    intc_1 // 0
     // tests/approvals/switch-statements.algo.ts:61
     // evalCount = GlobalState<uint64>()
-    bytec_0 // "evalCount"
+    bytec_1 // "evalCount"
     // tests/approvals/switch-statements.algo.ts:80
     // assert(this.evalCount.value === 2, 'Only two functions should be evaluated')
     app_global_get_ex
     assert // check GlobalState exists
-    intc_2 // 2
+    intc_3 // 2
     ==
     assert // Only two functions should be evaluated
     // tests/approvals/switch-statements.algo.ts:68
@@ -225,13 +225,13 @@ test_non_trivial_termination_of_clause:
     //   } else {
     //     return n
     //   }
-    bz test_non_trivial_termination_of_clause_after_if_else@6
+    bz test_non_trivial_termination_of_clause_after_if_else@3
     // tests/approvals/switch-statements.algo.ts:86
     // if (y % 2 === 0) {
     dup
-    intc_2 // 2
+    intc_3 // 2
     %
-    bnz test_non_trivial_termination_of_clause_else_body@5
+    bnz test_non_trivial_termination_of_clause_else_body@6
     bury 1
 
 test_non_trivial_termination_of_clause_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@8:
@@ -245,19 +245,161 @@ test_non_trivial_termination_of_clause_after_inlined_tests/approvals/switch-stat
     intc_0 // 1
     return
 
-test_non_trivial_termination_of_clause_else_body@5:
+test_non_trivial_termination_of_clause_else_body@6:
     pop
     // tests/approvals/switch-statements.algo.ts:83
     // public test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64 {
     b test_non_trivial_termination_of_clause_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@8
 
-test_non_trivial_termination_of_clause_after_if_else@6:
+test_non_trivial_termination_of_clause_after_if_else@3:
     // tests/approvals/switch-statements.algo.ts:92
     // return y * n
     *
     // tests/approvals/switch-statements.algo.ts:83
     // public test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64 {
     b test_non_trivial_termination_of_clause_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@8
+
+
+// tests/approvals/switch-statements.algo.ts::DemoContract.test_case_evaluation_order[routing]() -> void:
+test_case_evaluation_order:
+    // tests/approvals/switch-statements.algo.ts:132
+    // assert(this.caseEvaluationOrder(1) === 16, 'case before default matches')
+    intc_0 // 1
+    callsub caseEvaluationOrder
+    pushint 16
+    ==
+    assert // case before default matches
+    // tests/approvals/switch-statements.algo.ts:133
+    // assert(this.caseEvaluationOrder(2) === 127, 'case after default matches')
+    intc_3 // 2
+    callsub caseEvaluationOrder
+    pushint 127
+    ==
+    assert // case after default matches
+    // tests/approvals/switch-statements.algo.ts:134
+    // assert(this.caseEvaluationOrder(3) === 1238, 'last case matches')
+    pushint 3
+    callsub caseEvaluationOrder
+    pushint 1238
+    ==
+    assert // last case matches
+    // tests/approvals/switch-statements.algo.ts:135
+    // assert(this.caseEvaluationOrder(4) === 1239, 'all cases are evaluated before default')
+    pushint 4
+    callsub caseEvaluationOrder
+    pushint 1239
+    ==
+    assert // all cases are evaluated before default
+    // tests/approvals/switch-statements.algo.ts:131
+    // public test_case_evaluation_order() {
+    intc_0 // 1
+    return
+
+
+// tests/approvals/switch-statements.algo.ts::DemoContract.test_subject_evaluation[routing]() -> void:
+test_subject_evaluation:
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:140
+    // this.evalTrace.value = 0
+    intc_1 // 0
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:141
+    // switch (this.record(5)) {
+    pushint 5
+    callsub record
+    pop
+    // tests/approvals/switch-statements.algo.ts:143
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:143
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 9
+    +
+    // tests/approvals/switch-statements.algo.ts:145
+    // assert(this.evalTrace.value === 59, 'subject is evaluated with only a default clause')
+    pushint 59
+    ==
+    assert // subject is evaluated with only a default clause
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:148
+    // this.evalTrace.value = 0
+    intc_1 // 0
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:149
+    // switch (this.record(5)) {
+    pushint 5
+    callsub record
+    dup
+    // tests/approvals/switch-statements.algo.ts:150
+    // case this.record(1):
+    intc_0 // 1
+    callsub record
+    ==
+    // tests/approvals/switch-statements.algo.ts:150-151
+    // case this.record(1):
+    //   break
+    bnz test_subject_evaluation_block@11
+    // tests/approvals/switch-statements.algo.ts:152
+    // case this.record(2):
+    intc_3 // 2
+    callsub record
+    dig 1
+    ==
+    // tests/approvals/switch-statements.algo.ts:152-153
+    // case this.record(2):
+    //   break
+    bnz test_subject_evaluation_block@11
+    // tests/approvals/switch-statements.algo.ts:155
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:155
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 9
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:155
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    swap
+    app_global_put
+
+test_subject_evaluation_block@11:
+    // tests/approvals/switch-statements.algo.ts:157
+    // assert(this.evalTrace.value === 5129, 'subject is evaluated once, before the case expressions')
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:157
+    // assert(this.evalTrace.value === 5129, 'subject is evaluated once, before the case expressions')
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushint 5129
+    ==
+    assert // subject is evaluated once, before the case expressions
+    // tests/approvals/switch-statements.algo.ts:138
+    // public test_subject_evaluation() {
+    intc_0 // 1
+    return
 
 
 // tests/approvals/switch-statements.algo.ts::DemoContract.test_uint64(x: uint64) -> uint64:
@@ -270,33 +412,31 @@ test_uint64:
     frame_dig -1
     intc_0 // 1
     ==
-    bnz test_uint64_block@8
+    bnz test_uint64_block@9
     // tests/approvals/switch-statements.algo.ts:27
     // case 2:
     frame_dig -1
-    intc_2 // 2
+    intc_3 // 2
     ==
-    bnz test_uint64_block@8
+    bnz test_uint64_block@9
     // tests/approvals/switch-statements.algo.ts:28
     // case Uint64(4):
     frame_dig -1
-    intc_3 // 4
+    pushint 4
     ==
     // tests/approvals/switch-statements.algo.ts:28-29
     // case Uint64(4):
     //   return 3
-    bz test_uint64_after_if_else@9
-
-test_uint64_block@8:
-    // tests/approvals/switch-statements.algo.ts:29
-    // return 3
-    intc_1 // 3
-    retsub
-
-test_uint64_after_if_else@9:
+    bnz test_uint64_block@9
     // tests/approvals/switch-statements.algo.ts:31
     // return 1
     intc_0 // 1
+    retsub
+
+test_uint64_block@9:
+    // tests/approvals/switch-statements.algo.ts:29
+    // return 3
+    pushint 3
     retsub
 
 
@@ -307,48 +447,29 @@ test_break:
     proto 1 1
     // tests/approvals/switch-statements.algo.ts:37
     // let i: uint64 = 10
-    pushint 10
+    intc_2 // 10
     // tests/approvals/switch-statements.algo.ts:39
     // case 1:
     frame_dig -1
     intc_0 // 1
     ==
-    bnz test_break_block@8
+    bnz test_break_block@11
     // tests/approvals/switch-statements.algo.ts:40
     // case 2:
     frame_dig -1
-    intc_2 // 2
+    intc_3 // 2
     ==
-    bnz test_break_block@8
+    bnz test_break_block@11
     // tests/approvals/switch-statements.algo.ts:41
     // case Uint64(4):
     frame_dig -1
-    intc_3 // 4
+    pushint 4
     ==
     // tests/approvals/switch-statements.algo.ts:41-43
     // case Uint64(4):
     //   i += x
     //   break
-    bz test_break_after_if_else@9
-
-test_break_block@8:
-    // tests/approvals/switch-statements.algo.ts:37
-    // let i: uint64 = 10
-    pushint 10
-    // tests/approvals/switch-statements.algo.ts:42
-    // i += x
-    frame_dig -1
-    +
-    frame_bury 0
-
-test_break_block@13:
-    // tests/approvals/switch-statements.algo.ts:47
-    // return i
-    frame_dig 0
-    swap
-    retsub
-
-test_break_after_if_else@9:
+    bnz test_break_block@11
     // tests/approvals/switch-statements.algo.ts:44
     // case 5:
     frame_dig -1
@@ -360,12 +481,31 @@ test_break_after_if_else@9:
     bz test_break_block@13
     // tests/approvals/switch-statements.algo.ts:37
     // let i: uint64 = 10
-    pushint 10
+    intc_2 // 10
     // tests/approvals/switch-statements.algo.ts:45
     // i *= x
     frame_dig -1
     *
     frame_bury 0
+
+test_break_block@13:
+    // tests/approvals/switch-statements.algo.ts:47
+    // return i
+    frame_dig 0
+    swap
+    retsub
+
+test_break_block@11:
+    // tests/approvals/switch-statements.algo.ts:37
+    // let i: uint64 = 10
+    intc_2 // 10
+    // tests/approvals/switch-statements.algo.ts:42
+    // i += x
+    frame_dig -1
+    +
+    frame_bury 0
+    // tests/approvals/switch-statements.algo.ts:43
+    // break
     b test_break_block@13
 
 
@@ -377,41 +517,39 @@ test_bytes:
     // tests/approvals/switch-statements.algo.ts:52
     // case Bytes('hmmm'):
     frame_dig -1
-    bytec_1 // "hmmm"
+    bytec_2 // "hmmm"
     ==
-    bnz test_bytes_block@11
+    bnz test_bytes_block@12
     // tests/approvals/switch-statements.algo.ts:53
     // case Bytes.fromHex('Ff'):
     frame_dig -1
-    bytec_2 // 0xff
+    bytec_3 // 0xff
     ==
-    bnz test_bytes_block@11
+    bnz test_bytes_block@12
     // tests/approvals/switch-statements.algo.ts:54
     // case Bytes.fromBase64('ZHNmc2Rmc2Q='):
     frame_dig -1
-    bytec_3 // base64(ZHNmc2Rmc2Q=)
+    bytec 4 // base64(ZHNmc2Rmc2Q=)
     ==
-    bnz test_bytes_block@11
+    bnz test_bytes_block@12
     // tests/approvals/switch-statements.algo.ts:55
     // case Bytes.fromBase32('ONSGMZ3OMJTGOZDGMRSGM==='):
     frame_dig -1
-    bytec 4 // base32(ONSGMZ3OMJTGOZDGMRSGM)
+    bytec 5 // base32(ONSGMZ3OMJTGOZDGMRSGM)
     ==
     // tests/approvals/switch-statements.algo.ts:55-56
     // case Bytes.fromBase32('ONSGMZ3OMJTGOZDGMRSGM==='):
     //   return true
-    bz test_bytes_after_if_else@12
+    bnz test_bytes_block@12
+    // tests/approvals/switch-statements.algo.ts:58
+    // return false
+    intc_1 // 0
+    retsub
 
-test_bytes_block@11:
+test_bytes_block@12:
     // tests/approvals/switch-statements.algo.ts:56
     // return true
     intc_0 // 1
-    retsub
-
-test_bytes_after_if_else@12:
-    // tests/approvals/switch-statements.algo.ts:58
-    // return false
-    pushint 0
     retsub
 
 
@@ -422,10 +560,10 @@ increaseEvalAndReturn:
     proto 1 1
     // tests/approvals/switch-statements.algo.ts:64
     // this.evalCount.value++
-    pushint 0
+    intc_1 // 0
     // tests/approvals/switch-statements.algo.ts:61
     // evalCount = GlobalState<uint64>()
-    bytec_0 // "evalCount"
+    bytec_1 // "evalCount"
     // tests/approvals/switch-statements.algo.ts:64
     // this.evalCount.value++
     app_global_get_ex
@@ -434,7 +572,7 @@ increaseEvalAndReturn:
     +
     // tests/approvals/switch-statements.algo.ts:61
     // evalCount = GlobalState<uint64>()
-    bytec_0 // "evalCount"
+    bytec_1 // "evalCount"
     // tests/approvals/switch-statements.algo.ts:64
     // this.evalCount.value++
     swap
@@ -443,3 +581,194 @@ increaseEvalAndReturn:
     // return n
     frame_dig -1
     retsub
+
+
+// tests/approvals/switch-statements.algo.ts::DemoContract.record(id: uint64) -> uint64:
+record:
+    // tests/approvals/switch-statements.algo.ts:102
+    // private record(id: uint64): uint64 {
+    proto 1 1
+    // tests/approvals/switch-statements.algo.ts:103
+    // this.evalTrace.value = this.evalTrace.value * 10 + id
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:103
+    // this.evalTrace.value = this.evalTrace.value * 10 + id
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    frame_dig -1
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:103
+    // this.evalTrace.value = this.evalTrace.value * 10 + id
+    swap
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:104
+    // return id
+    frame_dig -1
+    retsub
+
+
+// tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(n: uint64) -> uint64:
+caseEvaluationOrder:
+    // tests/approvals/switch-statements.algo.ts:112
+    // private caseEvaluationOrder(n: uint64): uint64 {
+    proto 1 1
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:113
+    // this.evalTrace.value = 0
+    intc_1 // 0
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:115
+    // case this.record(1):
+    intc_0 // 1
+    callsub record
+    frame_dig -1
+    ==
+    // tests/approvals/switch-statements.algo.ts:115-117
+    // case this.record(1):
+    //   this.evalTrace.value = this.evalTrace.value * 10 + 6
+    //   break
+    bz caseEvaluationOrder_after_if_else@2
+    // tests/approvals/switch-statements.algo.ts:116
+    // this.evalTrace.value = this.evalTrace.value * 10 + 6
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:116
+    // this.evalTrace.value = this.evalTrace.value * 10 + 6
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 6
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:116
+    // this.evalTrace.value = this.evalTrace.value * 10 + 6
+    swap
+    app_global_put
+
+caseEvaluationOrder_block@11:
+    // tests/approvals/switch-statements.algo.ts:128
+    // return this.evalTrace.value
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:128
+    // return this.evalTrace.value
+    app_global_get_ex
+    assert // check GlobalState exists
+    retsub
+
+caseEvaluationOrder_after_if_else@2:
+    // tests/approvals/switch-statements.algo.ts:121
+    // case this.record(2):
+    intc_3 // 2
+    callsub record
+    frame_dig -1
+    ==
+    // tests/approvals/switch-statements.algo.ts:121-123
+    // case this.record(2):
+    //   this.evalTrace.value = this.evalTrace.value * 10 + 7
+    //   break
+    bz caseEvaluationOrder_after_if_else@4
+    // tests/approvals/switch-statements.algo.ts:122
+    // this.evalTrace.value = this.evalTrace.value * 10 + 7
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:122
+    // this.evalTrace.value = this.evalTrace.value * 10 + 7
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 7
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:122
+    // this.evalTrace.value = this.evalTrace.value * 10 + 7
+    swap
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:123
+    // break
+    b caseEvaluationOrder_block@11
+
+caseEvaluationOrder_after_if_else@4:
+    // tests/approvals/switch-statements.algo.ts:124
+    // case this.record(3):
+    pushint 3
+    callsub record
+    frame_dig -1
+    ==
+    // tests/approvals/switch-statements.algo.ts:124-126
+    // case this.record(3):
+    //   this.evalTrace.value = this.evalTrace.value * 10 + 8
+    //   break
+    bz caseEvaluationOrder_after_if_else@6
+    // tests/approvals/switch-statements.algo.ts:125
+    // this.evalTrace.value = this.evalTrace.value * 10 + 8
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:125
+    // this.evalTrace.value = this.evalTrace.value * 10 + 8
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 8
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:125
+    // this.evalTrace.value = this.evalTrace.value * 10 + 8
+    swap
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:126
+    // break
+    b caseEvaluationOrder_block@11
+
+caseEvaluationOrder_after_if_else@6:
+    // tests/approvals/switch-statements.algo.ts:119
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    intc_1 // 0
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:119
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 10
+    *
+    pushint 9
+    +
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
+    // tests/approvals/switch-statements.algo.ts:119
+    // this.evalTrace.value = this.evalTrace.value * 10 + 9
+    swap
+    app_global_put
+    // tests/approvals/switch-statements.algo.ts:120
+    // break
+    b caseEvaluationOrder_block@11

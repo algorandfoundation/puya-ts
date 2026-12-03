@@ -88,19 +88,25 @@ contract BoxNotExist
   approvalProgram(): bool
   {
     if (reinterpret_cast<uint64>(txn<ApplicationID>()) != 0) {
-      if (($2 = reinterpret_cast<string>(txnas<ApplicationArgs>(0))) == "box") {
-        #switch₁ᶜ₀:
-        return Box["abc"].value
+      ($2 = reinterpret_cast<string>(txnas<ApplicationArgs>(0)))
+      if ($2 == "box") {
+        goto #switch₁ᶜ₀
       }
       if ($2 == "boxmap") {
-        #switch₁ᶜ₁:
-        return Box[MapKey(prefix="a", key="bc")].value
+        goto #switch₁ᶜ₁
       }
       if ($2 == "createbox") {
-        #switch₁ᶜ₂:
-        Box["abc"].value: bool = True
-        return True
+        goto #switch₁ᶜ₂
       }
+      goto #switch₁ᵇ
+      #switch₁ᶜ₀:
+      return Box["abc"].value
+      #switch₁ᶜ₁:
+      return Box[MapKey(prefix="a", key="bc")].value
+      #switch₁ᶜ₂:
+      Box["abc"].value: bool = True
+      return True
+      #switch₁ᵇ:
     }
     return True
   }

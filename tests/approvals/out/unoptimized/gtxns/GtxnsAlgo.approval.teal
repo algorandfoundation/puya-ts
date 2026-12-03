@@ -280,13 +280,17 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_for_body@2:
     // case TransactionType.ApplicationCall:
     //   log(txn.appId.id)
     //   break
-    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@5
+    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@4
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@3
 
 tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@3:
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@4
+    // tests/approvals/gtxns.algo.ts:25-27
+    // case TransactionType.ApplicationCall:
+    //   log(txn.appId.id)
+    //   break
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@13
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@4:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@13:
     // tests/approvals/gtxns.algo.ts:26
     // log(txn.appId.id)
     frame_dig 1
@@ -309,7 +313,7 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_for_footer@20:
     frame_bury 3
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_for_header@1
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@5:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@4:
     // tests/approvals/gtxns.algo.ts:28
     // case TransactionType.AssetTransfer:
     frame_dig 0
@@ -319,13 +323,17 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@5:
     // case TransactionType.AssetTransfer:
     //   log(txn.xferAsset.id)
     //   break
-    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@8
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@6
+    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@6
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@5
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@6:
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@7
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@5:
+    // tests/approvals/gtxns.algo.ts:28-30
+    // case TransactionType.AssetTransfer:
+    //   log(txn.xferAsset.id)
+    //   break
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@14
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@7:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@14:
     // tests/approvals/gtxns.algo.ts:29
     // log(txn.xferAsset.id)
     frame_dig 1
@@ -336,7 +344,7 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@7:
     // break
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@19
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@8:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@6:
     // tests/approvals/gtxns.algo.ts:31
     // case TransactionType.AssetConfig:
     frame_dig 0
@@ -346,13 +354,17 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@8:
     // case TransactionType.AssetConfig:
     //   log(txn.configAsset.id)
     //   break
-    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@11
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@9
+    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@8
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@7
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@9:
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@10
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@7:
+    // tests/approvals/gtxns.algo.ts:31-33
+    // case TransactionType.AssetConfig:
+    //   log(txn.configAsset.id)
+    //   break
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@15
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@10:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@15:
     // tests/approvals/gtxns.algo.ts:32
     // log(txn.configAsset.id)
     frame_dig 1
@@ -363,7 +375,7 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@10:
     // break
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@19
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@11:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@8:
     // tests/approvals/gtxns.algo.ts:34
     // case TransactionType.Payment:
     frame_dig 0
@@ -373,13 +385,17 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@11:
     // case TransactionType.Payment:
     //   log(txn.receiver)
     //   break
-    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@14
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@12
+    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@10
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@9
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@12:
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@13
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@9:
+    // tests/approvals/gtxns.algo.ts:34-36
+    // case TransactionType.Payment:
+    //   log(txn.receiver)
+    //   break
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@16
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@13:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@16:
     // tests/approvals/gtxns.algo.ts:35
     // log(txn.receiver)
     frame_dig 1
@@ -389,7 +405,7 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@13:
     // break
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@19
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@14:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@10:
     // tests/approvals/gtxns.algo.ts:37
     // case TransactionType.KeyRegistration:
     frame_dig 0
@@ -399,13 +415,17 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@14:
     // case TransactionType.KeyRegistration:
     //   log(txn.voteKey)
     //   break
-    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@17
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@15
+    bz tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@12
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@11
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@15:
-    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@16
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_if_body@11:
+    // tests/approvals/gtxns.algo.ts:37-39
+    // case TransactionType.KeyRegistration:
+    //   log(txn.voteKey)
+    //   break
+    b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@17
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@16:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@17:
     // tests/approvals/gtxns.algo.ts:38
     // log(txn.voteKey)
     frame_dig 1
@@ -415,7 +435,11 @@ tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@16:
     // break
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@19
 
-tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@17:
+tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_after_if_else@12:
+    // tests/approvals/gtxns.algo.ts:40-42
+    // default:
+    //   log(txn.freezeAsset.id)
+    //   break
     b tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@18
 
 tests/approvals/gtxns.algo.ts::GtxnsAlgo.test2_block@18:
