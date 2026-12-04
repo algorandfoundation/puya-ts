@@ -398,7 +398,8 @@ export abstract class FunctionVisitor
     let defaultCase: { index: number; clause: ts.DefaultClause } | null = null
 
     // Force evaluate the subject at least once even if no `case expr:` uses it.
-    const statements: awst.Statement[] = [nodeFactory.expressionStatement({ expr: subject.resolve() })]
+    // This is not needed for constants.
+    const statements: awst.Statement[] = subject.isConstant ? [] : [nodeFactory.expressionStatement({ expr: subject.resolve() })]
     for (const [index, clause] of node.caseBlock.clauses.entries()) {
       const sourceLocation = this.sourceLocation(clause)
 

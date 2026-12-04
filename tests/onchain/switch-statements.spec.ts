@@ -19,4 +19,8 @@ describe('switch statements', () => {
   test('test_subject_evaluation', async ({ appClientDemoContract }) => {
     await appClientDemoContract.send.call({ method: 'test_subject_evaluation', args: [] })
   })
+
+  test('test_literal_subject', async ({ appClientDemoContract }) => {
+    await appClientDemoContract.send.call({ method: 'test_literal_subject', args: [] })
+  })
 })

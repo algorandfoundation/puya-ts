@@ -156,4 +156,22 @@ export class DemoContract extends Contract {
     }
     assert(this.evalTrace.value === 5129, 'subject is evaluated once, before the case expressions')
   }
+
+  public test_literal_subject() {
+    let result: uint64 = 0
+    switch (1) {
+      case Uint64(1):
+        result = 20
+        break
+      default:
+        result = 30
+    }
+    assert(result === 20, 'literal subject matches case')
+
+    switch (0) {
+      default:
+        result = 40
+    }
+    assert(result === 40, 'literal subject with only a default clause')
+  }
 }
