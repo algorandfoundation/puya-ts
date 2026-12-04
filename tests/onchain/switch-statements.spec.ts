@@ -11,4 +11,16 @@ describe('switch statements', () => {
   test('test_side_effects', async ({ appClientDemoContract }) => {
     await appClientDemoContract.send.call({ method: 'test_side_effects', args: [5] })
   })
+
+  test('test_case_evaluation_order', async ({ appClientDemoContract }) => {
+    await appClientDemoContract.send.call({ method: 'test_case_evaluation_order', args: [] })
+  })
+
+  test('test_subject_evaluation', async ({ appClientDemoContract }) => {
+    await appClientDemoContract.send.call({ method: 'test_subject_evaluation', args: [] })
+  })
+
+  test('test_literal_subject', async ({ appClientDemoContract }) => {
+    await appClientDemoContract.send.call({ method: 'test_literal_subject', args: [] })
+  })
 })

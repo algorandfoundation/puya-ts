@@ -7,33 +7,42 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.__puya_arc4_r
     block@0: // L4
         let tmp%0#0: uint64 = (txn NumAppArgs)
         let tmp%1#0: bool = (!= tmp%0#0 0u)
-        goto tmp%1#0 ? block@1 : block@9
+        goto tmp%1#0 ? block@1 : block@12
     block@1: // abi_routing_L4
         let tmp%2#0: uint64 = (txn OnCompletion)
         let tmp%3#0: bool = (== tmp%2#0 NoOp)
         (assert tmp%3#0)
         let tmp%4#0: uint64 = (txn ApplicationID)
         let tmp%5#0: bool = (!= tmp%4#0 0u)
-        goto tmp%5#0 ? block@2 : block@7
+        goto tmp%5#0 ? block@2 : block@10
     block@2: // call_NoOp_L4
         let tmp%6#0: bytes = (txna ApplicationArgs 0)
-        switch tmp%6#0 {method "run()void" => block@3, method "test_side_effects(uint64)void" => block@4, method "test_non_trivial_termination_of_clause(uint64,uint64)uint64" => block@5, * => block@6}
+        switch tmp%6#0 {method "run()void" => block@3, method "test_side_effects(uint64)void" => block@4, method "test_non_trivial_termination_of_clause(uint64,uint64)uint64" => block@5, method "test_case_evaluation_order()void" => block@6, method "test_subject_evaluation()void" => block@7, method "test_literal_subject()void" => block@8, * => block@9}
     block@3: // run_route_L5
         tests/approvals/switch-statements.algo.ts::DemoContract.run[routing]()
-        goto block@6
+        goto block@9
     block@4: // test_side_effects_route_L68
         tests/approvals/switch-statements.algo.ts::DemoContract.test_side_effects[routing]()
-        goto block@6
+        goto block@9
     block@5: // test_non_trivial_termination_of_clause_route_L83
         tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause[routing]()
-        goto block@6
-    block@6: // switch_case_next_L4
-        goto block@8
-    block@7: // create_NoOp_L4
-        goto block@8
-    block@8: // after_if_else_L4
-        goto block@10
-    block@9: // __algots__.defaultCreate_L4
+        goto block@9
+    block@6: // test_case_evaluation_order_route_L131
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_case_evaluation_order[routing]()
+        goto block@9
+    block@7: // test_subject_evaluation_route_L138
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_subject_evaluation[routing]()
+        goto block@9
+    block@8: // test_literal_subject_route_L160
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_literal_subject[routing]()
+        goto block@9
+    block@9: // switch_case_next_L4
+        goto block@11
+    block@10: // create_NoOp_L4
+        goto block@11
+    block@11: // after_if_else_L4
+        goto block@13
+    block@12: // __algots__.defaultCreate_L4
         let tmp%7#0: uint64 = (txn OnCompletion)
         let tmp%8#0: bool = (== tmp%7#0 NoOp)
         let tmp%9#0: uint64 = (txn ApplicationID)
@@ -42,7 +51,7 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.__puya_arc4_r
         (assert tmp%11#0)
         tests/approvals/switch-statements.algo.ts::DemoContract.__algots__.defaultCreate()
         exit 1u
-    block@10: // after_if_else_L4
+    block@13: // after_if_else_L4
         exit 0u
 
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.run[routing]() -> void:
@@ -79,6 +88,21 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_non_triv
         let tmp%5#0: Encoded(uint64) = bytes_encode<uint64>(tmp%4#0)
         let tmp%6#0: bytes = (concat 0x151f7c75 tmp%5#0)
         (log tmp%6#0)
+        exit 1u
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_case_evaluation_order[routing]() -> void:
+    block@0: // L131
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_case_evaluation_order()
+        exit 1u
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_subject_evaluation[routing]() -> void:
+    block@0: // L138
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_subject_evaluation()
+        exit 1u
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_literal_subject[routing]() -> void:
+    block@0: // L160
+        tests/approvals/switch-statements.algo.ts::DemoContract.test_literal_subject()
         exit 1u
 
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.run() -> void:
@@ -126,27 +150,27 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.run() -> void
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_uint64(x: uint64) -> uint64:
     block@0: // L24
         let tmp%0#0: bool = (== x#0 1u)
-        goto tmp%0#0 ? block@1 : block@3
+        goto tmp%0#0 ? block@1 : block@2
     block@1: // if_body_L26
-        goto block@2
-    block@2: // L26
-        goto block@5
-    block@3: // after_if_else_L26
+        goto block@7
+    block@2: // after_if_else_L26
         let tmp%1#0: bool = (== x#0 2u)
-        goto tmp%1#0 ? block@4 : block@6
-    block@4: // if_body_L27
-        goto block@5
-    block@5: // L27
+        goto tmp%1#0 ? block@3 : block@4
+    block@3: // if_body_L27
         goto block@8
-    block@6: // after_if_else_L27
+    block@4: // after_if_else_L27
         let tmp%2#0: bool = (== x#0 4u)
-        goto tmp%2#0 ? block@7 : block@9
-    block@7: // if_body_L28
-        goto block@8
-    block@8: // L28
-        return 3u
-    block@9: // after_if_else_L28
+        goto tmp%2#0 ? block@5 : block@6
+    block@5: // if_body_L28
+        goto block@9
+    block@6: // after_if_else_L28
         goto block@10
+    block@7: // L26
+        goto block@8
+    block@8: // L27
+        goto block@9
+    block@9: // L28
+        return 3u
     block@10: // L30
         goto block@11
     block@11: // L30
@@ -156,73 +180,74 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_break(x:
     block@0: // L36
         let i#0: uint64 = 10u
         let tmp%0#0: bool = (== x#0 1u)
-        goto tmp%0#0 ? block@1 : block@3
+        goto tmp%0#0 ? block@1 : block@2
     block@1: // if_body_L39
-        goto block@2
-    block@2: // L39
-        goto block@5
-    block@3: // after_if_else_L39
+        goto block@9
+    block@2: // after_if_else_L39
         let tmp%1#0: bool = (== x#0 2u)
-        goto tmp%1#0 ? block@4 : block@6
-    block@4: // if_body_L40
-        goto block@5
-    block@5: // L40
-        goto block@8
-    block@6: // after_if_else_L40
+        goto tmp%1#0 ? block@3 : block@4
+    block@3: // if_body_L40
+        goto block@10
+    block@4: // after_if_else_L40
         let tmp%2#0: bool = (== x#0 4u)
-        goto tmp%2#0 ? block@7 : block@9
-    block@7: // if_body_L41
-        goto block@8
-    block@8: // L41
-        let tmp%3#0: uint64 = (+ i#0 x#0)
-        let i#2: uint64 = tmp%3#0
-        goto block@13
-    block@9: // after_if_else_L41
-        let tmp%4#0: bool = (== x#0 5u)
-        goto tmp%4#0 ? block@10 : block@12
-    block@10: // if_body_L44
+        goto tmp%2#0 ? block@5 : block@6
+    block@5: // if_body_L41
         goto block@11
-    block@11: // L44
+    block@6: // after_if_else_L41
+        let tmp%3#0: bool = (== x#0 5u)
+        goto tmp%3#0 ? block@7 : block@8
+    block@7: // if_body_L44
+        goto block@12
+    block@8: // after_if_else_L44
+        goto block@13
+    block@9: // L39
+        goto block@10
+    block@10: // L40
+        goto block@11
+    block@11: // L41
+        let tmp%4#0: uint64 = (+ i#0 x#0)
+        let i#2: uint64 = tmp%4#0
+        goto block@13
+    block@12: // L44
         let tmp%5#0: uint64 = (* i#0 x#0)
         let i#4: uint64 = tmp%5#0
-        goto block@12
-    block@12: // after_if_else_L44
-        let i#7: uint64 = φ(i#0 <- block@9, i#4 <- block@11)
         goto block@13
     block@13: // L38
-        let i#5: uint64 = φ(i#2 <- block@8, i#7 <- block@12)
+        let i#5: uint64 = φ(i#0 <- block@8, i#2 <- block@11, i#4 <- block@12)
         return i#5
 
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_bytes(x: bytes) -> bool:
     block@0: // L50
         let tmp%0#0: bool = (== x#0 "hmmm")
-        goto tmp%0#0 ? block@1 : block@3
+        goto tmp%0#0 ? block@1 : block@2
     block@1: // if_body_L52
-        goto block@2
-    block@2: // L52
-        goto block@5
-    block@3: // after_if_else_L52
+        goto block@9
+    block@2: // after_if_else_L52
         let tmp%1#0: bool = (== x#0 0xff)
-        goto tmp%1#0 ? block@4 : block@6
-    block@4: // if_body_L53
-        goto block@5
-    block@5: // L53
-        goto block@8
-    block@6: // after_if_else_L53
+        goto tmp%1#0 ? block@3 : block@4
+    block@3: // if_body_L53
+        goto block@10
+    block@4: // after_if_else_L53
         let tmp%2#0: bool = (== x#0 ZHNmc2Rmc2Q=)
-        goto tmp%2#0 ? block@7 : block@9
-    block@7: // if_body_L54
-        goto block@8
-    block@8: // L54
+        goto tmp%2#0 ? block@5 : block@6
+    block@5: // if_body_L54
         goto block@11
-    block@9: // after_if_else_L54
+    block@6: // after_if_else_L54
         let tmp%3#0: bool = (== x#0 ONSGMZ3OMJTGOZDGMRSGM)
-        goto tmp%3#0 ? block@10 : block@12
-    block@10: // if_body_L55
+        goto tmp%3#0 ? block@7 : block@8
+    block@7: // if_body_L55
+        goto block@12
+    block@8: // after_if_else_L55
+        goto block@13
+    block@9: // L52
+        goto block@10
+    block@10: // L53
         goto block@11
-    block@11: // L55
+    block@11: // L54
+        goto block@12
+    block@12: // L55
         return 1u
-    block@12: // after_if_else_L55
+    block@13: // L51
         return 0u
 
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(n: uint64) -> uint64:
@@ -239,29 +264,29 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_side_eff
         let tmp%0#0: uint64 = (- n#0 1u)
         let tmp%1#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(tmp%0#0)
         let tmp%2#0: bool = (== n#0 tmp%1#0)
-        goto tmp%2#0 ? block@1 : block@3
+        goto tmp%2#0 ? block@1 : block@2
     block@1: // if_body_L72
-        goto block@2
-    block@2: // L72
-        goto block@10
-    block@3: // after_if_else_L72
+        goto block@7
+    block@2: // after_if_else_L72
         let tmp%3#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(n#0)
         let tmp%4#0: bool = (== n#0 tmp%3#0)
-        goto tmp%4#0 ? block@4 : block@6
-    block@4: // if_body_L74
-        goto block@5
-    block@5: // L74
-        goto block@10
-    block@6: // after_if_else_L74
+        goto tmp%4#0 ? block@3 : block@4
+    block@3: // if_body_L74
+        goto block@8
+    block@4: // after_if_else_L74
         let tmp%5#0: uint64 = (+ n#0 1u)
         let tmp%6#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(tmp%5#0)
         let tmp%7#0: bool = (== n#0 tmp%6#0)
-        goto tmp%7#0 ? block@7 : block@9
-    block@7: // if_body_L76
-        goto block@8
-    block@8: // L76
+        goto tmp%7#0 ? block@5 : block@6
+    block@5: // if_body_L76
+        goto block@9
+    block@6: // after_if_else_L76
         goto block@10
-    block@9: // after_if_else_L76
+    block@7: // L72
+        goto block@10
+    block@8: // L74
+        goto block@10
+    block@9: // L76
         goto block@10
     block@10: // L71
         let (maybe_value%0#0: uint64, maybe_exists%0#0: bool) = (app_global_get_ex 0u "evalCount")
@@ -273,22 +298,180 @@ subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_side_eff
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause(n: uint64, y: uint64) -> uint64:
     block@0: // L83
         let tmp%0#0: bool = (== n#0 1u)
-        goto tmp%0#0 ? block@1 : block@5
+        goto tmp%0#0 ? block@1 : block@2
     block@1: // if_body_L85
-        goto block@2
-    block@2: // L85
+        goto block@3
+    block@2: // after_if_else_L85
+        goto block@6
+    block@3: // L85
         let tmp%1#0: uint64 = (% y#0 2u)
         let tmp%2#0: bool = (== tmp%1#0 0u)
-        goto tmp%2#0 ? block@3 : block@4
-    block@3: // if_body_L86
+        goto tmp%2#0 ? block@4 : block@5
+    block@4: // if_body_L86
         return y#0
-    block@4: // else_body_L88
+    block@5: // else_body_L88
         return n#0
-    block@5: // after_if_else_L85
-        goto block@6
     block@6: // L91
         let tmp%3#0: uint64 = (* y#0 n#0)
         return tmp%3#0
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.record(id: uint64) -> uint64:
+    block@0: // L102
+        let (maybe_value%0#0: uint64, maybe_exists%0#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%0#0) // check GlobalState exists
+        let tmp%0#0: uint64 = (* maybe_value%0#0 10u)
+        let tmp%1#0: uint64 = (+ tmp%0#0 id#0)
+        (app_global_put "evalTrace" tmp%1#0)
+        return id#0
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(n: uint64) -> uint64:
+    block@0: // L112
+        (app_global_put "evalTrace" 0u)
+        let tmp%0#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(1u)
+        let tmp%1#0: bool = (== n#0 tmp%0#0)
+        goto tmp%1#0 ? block@1 : block@2
+    block@1: // if_body_L115
+        goto block@7
+    block@2: // after_if_else_L115
+        let tmp%2#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(2u)
+        let tmp%3#0: bool = (== n#0 tmp%2#0)
+        goto tmp%3#0 ? block@3 : block@4
+    block@3: // if_body_L121
+        goto block@9
+    block@4: // after_if_else_L121
+        let tmp%4#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(3u)
+        let tmp%5#0: bool = (== n#0 tmp%4#0)
+        goto tmp%5#0 ? block@5 : block@6
+    block@5: // if_body_L124
+        goto block@10
+    block@6: // after_if_else_L124
+        goto block@8
+    block@7: // L115
+        let (maybe_value%0#0: uint64, maybe_exists%0#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%0#0) // check GlobalState exists
+        let tmp%6#0: uint64 = (* maybe_value%0#0 10u)
+        let tmp%7#0: uint64 = (+ tmp%6#0 6u)
+        (app_global_put "evalTrace" tmp%7#0)
+        goto block@11
+    block@8: // L118
+        let (maybe_value%1#0: uint64, maybe_exists%1#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%1#0) // check GlobalState exists
+        let tmp%8#0: uint64 = (* maybe_value%1#0 10u)
+        let tmp%9#0: uint64 = (+ tmp%8#0 9u)
+        (app_global_put "evalTrace" tmp%9#0)
+        goto block@11
+    block@9: // L121
+        let (maybe_value%2#0: uint64, maybe_exists%2#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%2#0) // check GlobalState exists
+        let tmp%10#0: uint64 = (* maybe_value%2#0 10u)
+        let tmp%11#0: uint64 = (+ tmp%10#0 7u)
+        (app_global_put "evalTrace" tmp%11#0)
+        goto block@11
+    block@10: // L124
+        let (maybe_value%3#0: uint64, maybe_exists%3#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%3#0) // check GlobalState exists
+        let tmp%12#0: uint64 = (* maybe_value%3#0 10u)
+        let tmp%13#0: uint64 = (+ tmp%12#0 8u)
+        (app_global_put "evalTrace" tmp%13#0)
+        goto block@11
+    block@11: // L114
+        let (maybe_value%4#0: uint64, maybe_exists%4#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%4#0) // check GlobalState exists
+        return maybe_value%4#0
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_case_evaluation_order() -> void:
+    block@0: // L131
+        let tmp%0#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(1u)
+        let tmp%1#0: bool = (== tmp%0#0 16u)
+        (assert tmp%1#0) // case before default matches
+        let tmp%2#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(2u)
+        let tmp%3#0: bool = (== tmp%2#0 127u)
+        (assert tmp%3#0) // case after default matches
+        let tmp%4#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(3u)
+        let tmp%5#0: bool = (== tmp%4#0 1238u)
+        (assert tmp%5#0) // last case matches
+        let tmp%6#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(4u)
+        let tmp%7#0: bool = (== tmp%6#0 1239u)
+        (assert tmp%7#0) // all cases are evaluated before default
+        return 
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_subject_evaluation() -> void:
+    block@0: // L138
+        (app_global_put "evalTrace" 0u)
+        let awst_tmp%0#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(5u)
+        goto block@1
+    block@1: // L142
+        let (maybe_value%0#0: uint64, maybe_exists%0#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%0#0) // check GlobalState exists
+        let tmp%0#0: uint64 = (* maybe_value%0#0 10u)
+        let tmp%1#0: uint64 = (+ tmp%0#0 9u)
+        (app_global_put "evalTrace" tmp%1#0)
+        let (maybe_value%1#0: uint64, maybe_exists%1#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%1#0) // check GlobalState exists
+        let tmp%2#0: bool = (== maybe_value%1#0 59u)
+        (assert tmp%2#0) // subject is evaluated with only a default clause
+        (app_global_put "evalTrace" 0u)
+        goto block@2
+    block@2: // L149
+        let awst_tmp%1#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(5u)
+        let tmp%3#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(1u)
+        let tmp%4#0: bool = (== awst_tmp%1#0 tmp%3#0)
+        goto tmp%4#0 ? block@3 : block@4
+    block@3: // if_body_L150
+        goto block@7
+    block@4: // after_if_else_L150
+        let tmp%5#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(2u)
+        let tmp%6#0: bool = (== awst_tmp%1#0 tmp%5#0)
+        goto tmp%6#0 ? block@5 : block@6
+    block@5: // if_body_L152
+        goto block@8
+    block@6: // after_if_else_L152
+        goto block@9
+    block@7: // L150
+        goto block@10
+    block@8: // L152
+        goto block@10
+    block@9: // L154
+        let (maybe_value%2#0: uint64, maybe_exists%2#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%2#0) // check GlobalState exists
+        let tmp%7#0: uint64 = (* maybe_value%2#0 10u)
+        let tmp%8#0: uint64 = (+ tmp%7#0 9u)
+        (app_global_put "evalTrace" tmp%8#0)
+        goto block@10
+    block@10: // L149
+        let (maybe_value%3#0: uint64, maybe_exists%3#0: bool) = (app_global_get_ex 0u "evalTrace")
+        (assert maybe_exists%3#0) // check GlobalState exists
+        let tmp%9#0: bool = (== maybe_value%3#0 5129u)
+        (assert tmp%9#0) // subject is evaluated once, before the case expressions
+        return 
+
+subroutine tests/approvals/switch-statements.algo.ts::DemoContract.test_literal_subject() -> void:
+    block@0: // L160
+        let result#0: uint64 = 0u
+        let tmp%0#0: bool = (== 1u 1u)
+        goto tmp%0#0 ? block@1 : block@2
+    block@1: // if_body_L163
+        goto block@3
+    block@2: // after_if_else_L163
+        goto block@4
+    block@3: // L163
+        let result#1: uint64 = 20u
+        goto block@5
+    block@4: // L166
+        let result#2: uint64 = 30u
+        goto block@5
+    block@5: // L162
+        let result#3: uint64 = φ(result#1 <- block@3, result#2 <- block@4)
+        let tmp%1#0: bool = (== result#3 20u)
+        (assert tmp%1#0) // literal subject matches case
+        goto block@6
+    block@6: // L171
+        goto block@7
+    block@7: // L172
+        let result#4: uint64 = 40u
+        let tmp%2#0: bool = (== result#4 40u)
+        (assert tmp%2#0) // literal subject with only a default clause
+        return 
 
 subroutine tests/approvals/switch-statements.algo.ts::DemoContract.__algots__.defaultCreate() -> void:
     block@0: // L4

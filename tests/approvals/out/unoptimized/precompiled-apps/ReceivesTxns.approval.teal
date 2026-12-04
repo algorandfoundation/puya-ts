@@ -228,45 +228,48 @@ tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@0:
     // tests/approvals/precompiled-apps.algo.ts:92-93
     // case TransactionType.AssetConfig:
     //   return txn.createdAsset.id || txn.configAsset.id
-    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@6
+    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@2
     b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@1
 
 tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@1:
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@2
+    // tests/approvals/precompiled-apps.algo.ts:92-93
+    // case TransactionType.AssetConfig:
+    //   return txn.createdAsset.id || txn.configAsset.id
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@5
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@2:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@5:
     // tests/approvals/precompiled-apps.algo.ts:93
     // return txn.createdAsset.id || txn.configAsset.id
     frame_dig -1
     gtxns CreatedAssetID
     dup
     frame_bury 0
-    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@4
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@3
+    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@7
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@6
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@3:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@6:
     // tests/approvals/precompiled-apps.algo.ts:93
     // return txn.createdAsset.id || txn.configAsset.id
     frame_dig 0
     frame_bury 2
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@5
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@8
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@5:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@8:
     // tests/approvals/precompiled-apps.algo.ts:93
     // return txn.createdAsset.id || txn.configAsset.id
     frame_dig 2
     frame_bury 0
     retsub
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@4:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@7:
     // tests/approvals/precompiled-apps.algo.ts:93
     // return txn.createdAsset.id || txn.configAsset.id
     frame_dig -1
     gtxns ConfigAsset
     frame_bury 2
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@5
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@8
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@6:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@2:
     // tests/approvals/precompiled-apps.algo.ts:94
     // case TransactionType.ApplicationCall:
     frame_dig 4
@@ -275,45 +278,51 @@ tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_e
     // tests/approvals/precompiled-apps.algo.ts:94-95
     // case TransactionType.ApplicationCall:
     //   return txn.createdApp.id || txn.appId.id
-    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@12
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@7
+    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@4
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@3
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@7:
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@8
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_if_body@3:
+    // tests/approvals/precompiled-apps.algo.ts:94-95
+    // case TransactionType.ApplicationCall:
+    //   return txn.createdApp.id || txn.appId.id
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@9
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@8:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@9:
     // tests/approvals/precompiled-apps.algo.ts:95
     // return txn.createdApp.id || txn.appId.id
     frame_dig -1
     gtxns CreatedApplicationID
     dup
     frame_bury 1
-    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@10
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@9
+    bz tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@11
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@10
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@9:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_true@10:
     // tests/approvals/precompiled-apps.algo.ts:95
     // return txn.createdApp.id || txn.appId.id
     frame_dig 1
     frame_bury 3
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@11
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@12
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@11:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@12:
     // tests/approvals/precompiled-apps.algo.ts:95
     // return txn.createdApp.id || txn.appId.id
     frame_dig 3
     frame_bury 0
     retsub
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@10:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_false@11:
     // tests/approvals/precompiled-apps.algo.ts:95
     // return txn.createdApp.id || txn.appId.id
     frame_dig -1
     gtxns ApplicationID
     frame_bury 3
-    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@11
+    b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_ternary_merge@12
 
-tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@12:
+tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_after_if_else@4:
+    // tests/approvals/precompiled-apps.algo.ts:96-97
+    // default:
+    //   return 0
     b tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@13
 
 tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn_block@13:

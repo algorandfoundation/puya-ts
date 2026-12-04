@@ -56,15 +56,16 @@ receivesAnyTxn:
     // tests/approvals/precompiled-apps.algo.ts:92-93
     // case TransactionType.AssetConfig:
     //   return txn.createdAsset.id || txn.configAsset.id
-    bz receivesAnyTxn_after_if_else@7
+    bz receivesAnyTxn_after_if_else@3
     pop
     // tests/approvals/precompiled-apps.algo.ts:93
     // return txn.createdAsset.id || txn.configAsset.id
     dup
     gtxns CreatedAssetID
     dup
-    bz receivesAnyTxn_ternary_false@5
-    bury 1
+    bnz receivesAnyTxn_ternary_true@7
+    pop
+    gtxns ConfigAsset
 
 receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn@15:
     // tests/approvals/precompiled-apps.algo.ts:90
@@ -77,16 +78,13 @@ receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesT
     intc_0 // 1
     return
 
-receivesAnyTxn_ternary_false@5:
-    pop
-    // tests/approvals/precompiled-apps.algo.ts:93
-    // return txn.createdAsset.id || txn.configAsset.id
-    gtxns ConfigAsset
+receivesAnyTxn_ternary_true@7:
+    bury 1
     // tests/approvals/precompiled-apps.algo.ts:90
     // receivesAnyTxn(txn: gtxn.Transaction): uint64 {
     b receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn@15
 
-receivesAnyTxn_after_if_else@7:
+receivesAnyTxn_after_if_else@3:
     // tests/approvals/precompiled-apps.algo.ts:94
     // case TransactionType.ApplicationCall:
     pushint 6
@@ -94,28 +92,26 @@ receivesAnyTxn_after_if_else@7:
     // tests/approvals/precompiled-apps.algo.ts:94-95
     // case TransactionType.ApplicationCall:
     //   return txn.createdApp.id || txn.appId.id
-    bz receivesAnyTxn_after_if_else@13
+    bz receivesAnyTxn_after_if_else@5
     // tests/approvals/precompiled-apps.algo.ts:95
     // return txn.createdApp.id || txn.appId.id
     dup
     gtxns CreatedApplicationID
     dup
-    bz receivesAnyTxn_ternary_false@11
-    bury 1
-    // tests/approvals/precompiled-apps.algo.ts:90
-    // receivesAnyTxn(txn: gtxn.Transaction): uint64 {
-    b receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn@15
-
-receivesAnyTxn_ternary_false@11:
+    bnz receivesAnyTxn_ternary_true@11
     pop
-    // tests/approvals/precompiled-apps.algo.ts:95
-    // return txn.createdApp.id || txn.appId.id
     gtxns ApplicationID
     // tests/approvals/precompiled-apps.algo.ts:90
     // receivesAnyTxn(txn: gtxn.Transaction): uint64 {
     b receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn@15
 
-receivesAnyTxn_after_if_else@13:
+receivesAnyTxn_ternary_true@11:
+    bury 1
+    // tests/approvals/precompiled-apps.algo.ts:90
+    // receivesAnyTxn(txn: gtxn.Transaction): uint64 {
+    b receivesAnyTxn_after_inlined_tests/approvals/precompiled-apps.algo.ts::ReceivesTxns.receivesAnyTxn@15
+
+receivesAnyTxn_after_if_else@5:
     pop
     // tests/approvals/precompiled-apps.algo.ts:97
     // return 0

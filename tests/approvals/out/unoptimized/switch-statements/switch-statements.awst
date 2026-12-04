@@ -2,6 +2,7 @@ contract DemoContract
 {
   globals {
     ["evalCount"]: uint64
+    ["evalTrace"]: uint64
   }
   approvalProgram(): bool
   {
@@ -33,18 +34,21 @@ contract DemoContract
   
   test_uint64(x: uint64): uint64
   {
+    x
     if (x == 1) {
-      #switch₁ᶜ₀:
-      goto #switch₁ᶜ₁
+      goto #switch₁ᶜ₀
     }
     if (x == 2) {
-      #switch₁ᶜ₁:
-      goto #switch₁ᶜ₂
+      goto #switch₁ᶜ₁
     }
     if (x == 4) {
-      #switch₁ᶜ₂:
-      return 3
+      goto #switch₁ᶜ₂
     }
+    goto #switch₁ᶜ₃
+    #switch₁ᶜ₀:
+    #switch₁ᶜ₁:
+    #switch₁ᶜ₂:
+    return 3
     #switch₁ᶜ₃:
     return 1
   }
@@ -52,45 +56,53 @@ contract DemoContract
   test_break(x: uint64): uint64
   {
     i: uint64 = 10
+    x
     if (x == 1) {
-      #switch₁ᶜ₀:
-      goto #switch₁ᶜ₁
+      goto #switch₁ᶜ₀
     }
     if (x == 2) {
-      #switch₁ᶜ₁:
-      goto #switch₁ᶜ₂
+      goto #switch₁ᶜ₁
     }
     if (x == 4) {
-      #switch₁ᶜ₂:
-      i: uint64 = i + x
-      goto #switch₁ᵇ
+      goto #switch₁ᶜ₂
     }
     if (x == 5) {
-      #switch₁ᶜ₃:
-      i: uint64 = i * x
+      goto #switch₁ᶜ₃
     }
+    goto #switch₁ᵇ
+    #switch₁ᶜ₀:
+    #switch₁ᶜ₁:
+    #switch₁ᶜ₂:
+    i: uint64 = i + x
+    goto #switch₁ᵇ
+    #switch₁ᶜ₃:
+    i: uint64 = i * x
     #switch₁ᵇ:
     return i
   }
   
   test_bytes(x: bytes): bool
   {
+    x
     if (x == "hmmm") {
-      #switch₁ᶜ₀:
-      goto #switch₁ᶜ₁
+      goto #switch₁ᶜ₀
     }
     if (x == 0xff) {
-      #switch₁ᶜ₁:
-      goto #switch₁ᶜ₂
+      goto #switch₁ᶜ₁
     }
     if (x == b64<ZHNmc2Rmc2Q=>) {
-      #switch₁ᶜ₂:
-      goto #switch₁ᶜ₃
+      goto #switch₁ᶜ₂
     }
     if (x == b32<ONSGMZ3OMJTGOZDGMRSGM>) {
-      #switch₁ᶜ₃:
-      return True
+      goto #switch₁ᶜ₃
     }
+    goto #switch₁ᵇ
+    #switch₁ᶜ₀:
+    #switch₁ᶜ₁:
+    #switch₁ᶜ₂:
+    #switch₁ᶜ₃:
+    return True
+    #switch₁ᵇ:
     return False
   }
   
@@ -103,35 +115,133 @@ contract DemoContract
   test_side_effects(n: uint64): void
   {
     GlobalState["evalCount"]: uint64 = 0
+    n
     if (n == this.increaseEvalAndReturn(n - 1)) {
-      #switch₁ᶜ₀:
-      goto #switch₁ᵇ
+      goto #switch₁ᶜ₀
     }
     if (n == this.increaseEvalAndReturn(n)) {
-      #switch₁ᶜ₁:
-      goto #switch₁ᵇ
+      goto #switch₁ᶜ₁
     }
     if (n == this.increaseEvalAndReturn(n + 1)) {
-      #switch₁ᶜ₂:
-      goto #switch₁ᵇ
+      goto #switch₁ᶜ₂
     }
+    goto #switch₁ᵇ
+    #switch₁ᶜ₀:
+    goto #switch₁ᵇ
+    #switch₁ᶜ₁:
+    goto #switch₁ᵇ
+    #switch₁ᶜ₂:
+    goto #switch₁ᵇ
     #switch₁ᵇ:
     assert(GlobalState["evalCount"] == 2, comment=Only two functions should be evaluated)
   }
   
   test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64
   {
+    n
     if (n == 1) {
-      #switch₁ᶜ₀:
-      if (y % 2 == 0) {
-        return y
-      } else {
-        return n
-      }
-      goto #switch₁ᶜ₁
+      goto #switch₁ᶜ₀
+    }
+    goto #switch₁ᶜ₁
+    #switch₁ᶜ₀:
+    if (y % 2 == 0) {
+      return y
+    } else {
+      return n
     }
     #switch₁ᶜ₁:
     return y * n
+  }
+  
+  record(id: uint64): uint64
+  {
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + id
+    return id
+  }
+  
+  caseEvaluationOrder(n: uint64): uint64
+  {
+    GlobalState["evalTrace"]: uint64 = 0
+    n
+    if (n == this.record(1)) {
+      goto #switch₁ᶜ₀
+    }
+    if (n == this.record(2)) {
+      goto #switch₁ᶜ₂
+    }
+    if (n == this.record(3)) {
+      goto #switch₁ᶜ₃
+    }
+    goto #switch₁ᶜ₁
+    #switch₁ᶜ₀:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 6
+    goto #switch₁ᵇ
+    #switch₁ᶜ₁:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 9
+    goto #switch₁ᵇ
+    #switch₁ᶜ₂:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 7
+    goto #switch₁ᵇ
+    #switch₁ᶜ₃:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 8
+    goto #switch₁ᵇ
+    #switch₁ᵇ:
+    return GlobalState["evalTrace"]
+  }
+  
+  test_case_evaluation_order(): void
+  {
+    assert(this.caseEvaluationOrder(1) == 16, comment=case before default matches)
+    assert(this.caseEvaluationOrder(2) == 127, comment=case after default matches)
+    assert(this.caseEvaluationOrder(3) == 1238, comment=last case matches)
+    assert(this.caseEvaluationOrder(4) == 1239, comment=all cases are evaluated before default)
+  }
+  
+  test_subject_evaluation(): void
+  {
+    GlobalState["evalTrace"]: uint64 = 0
+    ($0 = this.record(5))
+    goto #switch₁ᶜ₀
+    #switch₁ᶜ₀:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 9
+    assert(GlobalState["evalTrace"] == 59, comment=subject is evaluated with only a default clause)
+    GlobalState["evalTrace"]: uint64 = 0
+    ($1 = this.record(5))
+    if ($1 == this.record(1)) {
+      goto #switch₂ᶜ₀
+    }
+    if ($1 == this.record(2)) {
+      goto #switch₂ᶜ₁
+    }
+    goto #switch₂ᶜ₂
+    #switch₂ᶜ₀:
+    goto #switch₂ᵇ
+    #switch₂ᶜ₁:
+    goto #switch₂ᵇ
+    #switch₂ᶜ₂:
+    GlobalState["evalTrace"]: uint64 = GlobalState["evalTrace"] * 10 + 9
+    #switch₂ᵇ:
+    assert(GlobalState["evalTrace"] == 5129, comment=subject is evaluated once, before the case expressions)
+  }
+  
+  test_literal_subject(): void
+  {
+    result: uint64 = 0
+    if (1 == 1) {
+      goto #switch₁ᶜ₀
+    }
+    goto #switch₁ᶜ₁
+    #switch₁ᶜ₀:
+    result: uint64 = 20
+    goto #switch₁ᵇ
+    #switch₁ᶜ₁:
+    result: uint64 = 30
+    #switch₁ᵇ:
+    assert(result == 20, comment=literal subject matches case)
+    goto #switch₂ᶜ₀
+    #switch₂ᶜ₀:
+    result: uint64 = 40
+    assert(result == 40, comment=literal subject with only a default clause)
   }
   
   __algots__.defaultCreate(): void
