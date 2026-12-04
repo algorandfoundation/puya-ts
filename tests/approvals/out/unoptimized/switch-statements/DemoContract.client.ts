@@ -31,4 +31,9 @@ export abstract class DemoContract extends Contract {
   test_subject_evaluation(): void {
     err('stub only')
   }
+
+  @abimethod()
+  test_literal_subject(): void {
+    err('stub only')
+  }
 }

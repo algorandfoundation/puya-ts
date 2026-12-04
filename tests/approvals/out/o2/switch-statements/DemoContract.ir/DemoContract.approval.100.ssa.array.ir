@@ -1,7 +1,7 @@
 main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram:
     block@0: // L1
         let tmp%0#1: uint64 = (txn NumAppArgs)
-        goto tmp%0#1 ? block@2 : block@12
+        goto tmp%0#1 ? block@2 : block@13
     block@2: // abi_routing_L4
         let tmp%2#0: uint64 = (txn OnCompletion)
         let tmp%3#0: bool = (! tmp%2#0)
@@ -9,59 +9,59 @@ main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalP
         let tmp%4#0: uint64 = (txn ApplicationID)
         (assert tmp%4#0)
         let tmp%6#0: bytes = (txna ApplicationArgs 0)
-        switch tmp%6#0 {method "run()void" => block@4, method "test_side_effects(uint64)void" => block@5, method "test_non_trivial_termination_of_clause(uint64,uint64)uint64" => block@6, method "test_case_evaluation_order()void" => block@7, method "test_subject_evaluation()void" => block@8, * => block@11}
+        switch tmp%6#0 {method "run()void" => block@4, method "test_side_effects(uint64)void" => block@5, method "test_non_trivial_termination_of_clause(uint64,uint64)uint64" => block@6, method "test_case_evaluation_order()void" => block@7, method "test_subject_evaluation()void" => block@8, method "test_literal_subject()void" => block@9, * => block@12}
     block@4: // run_route_L5
         exit 1u
     block@5: // test_side_effects_route_L68
-        let tmp%0#6: bytes = (txna ApplicationArgs 1)
-        let len%0#1: uint64 = (len tmp%0#6)
+        let tmp%0#7: bytes = (txna ApplicationArgs 1)
+        let len%0#1: uint64 = (len tmp%0#7)
         let eq%0#1: bool = (== len%0#1 8u)
         (assert eq%0#1) // invalid number of bytes for arc4.uint64
-        let n#1: uint64 = (btoi tmp%0#6)
+        let n#1: uint64 = (btoi tmp%0#7)
         (app_global_put "evalCount" 0u)
-        let tmp%0#7: uint64 = (- n#1 1u)
-        let tmp%1#6: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(tmp%0#7)
-        let tmp%2#5: bool = (== n#1 tmp%1#6)
-        goto tmp%2#5 ? block@32 : block@30
-    block@30: // after_if_else_L72
+        let tmp%0#8: uint64 = (- n#1 1u)
+        let tmp%1#7: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(tmp%0#8)
+        let tmp%2#6: bool = (== n#1 tmp%1#7)
+        goto tmp%2#6 ? block@36 : block@34
+    block@34: // after_if_else_L72
         let tmp%3#5: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(n#1)
         let tmp%4#4: bool = (== n#1 tmp%3#5)
-        goto tmp%4#4 ? block@32 : block@31
-    block@31: // after_if_else_L74
+        goto tmp%4#4 ? block@36 : block@35
+    block@35: // after_if_else_L74
         let tmp%5#4: uint64 = (+ n#1 1u)
         let tmp%6#4: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.increaseEvalAndReturn(tmp%5#4)
-        goto block@32
-    block@32: // L71
+        goto block@36
+    block@36: // L71
         let (maybe_value%0#1: uint64, maybe_exists%0#1: bool) = (app_global_get_ex 0u "evalCount")
         (assert maybe_exists%0#1) // check GlobalState exists
         let tmp%8#2: bool = (== maybe_value%0#1 2u)
         (assert tmp%8#2) // Only two functions should be evaluated
         exit 1u
     block@6: // test_non_trivial_termination_of_clause_route_L83
-        let tmp%0#4: bytes = (txna ApplicationArgs 1)
-        let len%0#0: uint64 = (len tmp%0#4)
+        let tmp%0#5: bytes = (txna ApplicationArgs 1)
+        let len%0#0: uint64 = (len tmp%0#5)
         let eq%0#0: bool = (== len%0#0 8u)
         (assert eq%0#0) // invalid number of bytes for arc4.uint64
-        let n#0: uint64 = (btoi tmp%0#4)
-        let tmp%2#3: bytes = (txna ApplicationArgs 2)
-        let len%1#0: uint64 = (len tmp%2#3)
+        let n#0: uint64 = (btoi tmp%0#5)
+        let tmp%2#4: bytes = (txna ApplicationArgs 2)
+        let len%1#0: uint64 = (len tmp%2#4)
         let eq%1#0: bool = (== len%1#0 8u)
         (assert eq%1#0) // invalid number of bytes for arc4.uint64
-        let y#0: uint64 = (btoi tmp%2#3)
-        let tmp%0#5: bool = (== n#0 1u)
-        goto tmp%0#5 ? block@23 : block@24
-    block@23: // if_body_L85
-        let tmp%1#4: uint64 = (% y#0 2u)
-        goto tmp%1#4 ? block@26 : block@25
-    block@24: // after_if_else_L85
+        let y#0: uint64 = (btoi tmp%2#4)
+        let tmp%0#6: bool = (== n#0 1u)
+        goto tmp%0#6 ? block@27 : block@28
+    block@27: // if_body_L85
+        let tmp%1#5: uint64 = (% y#0 2u)
+        goto tmp%1#5 ? block@30 : block@29
+    block@28: // after_if_else_L85
         let tmp%3#4: uint64 = (* y#0 n#0)
-        goto block@27
-    block@25: // if_body_L86
-        goto block@27
-    block@26: // else_body_L88
-        goto block@27
-    block@27: // after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause_L83
-        let tmp%4#3: uint64 = φ(y#0 <- block@25, n#0 <- block@26, tmp%3#4 <- block@24)
+        goto block@31
+    block@29: // if_body_L86
+        goto block@31
+    block@30: // else_body_L88
+        goto block@31
+    block@31: // after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause_L83
+        let tmp%4#3: uint64 = φ(y#0 <- block@29, n#0 <- block@30, tmp%3#4 <- block@28)
         let aggregate%val_as_bytes%0#0: bytes[8] = (itob tmp%4#3)
         let aggregate%as_Encoded(uint64)%0#0: Encoded(uint64) = aggregate%val_as_bytes%0#0
         let tmp%5#3: Encoded(uint64) = aggregate%as_Encoded(uint64)%0#0
@@ -69,11 +69,11 @@ main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalP
         (log tmp%6#3)
         exit 1u
     block@7: // test_case_evaluation_order_route_L131
-        let tmp%0#3: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(1u)
-        let tmp%1#2: bool = (== tmp%0#3 16u)
-        (assert tmp%1#2) // case before default matches
-        let tmp%2#2: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(2u)
-        let tmp%3#2: bool = (== tmp%2#2 127u)
+        let tmp%0#4: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(1u)
+        let tmp%1#3: bool = (== tmp%0#4 16u)
+        (assert tmp%1#3) // case before default matches
+        let tmp%2#3: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(2u)
+        let tmp%3#2: bool = (== tmp%2#3 127u)
         (assert tmp%3#2) // case after default matches
         let tmp%4#2: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.caseEvaluationOrder(3u)
         let tmp%5#2: bool = (== tmp%4#2 1238u)
@@ -87,35 +87,37 @@ main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalP
         let awst_tmp%0#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(5u)
         let (maybe_value%0#0: uint64, maybe_exists%0#0: bool) = (app_global_get_ex 0u "evalTrace")
         (assert maybe_exists%0#0) // check GlobalState exists
-        let tmp%0#2: uint64 = (* maybe_value%0#0 10u)
-        let tmp%1#1: uint64 = (+ tmp%0#2 9u)
-        let tmp%2#1: bool = (== tmp%1#1 59u)
-        (assert tmp%2#1) // subject is evaluated with only a default clause
+        let tmp%0#3: uint64 = (* maybe_value%0#0 10u)
+        let tmp%1#2: uint64 = (+ tmp%0#3 9u)
+        let tmp%2#2: bool = (== tmp%1#2 59u)
+        (assert tmp%2#2) // subject is evaluated with only a default clause
         (app_global_put "evalTrace" 0u)
         let awst_tmp%1#0: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(5u)
         let tmp%3#1: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(1u)
         let tmp%4#1: bool = (== awst_tmp%1#0 tmp%3#1)
-        goto tmp%4#1 ? block@18 : block@16
-    block@16: // after_if_else_L150
+        goto tmp%4#1 ? block@22 : block@20
+    block@20: // after_if_else_L150
         let tmp%5#1: uint64 = tests/approvals/switch-statements.algo.ts::DemoContract.record(2u)
         let tmp%6#1: bool = (== awst_tmp%1#0 tmp%5#1)
-        goto tmp%6#1 ? block@18 : block@17
-    block@17: // after_if_else_L152
+        goto tmp%6#1 ? block@22 : block@21
+    block@21: // after_if_else_L152
         let (maybe_value%2#0: uint64, maybe_exists%2#0: bool) = (app_global_get_ex 0u "evalTrace")
         (assert maybe_exists%2#0) // check GlobalState exists
         let tmp%7#1: uint64 = (* maybe_value%2#0 10u)
         let tmp%8#1: uint64 = (+ tmp%7#1 9u)
         (app_global_put "evalTrace" tmp%8#1)
-        goto block@18
-    block@18: // L149
+        goto block@22
+    block@22: // L149
         let (maybe_value%3#0: uint64, maybe_exists%3#0: bool) = (app_global_get_ex 0u "evalTrace")
         (assert maybe_exists%3#0) // check GlobalState exists
         let tmp%9#1: bool = (== maybe_value%3#0 5129u)
         (assert tmp%9#1) // subject is evaluated once, before the case expressions
         exit 1u
-    block@11: // after_if_else_L4
+    block@9: // test_literal_subject_route_L160
+        exit 1u
+    block@12: // after_if_else_L4
         fail
-    block@12: // __algots__.defaultCreate_L4
+    block@13: // __algots__.defaultCreate_L4
         let tmp%7#0: uint64 = (txn OnCompletion)
         let tmp%8#0: bool = (! tmp%7#0)
         let tmp%9#0: uint64 = (txn ApplicationID)

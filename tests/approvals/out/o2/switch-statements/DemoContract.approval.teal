@@ -10,16 +10,22 @@ main:
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn NumAppArgs
-    bz main___algots__.defaultCreate@12
+    bz main___algots__.defaultCreate@13
     txn OnCompletion
     !
     assert
     txn ApplicationID
     assert
-    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab 0xe05a66e8 0xd5ce502d // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64", method "test_case_evaluation_order()void", method "test_subject_evaluation()void"
+    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab 0xe05a66e8 0xd5ce502d 0x73f2d24c // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64", method "test_case_evaluation_order()void", method "test_subject_evaluation()void", method "test_literal_subject()void"
     txna ApplicationArgs 0
-    match main_run_route@4 main_test_side_effects_route@5 main_test_non_trivial_termination_of_clause_route@6 main_test_case_evaluation_order_route@7 main_test_subject_evaluation_route@8
+    match main_run_route@4 main_test_side_effects_route@5 main_test_non_trivial_termination_of_clause_route@6 main_test_case_evaluation_order_route@7 main_test_subject_evaluation_route@8 main_run_route@4
     err
+
+main_run_route@4:
+    // tests/approvals/switch-statements.algo.ts:5
+    // run() {
+    intc_1 // 1
+    return
 
 main_test_subject_evaluation_route@8:
     // tests/approvals/switch-statements.algo.ts:96
@@ -74,7 +80,7 @@ main_test_subject_evaluation_route@8:
     // tests/approvals/switch-statements.algo.ts:150-151
     // case this.record(1):
     //   break
-    bnz main_block@18
+    bnz main_block@22
     // tests/approvals/switch-statements.algo.ts:152
     // case this.record(2):
     intc_3 // 2
@@ -84,7 +90,7 @@ main_test_subject_evaluation_route@8:
     // tests/approvals/switch-statements.algo.ts:152-153
     // case this.record(2):
     //   break
-    bnz main_block@18
+    bnz main_block@22
     // tests/approvals/switch-statements.algo.ts:155
     // this.evalTrace.value = this.evalTrace.value * 10 + 9
     intc_0 // 0
@@ -107,7 +113,7 @@ main_test_subject_evaluation_route@8:
     swap
     app_global_put
 
-main_block@18:
+main_block@22:
     // tests/approvals/switch-statements.algo.ts:157
     // assert(this.evalTrace.value === 5129, 'subject is evaluated once, before the case expressions')
     intc_0 // 0
@@ -191,15 +197,15 @@ main_test_non_trivial_termination_of_clause_route@6:
     //   } else {
     //     return n
     //   }
-    bz main_after_if_else@24
+    bz main_after_if_else@28
     // tests/approvals/switch-statements.algo.ts:86
     // if (y % 2 === 0) {
     dup
     intc_3 // 2
     %
-    bnz main_else_body@26
+    bnz main_else_body@30
 
-main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@27:
+main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@31:
     // tests/approvals/switch-statements.algo.ts:83
     // public test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64 {
     itob
@@ -210,21 +216,21 @@ main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_
     intc_1 // 1
     return
 
-main_else_body@26:
+main_else_body@30:
     pop
     dup
     // tests/approvals/switch-statements.algo.ts:83
     // public test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64 {
-    b main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@27
+    b main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@31
 
-main_after_if_else@24:
+main_after_if_else@28:
     // tests/approvals/switch-statements.algo.ts:92
     // return y * n
     dig 1
     *
     // tests/approvals/switch-statements.algo.ts:83
     // public test_non_trivial_termination_of_clause(n: uint64, y: uint64): uint64 {
-    b main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@27
+    b main_after_inlined_tests/approvals/switch-statements.algo.ts::DemoContract.test_non_trivial_termination_of_clause@31
 
 main_test_side_effects_route@5:
     // tests/approvals/switch-statements.algo.ts:68
@@ -255,7 +261,7 @@ main_test_side_effects_route@5:
     // tests/approvals/switch-statements.algo.ts:72-73
     // case this.increaseEvalAndReturn(n - 1):
     //   break
-    bnz main_block@32
+    bnz main_block@36
     // tests/approvals/switch-statements.algo.ts:74
     // case this.increaseEvalAndReturn(n):
     dupn 2
@@ -264,7 +270,7 @@ main_test_side_effects_route@5:
     // tests/approvals/switch-statements.algo.ts:74-75
     // case this.increaseEvalAndReturn(n):
     //   break
-    bnz main_block@32
+    bnz main_block@36
     // tests/approvals/switch-statements.algo.ts:76
     // case this.increaseEvalAndReturn(n + 1):
     dup
@@ -273,7 +279,7 @@ main_test_side_effects_route@5:
     callsub increaseEvalAndReturn
     pop
 
-main_block@32:
+main_block@36:
     // tests/approvals/switch-statements.algo.ts:80
     // assert(this.evalCount.value === 2, 'Only two functions should be evaluated')
     intc_0 // 0
@@ -292,13 +298,7 @@ main_block@32:
     intc_1 // 1
     return
 
-main_run_route@4:
-    // tests/approvals/switch-statements.algo.ts:5
-    // run() {
-    intc_1 // 1
-    return
-
-main___algots__.defaultCreate@12:
+main___algots__.defaultCreate@13:
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn OnCompletion

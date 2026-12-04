@@ -224,6 +224,26 @@ contract DemoContract
     assert(GlobalState["evalTrace"] == 5129, comment=subject is evaluated once, before the case expressions)
   }
   
+  test_literal_subject(): void
+  {
+    result: uint64 = 0
+    if (1 == 1) {
+      goto #switch₁ᶜ₀
+    }
+    goto #switch₁ᶜ₁
+    #switch₁ᶜ₀:
+    result: uint64 = 20
+    goto #switch₁ᵇ
+    #switch₁ᶜ₁:
+    result: uint64 = 30
+    #switch₁ᵇ:
+    assert(result == 20, comment=literal subject matches case)
+    goto #switch₂ᶜ₀
+    #switch₂ᶜ₀:
+    result: uint64 = 40
+    assert(result == 40, comment=literal subject with only a default clause)
+  }
+  
   __algots__.defaultCreate(): void
   {
   }

@@ -8,18 +8,24 @@ main:
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn NumAppArgs
-    bz main___algots__.defaultCreate@12
+    bz main___algots__.defaultCreate@13
     txn OnCompletion
     !
     assert
     txn ApplicationID
     assert
-    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab 0xe05a66e8 0xd5ce502d // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64", method "test_case_evaluation_order()void", method "test_subject_evaluation()void"
+    pushbytess 0xa6ff944a 0x97d4cf00 0xa81a47ab 0xe05a66e8 0xd5ce502d 0x73f2d24c // method "run()void", method "test_side_effects(uint64)void", method "test_non_trivial_termination_of_clause(uint64,uint64)uint64", method "test_case_evaluation_order()void", method "test_subject_evaluation()void", method "test_literal_subject()void"
     txna ApplicationArgs 0
-    match run test_side_effects test_non_trivial_termination_of_clause test_case_evaluation_order test_subject_evaluation
+    match run test_side_effects test_non_trivial_termination_of_clause test_case_evaluation_order test_subject_evaluation main_test_literal_subject_route@9
     err
 
-main___algots__.defaultCreate@12:
+main_test_literal_subject_route@9:
+    // tests/approvals/switch-statements.algo.ts:160
+    // public test_literal_subject() {
+    intc_0 // 1
+    return
+
+main___algots__.defaultCreate@13:
     // tests/approvals/switch-statements.algo.ts:4
     // export class DemoContract extends Contract {
     txn OnCompletion
