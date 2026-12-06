@@ -46,14 +46,14 @@ const output = {
   scripts: {},
   files: ['**'],
   ...pick(packageJson, ...(standardSectionWhitelist as (keyof typeof packageJson)[])),
-  main: './index.js',
+  main: './index.mjs',
   module: './index.mjs',
   types: './index.d.ts',
   type: 'module',
   exports: {
-    '.': { types: './index.d.ts', import: './index.mjs', require: './index.js' },
-    './arc4': { types: './arc4/index.d.ts', import: './arc4/index.mjs', require: './arc4/index.js' },
-    './op': { types: './op.d.ts', import: './op.mjs', require: './op.js' },
+    '.': { types: './index.d.ts', import: './index.mjs', require: './index.mjs' },
+    './arc4': { types: './arc4/index.d.ts', import: './arc4/index.mjs', require: './arc4/index.mjs' },
+    './op': { types: './op.d.ts', import: './op.mjs', require: './op.mjs' },
   },
 }
 
