@@ -74,8 +74,8 @@ export class LogicalExpressionBuilder extends WrappingInstanceBuilder {
   boolEval(sourceLocation: SourceLocation, negate = false): Expression {
     return new BooleanExpressionBuilder(
       nodeFactory.booleanBinaryOperation({
-        left: this.left.boolEval(sourceLocation),
-        right: this.right.boolEval(sourceLocation),
+        left: this.left.boolEval(this.left.sourceLocation),
+        right: this.right.boolEval(this.right.sourceLocation),
         op: this.op,
         sourceLocation: this.sourceLocation,
       }),
