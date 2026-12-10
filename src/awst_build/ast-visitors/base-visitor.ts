@@ -28,10 +28,10 @@ import { CloneFunctionBuilder } from '../eb/clone-function-builder'
 import { ArrayLiteralExpressionBuilder } from '../eb/literal/array-literal-expression-builder'
 import { BigIntLiteralExpressionBuilder } from '../eb/literal/big-int-literal-expression-builder'
 import { createConditionalExpression } from '../eb/literal/conditional-expression-builder'
-import { LogicalExpressionBuilder } from '../eb/logical-expression-builder'
 import { NumericLiteralExpressionBuilder } from '../eb/literal/numeric-literal-expression-builder'
 import type { ObjectLiteralPart } from '../eb/literal/object-literal-expression-builder'
 import { ObjectLiteralExpressionBuilder } from '../eb/literal/object-literal-expression-builder'
+import { LogicalExpressionBuilder } from '../eb/logical-expression-builder'
 import { NamespaceBuilder } from '../eb/namespace-builder'
 import { OmittedExpressionBuilder } from '../eb/omitted-expression-builder'
 import { OptionalExpressionBuilder } from '../eb/optional-expression-builder'
@@ -398,8 +398,8 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
 
         return new BooleanExpressionBuilder(
           nodeFactory.booleanBinaryOperation({
-            left: requireExpressionOfType(left, boolPType),
-            right: requireExpressionOfType(right, boolPType),
+            left: left.boolEval(left.sourceLocation),
+            right: right.boolEval(right.sourceLocation),
             sourceLocation,
             op: LogicalOpSyntaxes[binaryOpKind],
           }),

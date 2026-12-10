@@ -47,6 +47,18 @@ function mixedTypesInBooleanContext(a: uint64, c: string, d: bytes): void {
   assert(hits === 3)
 }
 
+/**
+ * `uint64 && boolean` is typed as `boolean` by TypeScript.
+ *
+ * NOTE: This may not be 100% correct. The uint64-branded 0 is dropped by tsc
+ */
+function nestedInBooleanTypedLogical(a: uint64, b: uint64, flag: boolean): boolean {
+  if ((a || b) && flag) {
+    return true
+  }
+  return false
+}
+
 function accessControl(callerRole: string, adminRole: string): boolean {
   if ((callerRole || 'guest') !== (adminRole || 'admin')) {
     return false
@@ -74,6 +86,11 @@ class LogicalExpressionsInConditions extends BaseContract {
     valueInsideCondition(0, 5)
     valuesOutsideCondition(0, 5)
     mixedTypesInBooleanContext(0, '', Bytes('x'))
+
+    assert(nestedInBooleanTypedLogical(0, 5, true))
+    assert(!nestedInBooleanTypedLogical(0, 0, true))
+    assert(!nestedInBooleanTypedLogical(0, 5, false))
+    assert(!nestedInBooleanTypedLogical(5, 0, false), '(a || b) && flag groups as and(or(a, b), flag)')
 
     assert(whileCondition(0, 3) === 3)
     assert(whileCondition(2, 3) === 2)

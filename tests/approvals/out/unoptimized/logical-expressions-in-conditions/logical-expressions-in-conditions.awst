@@ -47,6 +47,13 @@ subroutine mixedTypesInBooleanContext(a: uint64, c: string, d: bytes): void
   assert(Boolean(len(d)) and Boolean(len(c)) or Boolean(len(d)), comment=assert with mixed operand types)
   assert(hits == 3)
 }
+subroutine nestedInBooleanTypedLogical(a: uint64, b: uint64, flag: bool): bool
+{
+  if (Boolean(a) or Boolean(b) and flag) {
+    return True
+  }
+  return False
+}
 subroutine accessControl(callerRole: string, adminRole: string): bool
 {
   if ((Boolean(len(callerRole)) ? callerRole : "guest") != (Boolean(len(adminRole)) ? adminRole : "admin")) {
@@ -76,6 +83,10 @@ contract LogicalExpressionsInConditions
     tests/approvals/logical-expressions-in-conditions.algo.ts::valueInsideCondition(0, 5)
     tests/approvals/logical-expressions-in-conditions.algo.ts::valuesOutsideCondition(0, 5)
     tests/approvals/logical-expressions-in-conditions.algo.ts::mixedTypesInBooleanContext(0, "", "x")
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 5, True))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 0, True))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 5, False))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(5, 0, False), comment=(a || b) && flag groups as and(or(a, b), flag))
     assert(tests/approvals/logical-expressions-in-conditions.algo.ts::whileCondition(0, 3) == 3)
     assert(tests/approvals/logical-expressions-in-conditions.algo.ts::whileCondition(2, 3) == 2)
     assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::accessControl("", ""), comment=empty roles must not match)
