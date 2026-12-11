@@ -1,0 +1,106 @@
+subroutine id(x: uint64): uint64
+{
+  return x
+}
+subroutine valueInsideCondition(a: uint64, b: uint64): void
+{
+  hits: uint64 = 0
+  if (tests/approvals/logical-expressions-in-conditions.algo.ts::id((Boolean(a) ? a : b)) == 5) {
+    hits: uint64 = hits + 1
+  }
+  if ((Boolean(a) ? a : b) + 1 == 6) {
+    hits: uint64 = hits + 1
+  }
+  if ((Boolean(a) ? a : b) == 5) {
+    hits: uint64 = hits + 1
+  }
+  if ((Boolean(a) ? a : b) >= 5) {
+    hits: uint64 = hits + 1
+  }
+  if ((Boolean(b) ? a : b) == 0) {
+    hits: uint64 = hits + 1
+  }
+  assert(hits == 5, comment=logical value inside condition)
+}
+subroutine valuesOutsideCondition(a: uint64, b: uint64): void
+{
+  or: uint64 = (Boolean(a) ? a : b)
+  and: uint64 = (Boolean(b) ? a : b)
+  assert(or == 5)
+  assert(and == 0)
+  assert((Boolean(b) ? b : a) == 5)
+  assert((Boolean(a) ? b : a) == 0)
+}
+subroutine mixedTypesInBooleanContext(a: uint64, c: string, d: bytes): void
+{
+  hits: uint64 = 0
+  if (Boolean(a) or Boolean(len(c)) and Boolean(len(d))) {
+    hits: uint64 = hits + 100
+  }
+  if (!Boolean(a) and Boolean(len(d))) {
+    hits: uint64 = hits + 1
+  }
+  if (Boolean(len(c)) or Boolean(len(d))) {
+    hits: uint64 = hits + 1
+  }
+  hits: uint64 = hits + (Boolean(a) and Boolean(len(d)) or Boolean(len(d)) ? 1 : 100)
+  assert(Boolean(len(d)) and Boolean(len(c)) or Boolean(len(d)), comment=assert with mixed operand types)
+  assert(hits == 3)
+}
+subroutine nestedInBooleanTypedLogical(a: uint64, b: uint64, flag: bool): bool
+{
+  if (Boolean(a) or Boolean(b) and flag) {
+    return True
+  }
+  return False
+}
+subroutine accessControl(callerRole: string, adminRole: string): bool
+{
+  if ((Boolean(len(callerRole)) ? callerRole : "guest") != (Boolean(len(adminRole)) ? adminRole : "admin")) {
+    return False
+  }
+  return True
+}
+subroutine minimumPayment(deposit: uint64, minDeposit: uint64, price: uint64, minPrice: uint64): bool
+{
+  if ((Boolean(deposit) ? deposit : minDeposit) < (Boolean(price) ? price : minPrice)) {
+    return False
+  }
+  return True
+}
+subroutine whileCondition(a: uint64, b: uint64): uint64
+{
+  i: uint64 = 0
+  while ((Boolean(a) ? a : b) > i) {
+    i: uint64 = i + 1
+  }
+  return i
+}
+contract LogicalExpressionsInConditions
+{
+  approvalProgram(): bool
+  {
+    tests/approvals/logical-expressions-in-conditions.algo.ts::valueInsideCondition(0, 5)
+    tests/approvals/logical-expressions-in-conditions.algo.ts::valuesOutsideCondition(0, 5)
+    tests/approvals/logical-expressions-in-conditions.algo.ts::mixedTypesInBooleanContext(0, "", "x")
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 5, True))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 0, True))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(0, 5, False))
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::nestedInBooleanTypedLogical(5, 0, False), comment=(a || b) && flag groups as and(or(a, b), flag))
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::whileCondition(0, 3) == 3)
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::whileCondition(2, 3) == 2)
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::accessControl("", ""), comment=empty roles must not match)
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::accessControl("guest", "root"), comment=guest is not root)
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::accessControl("root", "root"), comment=root is root)
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::minimumPayment(0, 1, 0, 10), comment=min deposit is below min price)
+    assert(!tests/approvals/logical-expressions-in-conditions.algo.ts::minimumPayment(5, 1, 10, 1), comment=deposit is below price)
+    assert(tests/approvals/logical-expressions-in-conditions.algo.ts::minimumPayment(10, 1, 10, 1), comment=deposit covers price)
+    return True
+  }
+  
+  clearProgram(): bool
+  {
+    return True
+  }
+  
+}

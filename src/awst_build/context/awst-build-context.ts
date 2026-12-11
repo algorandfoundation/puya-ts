@@ -20,7 +20,6 @@ import { arc4BaseContractType, baseContractType, ClusteredContractClassType } fr
 import type { SymbolName } from '../symbol-name'
 import { typeRegistry } from '../type-registry'
 import { TypeResolver } from '../type-resolver'
-import { EvaluationContext } from './evaluation-context'
 import { SwitchLoopContext } from './switch-loop-context'
 import { UniqueNameResolver } from './unique-name-resolver'
 
@@ -81,11 +80,6 @@ export abstract class AwstBuildContext {
   abstract addConstant(identifier: ts.Identifier, builder: InstanceBuilder): void
 
   /**
-   * Retrieve the evaluation context
-   */
-  abstract get evaluationCtx(): EvaluationContext
-
-  /**
    * Retrieve the switch loop context
    */
   abstract get switchLoopCtx(): SwitchLoopContext
@@ -142,7 +136,6 @@ export abstract class AwstBuildContext {
 type RunDeferred = <T>(action: () => T) => () => T
 
 class AwstBuildContextImpl extends AwstBuildContext {
-  readonly evaluationCtx = new EvaluationContext()
   readonly switchLoopCtx = new SwitchLoopContext()
   readonly typeResolver: TypeResolver
   readonly typeChecker: ts.TypeChecker

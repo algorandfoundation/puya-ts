@@ -27,10 +27,11 @@ import { BooleanExpressionBuilder } from '../eb/boolean-expression-builder'
 import { CloneFunctionBuilder } from '../eb/clone-function-builder'
 import { ArrayLiteralExpressionBuilder } from '../eb/literal/array-literal-expression-builder'
 import { BigIntLiteralExpressionBuilder } from '../eb/literal/big-int-literal-expression-builder'
-import { ConditionalExpressionBuilder } from '../eb/literal/conditional-expression-builder'
+import { createConditionalExpression } from '../eb/literal/conditional-expression-builder'
 import { NumericLiteralExpressionBuilder } from '../eb/literal/numeric-literal-expression-builder'
 import type { ObjectLiteralPart } from '../eb/literal/object-literal-expression-builder'
 import { ObjectLiteralExpressionBuilder } from '../eb/literal/object-literal-expression-builder'
+import { LogicalExpressionBuilder } from '../eb/logical-expression-builder'
 import { NamespaceBuilder } from '../eb/namespace-builder'
 import { OmittedExpressionBuilder } from '../eb/omitted-expression-builder'
 import { OptionalExpressionBuilder } from '../eb/optional-expression-builder'
@@ -38,10 +39,9 @@ import { SpreadExpressionBuilder } from '../eb/spread-expression-builder'
 import { StringExpressionBuilder, stringFromTemplate } from '../eb/string-expression-builder'
 import { requireExpressionOfType, requireInstanceBuilder } from '../eb/util'
 import { concatArrays } from '../eb/util/array/concat'
-import type { PType } from '../ptypes'
 import { BigIntLiteralPType, boolPType, NumericLiteralPType, TransientType } from '../ptypes'
 import { containsMutableType, isMutableType } from '../ptypes/visitors/contains-mutable-visitor'
-import { instanceEb, typeRegistry } from '../type-registry'
+import { instanceEb } from '../type-registry'
 import { handleAssignment } from './assignments'
 import { TextVisitor } from './text-visitor'
 
@@ -335,7 +335,6 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
   }
 
   evaluateCondition(nodeOrBuilder: ts.Expression | NodeBuilder, negate = false): Expression {
-    using _ = this.context.evaluationCtx.enterBooleanContext()
     if (nodeOrBuilder instanceof NodeBuilder) {
       return requireInstanceBuilder(nodeOrBuilder).boolEval(nodeOrBuilder.sourceLocation, negate)
     } else {
@@ -380,14 +379,10 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
       const right = requireInstanceBuilder(this.baseAccept(node.right))
       return left.binaryOp(right, BinaryOpSyntaxes[binaryOpKind], sourceLocation)
     } else if (isKeyOf(binaryOpKind, AugmentedAssignmentBinaryOp)) {
-      using _ = this.context.evaluationCtx.leaveBooleanContext()
-
       const left = requireInstanceBuilder(this.baseAccept(node.left))
       const right = requireInstanceBuilder(this.baseAccept(node.right))
       return left.augmentedAssignment(right, AugmentedAssignmentBinaryOp[binaryOpKind], sourceLocation)
     } else if (binaryOpKind === ts.SyntaxKind.EqualsToken) {
-      using _ = this.context.evaluationCtx.leaveBooleanContext()
-
       const left = requireInstanceBuilder(this.baseAccept(node.left))
       const right = requireInstanceBuilder(this.baseAccept(node.right))
       return handleAssignment(this.context, left, right, sourceLocation, isStatement)
@@ -403,19 +398,8 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
 
         return new BooleanExpressionBuilder(
           nodeFactory.booleanBinaryOperation({
-            left: requireExpressionOfType(left, boolPType),
-            right: requireExpressionOfType(right, boolPType),
-            sourceLocation,
-            op: LogicalOpSyntaxes[binaryOpKind],
-          }),
-        )
-      } else if (this.context.evaluationCtx.isBoolean) {
-        const left = requireInstanceBuilder(this.baseAccept(node.left))
-        const right = requireInstanceBuilder(this.baseAccept(node.right))
-        return new BooleanExpressionBuilder(
-          nodeFactory.booleanBinaryOperation({
-            left: left.boolEval(sourceLocation),
-            right: right.boolEval(sourceLocation),
+            left: left.boolEval(left.sourceLocation),
+            right: right.boolEval(right.sourceLocation),
             sourceLocation,
             op: LogicalOpSyntaxes[binaryOpKind],
           }),
@@ -423,18 +407,9 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
       } else {
         const left = requireInstanceBuilder(this.baseAccept(node.left))
         const right = requireInstanceBuilder(this.baseAccept(node.right))
-        const leftSingle = left.singleEvaluation()
-        const isOr = binaryOpKind === ts.SyntaxKind.BarBarToken
-        return this.createConditionalExpression({
-          sourceLocation,
-          condition: this.evaluateCondition(leftSingle),
-          whenTrue: isOr ? leftSingle : right,
-          whenFalse: isOr ? right : leftSingle,
-          ptype: ptype,
-        })
+        return new LogicalExpressionBuilder({ left, right, op: LogicalOpSyntaxes[binaryOpKind], ptype, sourceLocation })
       }
     } else if (isKeyOf(binaryOpKind, AugmentedAssignmentLogicalOpSyntaxes)) {
-      using _ = this.context.evaluationCtx.leaveBooleanContext()
       const left = requireInstanceBuilder(this.baseAccept(node.left))
       const right = requireInstanceBuilder(this.baseAccept(node.right))
       const expr = new BooleanExpressionBuilder(
@@ -466,43 +441,13 @@ export abstract class BaseVisitor implements Visitor<Expressions, NodeBuilder> {
     const whenTrue = requireInstanceBuilder(this.baseAccept(node.whenTrue))
     const whenFalse = requireInstanceBuilder(this.baseAccept(node.whenFalse))
     const ptype = this.context.getPTypeForNode(node)
-    return this.createConditionalExpression({
+    return createConditionalExpression({
       condition,
       sourceLocation,
       whenFalse,
       whenTrue,
       ptype,
     })
-  }
-
-  createConditionalExpression({
-    condition,
-    ptype,
-    whenFalse,
-    whenTrue,
-    sourceLocation,
-  }: {
-    ptype: PType
-    condition: Expression
-    whenTrue: InstanceBuilder
-    whenFalse: InstanceBuilder
-    sourceLocation: SourceLocation
-  }): InstanceBuilder {
-    // If the expression has a wtype, we can resolve it immediately - if not, we defer the resolution until we have more context
-    // (eg. the type of the assignment target)
-    if (!(ptype instanceof TransientType) && ptype.wtype) {
-      return typeRegistry.getInstanceEb(
-        nodeFactory.conditionalExpression({
-          sourceLocation: sourceLocation,
-          falseExpr: requireExpressionOfType(whenFalse, ptype),
-          trueExpr: requireExpressionOfType(whenTrue, ptype),
-          condition: condition,
-          wtype: ptype.wtypeOrThrow,
-        }),
-        ptype,
-      )
-    }
-    return new ConditionalExpressionBuilder({ sourceLocation, condition, whenTrue, whenFalse, ptype })
   }
 
   visitTemplateExpression(node: ts.TemplateExpression): NodeBuilder {

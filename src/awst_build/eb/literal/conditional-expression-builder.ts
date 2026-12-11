@@ -4,10 +4,11 @@ import type { SourceLocation } from '../../../awst/source-location'
 import { wtypes } from '../../../awst/wtypes'
 
 import type { PType, PTypeOrClass } from '../../ptypes'
+import { TransientType } from '../../ptypes'
 import { typeRegistry } from '../../type-registry'
 import type { InstanceBuilder } from '../index'
 import { LiteralExpressionBuilder } from '../literal-expression-builder'
-import { requireBuilderOfType, resolvableToType } from '../util'
+import { requireBuilderOfType, requireExpressionOfType, resolvableToType } from '../util'
 
 export class ConditionalExpressionBuilder extends LiteralExpressionBuilder {
   readonly isConstant = false
@@ -74,4 +75,34 @@ export class ConditionalExpressionBuilder extends LiteralExpressionBuilder {
   checkForUnclonedMutables(scenario: string): boolean {
     return this.whenTrue.checkForUnclonedMutables(scenario) || this.whenFalse.checkForUnclonedMutables(scenario)
   }
+}
+
+export function createConditionalExpression({
+  condition,
+  ptype,
+  whenFalse,
+  whenTrue,
+  sourceLocation,
+}: {
+  ptype: PType
+  condition: Expression
+  whenTrue: InstanceBuilder
+  whenFalse: InstanceBuilder
+  sourceLocation: SourceLocation
+}): InstanceBuilder {
+  // If the expression has a wtype, we can resolve it immediately - if not, we defer the resolution until we have more context
+  // (eg. the type of the assignment target)
+  if (!(ptype instanceof TransientType) && ptype.wtype) {
+    return typeRegistry.getInstanceEb(
+      nodeFactory.conditionalExpression({
+        sourceLocation: sourceLocation,
+        falseExpr: requireExpressionOfType(whenFalse, ptype),
+        trueExpr: requireExpressionOfType(whenTrue, ptype),
+        condition: condition,
+        wtype: ptype.wtypeOrThrow,
+      }),
+      ptype,
+    )
+  }
+  return new ConditionalExpressionBuilder({ sourceLocation, condition, whenTrue, whenFalse, ptype })
 }
