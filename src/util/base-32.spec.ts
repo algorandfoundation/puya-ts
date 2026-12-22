@@ -28,4 +28,11 @@ describe('base-32 encoding', () => {
       expect(decoded).toStrictEqual(value)
     })
   })
+
+  it('rejects embedded padding characters and invalid base32 lengths', () => {
+    expect(() => base32ToUint8Array('A=B=C=D')).toThrow('Invalid base32 char =')
+    expect(() => base32ToUint8Array('A')).toThrow('Invalid length for base32 string')
+    expect(() => base32ToUint8Array('AAA')).toThrow('Invalid length for base32 string')
+    expect(() => base32ToUint8Array('AAAAAA')).toThrow('Invalid length for base32 string')
+  })
 })
