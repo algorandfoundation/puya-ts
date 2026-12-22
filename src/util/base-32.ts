@@ -3,14 +3,16 @@ const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.split('')
 const CHAR_TO_NUM = BASE32_ALPHABET.reduce((acc, cur, index) => ((acc[cur] = index), acc), {} as Record<string, number>)
 
 export const base32ToUint8Array = (value: string): Uint8Array => {
-  let allChars = value
-    .split('')
-    .filter((c) => c !== '=')
-    .map((c) => {
-      const cUpper = c.toUpperCase()
-      if (cUpper in CHAR_TO_NUM) return CHAR_TO_NUM[cUpper]
-      throw new Error(`Invalid base32 char ${c}`)
-    })
+  const unpadded = value.replace(/=+$/, '')
+  const rem = unpadded.length % 8
+  if (rem === 1 || rem === 3 || rem === 6) {
+    throw new Error('Invalid length for base32 string')
+  }
+  let allChars = unpadded.split('').map((c) => {
+    const cUpper = c.toUpperCase()
+    if (cUpper in CHAR_TO_NUM) return CHAR_TO_NUM[cUpper]
+    throw new Error(`Invalid base32 char ${c}`)
+  })
   const bytes = new Array<number>()
   while (allChars.length) {
     const [a, b, c, d, e, f, g, h, ...rest] = allChars
