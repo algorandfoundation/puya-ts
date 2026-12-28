@@ -1,0 +1,163 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 1 4 3 2
+    // tests/approvals/compile-allocation-overrides.algo.ts:5
+    // export class CompileAllocationOverrides extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@5
+    pushbytes 0x7aed4f17 // method "test_allocation_overrides()void"
+    txna ApplicationArgs 0
+    match main_test_allocation_overrides_route@3
+    err
+
+main_test_allocation_overrides_route@3:
+    // tests/approvals/compile-allocation-overrides.algo.ts:6
+    // test_allocation_overrides() {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    assert
+    // tests/approvals/compile-allocation-overrides.algo.ts:16-27
+    // const app = itxn
+    //   .applicationCall({
+    //     appArgs: [methodSelector('create()void')],
+    //     approvalProgram: compiled.approvalProgram,
+    //     clearStateProgram: compiled.clearStateProgram,
+    //     extraProgramPages: compiled.extraProgramPages,
+    //     globalNumUint: compiled.globalUints,
+    //     globalNumBytes: compiled.globalBytes,
+    //     localNumUint: compiled.localUints,
+    //     localNumBytes: compiled.localBytes,
+    //   })
+    //   .submit().createdApp
+    itxn_begin
+    // tests/approvals/compile-allocation-overrides.algo.ts:13
+    // localBytes: 4,
+    intc_1 // 4
+    itxn_field LocalNumByteSlice
+    // tests/approvals/compile-allocation-overrides.algo.ts:12
+    // localUints: 3,
+    intc_2 // 3
+    itxn_field LocalNumUint
+    // tests/approvals/compile-allocation-overrides.algo.ts:8-14
+    // const compiled = compile(HelloTemplate, {
+    //   templateVars: { GREETING: 'hey' },
+    //   extraProgramPages: 1,
+    //   globalUints: 2,
+    //   localUints: 3,
+    //   localBytes: 4,
+    // })
+    intc_0 // 1
+    itxn_field GlobalNumByteSlice
+    // tests/approvals/compile-allocation-overrides.algo.ts:11
+    // globalUints: 2,
+    intc_3 // 2
+    itxn_field GlobalNumUint
+    // tests/approvals/compile-allocation-overrides.algo.ts:10
+    // extraProgramPages: 1,
+    intc_0 // 1
+    itxn_field ExtraProgramPages
+    // tests/approvals/compile-allocation-overrides.algo.ts:8-14
+    // const compiled = compile(HelloTemplate, {
+    //   templateVars: { GREETING: 'hey' },
+    //   extraProgramPages: 1,
+    //   globalUints: 2,
+    //   localUints: 3,
+    //   localBytes: 4,
+    // })
+    pushbytes base64(C4EBQw==)
+    itxn_field ClearStateProgramPages
+    pushbytes base64(CyAEAAIBBCYECGdyZWV0aW5nASAEFR98dQNoZXkxGEAAAygrZ4ICBCQ3jTwEoOgYcjYaAI4CALQArDEZFEQxGEEAk4ICBNCiggAEUYC6IDYaAI4CAFgAAQA2GgFJFUsBIllJJRJESwJLAUsDUiJZgQYISwMjWUlLAhJESwRLAUsFUkkiWSMITwMITwQSRCIoZUQpUE4ETgRSVwIAUExXAgBQSRUWVwYCTFAqTFCwJEM2GgFJIlkjCEsBFRJEVwIAIihlRClQTFBJFRZXBgJMUCpMULAkQ4AETFxhujYaAI4BAAEAJEMxGSUSMRgQQzEZgQUSMRgQQw==)
+    itxn_field ApprovalProgramPages
+    // tests/approvals/compile-allocation-overrides.algo.ts:18
+    // appArgs: [methodSelector('create()void')],
+    pushbytes 0x4c5c61ba // method "create()void"
+    itxn_field ApplicationArgs
+    // tests/approvals/compile-allocation-overrides.algo.ts:16-26
+    // const app = itxn
+    //   .applicationCall({
+    //     appArgs: [methodSelector('create()void')],
+    //     approvalProgram: compiled.approvalProgram,
+    //     clearStateProgram: compiled.clearStateProgram,
+    //     extraProgramPages: compiled.extraProgramPages,
+    //     globalNumUint: compiled.globalUints,
+    //     globalNumBytes: compiled.globalBytes,
+    //     localNumUint: compiled.localUints,
+    //     localNumBytes: compiled.localBytes,
+    //   })
+    pushint 6
+    itxn_field TypeEnum
+    pushint 0
+    itxn_field Fee
+    // tests/approvals/compile-allocation-overrides.algo.ts:16-27
+    // const app = itxn
+    //   .applicationCall({
+    //     appArgs: [methodSelector('create()void')],
+    //     approvalProgram: compiled.approvalProgram,
+    //     clearStateProgram: compiled.clearStateProgram,
+    //     extraProgramPages: compiled.extraProgramPages,
+    //     globalNumUint: compiled.globalUints,
+    //     globalNumBytes: compiled.globalBytes,
+    //     localNumUint: compiled.localUints,
+    //     localNumBytes: compiled.localBytes,
+    //   })
+    //   .submit().createdApp
+    itxn_submit
+    itxn CreatedApplicationID
+    // tests/approvals/compile-allocation-overrides.algo.ts:29
+    // assert(op.AppParams.appExtraProgramPages(app)[0] === 1, 'extraProgramPages should be overridden')
+    dup
+    app_params_get AppExtraProgramPages
+    pop
+    intc_0 // 1
+    ==
+    assert // extraProgramPages should be overridden
+    // tests/approvals/compile-allocation-overrides.algo.ts:30
+    // assert(op.AppParams.appGlobalNumUint(app)[0] === 2, 'globalUints should be overridden')
+    dup
+    app_params_get AppGlobalNumUint
+    pop
+    intc_3 // 2
+    ==
+    assert // globalUints should be overridden
+    // tests/approvals/compile-allocation-overrides.algo.ts:31
+    // assert(op.AppParams.appGlobalNumByteSlice(app)[0] === 1, 'globalBytes should not be overridden')
+    dup
+    app_params_get AppGlobalNumByteSlice
+    pop
+    intc_0 // 1
+    ==
+    assert // globalBytes should not be overridden
+    // tests/approvals/compile-allocation-overrides.algo.ts:32
+    // assert(op.AppParams.appLocalNumUint(app)[0] === 3, 'localUints should be overridden')
+    dup
+    app_params_get AppLocalNumUint
+    pop
+    intc_2 // 3
+    ==
+    assert // localUints should be overridden
+    // tests/approvals/compile-allocation-overrides.algo.ts:33
+    // assert(op.AppParams.appLocalNumByteSlice(app)[0] === 4, 'localBytes should be overridden')
+    app_params_get AppLocalNumByteSlice
+    pop
+    intc_1 // 4
+    ==
+    assert // localBytes should be overridden
+    // tests/approvals/compile-allocation-overrides.algo.ts:6
+    // test_allocation_overrides() {
+    intc_0 // 1
+    return
+
+main___algots__.defaultCreate@5:
+    // tests/approvals/compile-allocation-overrides.algo.ts:5
+    // export class CompileAllocationOverrides extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
