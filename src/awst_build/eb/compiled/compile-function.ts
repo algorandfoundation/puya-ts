@@ -92,10 +92,10 @@ function parseTemplateVars(options: InstanceBuilder | undefined): { prefix: stri
 
 const allocationOverrides = {
   extraProgramPages: [TxnField.ExtraProgramPages, uint64PType],
-  globalUints: [TxnField.ExtraProgramPages, uint64PType],
-  globalBytes: [TxnField.ExtraProgramPages, uint64PType],
-  localUints: [TxnField.ExtraProgramPages, uint64PType],
-  localBytes: [TxnField.ExtraProgramPages, uint64PType],
+  globalUints: [TxnField.GlobalNumUint, uint64PType],
+  globalBytes: [TxnField.GlobalNumByteSlice, uint64PType],
+  localUints: [TxnField.LocalNumUint, uint64PType],
+  localBytes: [TxnField.LocalNumByteSlice, uint64PType],
 } as const
 
 function parseAllocationOverrides(options: InstanceBuilder | undefined): Map<TxnField, Expression> {
