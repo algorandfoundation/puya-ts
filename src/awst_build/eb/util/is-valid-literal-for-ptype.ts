@@ -19,7 +19,7 @@ export function isValidLiteralForPType(literalValue: ConstantValue, ptype: PType
     return typeof literalValue === 'bigint' && 0 <= literalValue && literalValue < 2n ** 64n
   }
   if (ptype.equals(biguintPType)) {
-    return typeof literalValue === 'bigint' && 0 <= literalValue && literalValue < 2n ** 512n
+    return typeof literalValue === 'bigint' && 0 <= literalValue && literalValue < 2n ** 32768n
   }
   if (ptype instanceof UintNType) {
     return (
