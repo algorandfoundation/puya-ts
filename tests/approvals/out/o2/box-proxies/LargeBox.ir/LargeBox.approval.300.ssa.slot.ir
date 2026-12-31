@@ -27,6 +27,7 @@ main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalP
         goto block@13
     block@18: // after_while_L20
         (box_create "large" 12800u)
+        let (aggregate%box_get%2#0: bytes[12800], aggregate%box_get%3#0: bool) = (box_get "large")
         let item_index_internal%0#0: uint64 = 0u
         goto block@9
     block@9: // for_header_L275
@@ -34,14 +35,14 @@ main @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalP
         let continue_looping%0#0: bool = (< temp.0#0 200u)
         goto continue_looping%0#0 ? block@10 : block@11
     block@10: // for_body_L275
-        let box%element_offset%0#0: uint64 = (* temp.0#0 64u)
-        let temp.1#0: Encoded(uint8[32],uint64,uint64,uint64,uint64) = (box_extract "large" box%element_offset%0#0 64u) // on error: index out of bounds
+        let aggregate%bytes_offset%0#0: uint64 = (* temp.0#0 64u)
+        let temp.1#0: Encoded(uint8[32],uint64,uint64,uint64,uint64) = (extract3 aggregate%box_get%2#0 aggregate%bytes_offset%0#0 64u) // on error: index access is out of bounds
         let tmp%3#1: uint64 = (+ temp.0#0 10u)
         let aggregate%val_as_bytes%0#0: bytes[8] = (itob tmp%3#1)
         let x#1: Encoded(uint8[32],uint64,uint64,uint64,uint64) = ((replace2 32) temp.1#0 aggregate%val_as_bytes%0#0)
-        (box_replace "large" box%element_offset%0#0 x#1) // on error: index out of bounds
-        let box%box_extract%2#0: Encoded(uint8[32],uint64,uint64,uint64,uint64) = (box_extract "large" box%element_offset%0#0 64u) // on error: index out of bounds
-        let tmp%4#1: uint64 = (extract_uint64 box%box_extract%2#0 32u)
+        (box_replace "large" aggregate%bytes_offset%0#0 x#1) // on error: index out of bounds
+        let box%box_extract%1#0: Encoded(uint8[32],uint64,uint64,uint64,uint64) = (box_extract "large" aggregate%bytes_offset%0#0 64u) // on error: index out of bounds
+        let tmp%4#1: uint64 = (extract_uint64 box%box_extract%1#0 32u)
         let tmp%6#1: bool = (== tmp%4#1 tmp%3#1)
         (assert tmp%6#1)
         let item_index_internal%0#2: uint64 = (+ temp.0#0 1u)

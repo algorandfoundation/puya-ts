@@ -24,6 +24,9 @@ main:
     err
 
 main_testObjectMap_route@9:
+    // tests/approvals/local-map.algo.ts:62
+    // objectMap = LocalMap<{ a: string; b: uint64 }, uint64>()
+    pushbytes "objectMap"
     // tests/approvals/local-map.algo.ts:85
     // testObjectMap(a: string, b: uint64) {
     txna ApplicationArgs 1
@@ -61,8 +64,6 @@ main_testObjectMap_route@9:
     concat
     // tests/approvals/local-map.algo.ts:62
     // objectMap = LocalMap<{ a: string; b: uint64 }, uint64>()
-    pushbytes "objectMap"
-    swap
     concat
     // tests/approvals/local-map.algo.ts:86
     // this.objectMap({ a, b }, Txn.sender).value = 99
@@ -86,6 +87,9 @@ main_testObjectMap_route@9:
     return
 
 main_testTupleMap_route@8:
+    // tests/approvals/local-map.algo.ts:61
+    // tupleMap = LocalMap<[string, uint64, boolean], uint64>()
+    pushbytes "tupleMap"
     // tests/approvals/local-map.algo.ts:80
     // testTupleMap(a: string, b: uint64, c: boolean) {
     txna ApplicationArgs 1
@@ -136,8 +140,6 @@ main_testTupleMap_route@8:
     concat
     // tests/approvals/local-map.algo.ts:61
     // tupleMap = LocalMap<[string, uint64, boolean], uint64>()
-    pushbytes "tupleMap"
-    swap
     concat
     // tests/approvals/local-map.algo.ts:81
     // this.tupleMap([a, b, c])(Txn.sender).value = 99

@@ -3,8 +3,8 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 1 0 8 2 4096
-    bytecblock "BOX_C" "blob" "boxLarge" "boxA" "boxD" "b" "tooManyBools" 0x00010203 0x151f7c75 "manyInts" "0" "hello" "boxRef" 0x00023432 "42" 0x068101
+    intcblock 1 0 8 2 4096 33000
+    bytecblock "BOX_C" "blob" "boxLarge" "boxD" "boxA" "b" "tooManyBools" 0x00010203 0x151f7c75 "manyInts" "0" "hello" "boxRef" 0x00023432 "42" 0x068101
     // tests/approvals/box-proxies.algo.ts:340
     // class Arc4BoxContract extends arc4.Contract {
     txn NumAppArgs
@@ -51,7 +51,7 @@ main_for_header@28:
     // tests/approvals/box-proxies.algo.ts:513
     // for (const value of this.tooManyBools.value) {
     dup
-    pushint 33000
+    intc 5 // 33000
     <
     bz main_block@35
     dupn 2
@@ -104,6 +104,9 @@ main_block@35:
     return
 
 main_setBool_route@19:
+    // tests/approvals/box-proxies.algo.ts:352
+    // tooManyBools = Box<FixedArray<boolean, 33_000>>({ key: 'tooManyBools' })
+    bytec 6 // "tooManyBools"
     // tests/approvals/box-proxies.algo.ts:506
     // setBool(index: uint64, value: boolean) {
     txna ApplicationArgs 1
@@ -123,6 +126,10 @@ main_setBool_route@19:
     getbit
     // tests/approvals/box-proxies.algo.ts:507
     // this.tooManyBools.value[index] = value
+    dig 1
+    intc 5 // 33000
+    <
+    assert // index out of bounds
     dig 1
     intc_2 // 8
     /
@@ -144,12 +151,6 @@ main_setBool_route@19:
     swap
     uncover 3
     setbit
-    // tests/approvals/box-proxies.algo.ts:352
-    // tooManyBools = Box<FixedArray<boolean, 33_000>>({ key: 'tooManyBools' })
-    bytec 6 // "tooManyBools"
-    // tests/approvals/box-proxies.algo.ts:507
-    // this.tooManyBools.value[index] = value
-    cover 2
     box_replace // on error: index out of bounds
     // tests/approvals/box-proxies.algo.ts:506
     // setBool(index: uint64, value: boolean) {
@@ -184,6 +185,9 @@ main_testBoxRef_route@17:
     pushint 32
     box_create
     assert
+    // tests/approvals/box-proxies.algo.ts:492
+    // boxRef1.value = senderBytes.concat(appAddress)
+    bytec_1 // "blob"
     // tests/approvals/box-proxies.algo.ts:474
     // const senderBytes = Txn.sender.bytes
     txn Sender
@@ -263,8 +267,6 @@ main_testBoxRef_route@17:
     bytec_1 // "blob"
     box_del
     pop
-    bytec_1 // "blob"
-    swap
     box_put
     // tests/approvals/box-proxies.algo.ts:493
     // assert(boxRef1.exists, 'Blob exists')
@@ -393,9 +395,12 @@ main_sliceBox_route@15:
     return
 
 main_boxesExist_route@14:
+    // tests/approvals/box-proxies.algo.ts:441
+    // boxesExist(): readonly [boolean, boolean, boolean, boolean] {
+    bytec 8 // 0x151f7c75
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:442
     // return [this.boxA.exists, this.boxB.exists, this.boxC.exists, this.boxLarge.exists] as const
     box_len
@@ -439,17 +444,18 @@ main_boxesExist_route@14:
     pushint 3
     uncover 2
     setbit
-    bytec 8 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
     return
 
 main_readBoxes_route@13:
+    // tests/approvals/box-proxies.algo.ts:437
+    // readBoxes(): readonly [uint64, bytes, arc4.Str, uint64] {
+    bytec 8 // 0x151f7c75
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:526
     // return Uint64(box.value + 1)
     box_get
@@ -512,8 +518,6 @@ main_readBoxes_route@13:
     concat
     swap
     concat
-    bytec 8 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
@@ -552,7 +556,7 @@ main_indirectExtractAndReplace_route@12:
 main_deleteBoxes_route@11:
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:419
     // this.boxA.delete()
     box_del
@@ -573,7 +577,7 @@ main_deleteBoxes_route@11:
     pop
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:422
     // assert(this.boxA.get({ default: Uint64(42) }) === 42)
     box_get
@@ -586,27 +590,29 @@ main_deleteBoxes_route@11:
     pushint 42
     ==
     assert
+    // tests/approvals/box-proxies.algo.ts:423
+    // assert(this.boxB.get({ default: new arc4.DynamicBytes(Bytes('42')) }).native === Bytes('42'))
+    bytec 13 // 0x00023432
     // tests/approvals/box-proxies.algo.ts:342
     // boxB = Box<arc4.DynamicBytes>({ key: 'b' })
     bytec 5 // "b"
     // tests/approvals/box-proxies.algo.ts:423
     // assert(this.boxB.get({ default: new arc4.DynamicBytes(Bytes('42')) }).native === Bytes('42'))
     box_get
-    bytec 13 // 0x00023432
-    cover 2
     select
     extract 2 0
     bytec 14 // "42"
     ==
     assert
+    // tests/approvals/box-proxies.algo.ts:424
+    // assert(this.boxC.get({ default: new arc4.Str('42') }).native === '42')
+    bytec 13 // 0x00023432
     // tests/approvals/box-proxies.algo.ts:343
     // boxC = Box<arc4.Str>({ key: 'BOX_C' })
     bytec_0 // "BOX_C"
     // tests/approvals/box-proxies.algo.ts:424
     // assert(this.boxC.get({ default: new arc4.Str('42') }).native === '42')
     box_get
-    bytec 13 // 0x00023432
-    cover 2
     select
     extract 2 0
     bytec 14 // "42"
@@ -788,7 +794,7 @@ main_setBoxes_route@6:
     itob
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:361
     // this.boxA.value = a
     swap
@@ -823,14 +829,14 @@ main_setBoxes_route@6:
     box_put
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:364
     // this.boxD.value = dynamicBytes.native
     box_del
     pop
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:364
     // this.boxD.value = dynamicBytes.native
     dig 3
@@ -865,7 +871,8 @@ main_setBoxes_route@6:
     box_replace
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
+    dup
     // tests/approvals/box-proxies.algo.ts:371
     // this.boxA.value += 3
     box_get
@@ -874,16 +881,10 @@ main_setBoxes_route@6:
     pushint 3
     +
     itob
-    // tests/approvals/box-proxies.algo.ts:341
-    // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
-    // tests/approvals/box-proxies.algo.ts:371
-    // this.boxA.value += 3
-    swap
     box_put
     // tests/approvals/box-proxies.algo.ts:341
     // boxA = Box<uint64>({ key: 'boxA' })
-    bytec_3 // "boxA"
+    bytec 4 // "boxA"
     // tests/approvals/box-proxies.algo.ts:374
     // assert(this.boxA.length === 8)
     box_len
@@ -914,7 +915,7 @@ main_setBoxes_route@6:
     assert
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:377
     // assert(this.boxD.length === dynamicBytes.native.length)
     box_len
@@ -1057,7 +1058,7 @@ main_setBoxes_route@6:
     assert
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:386
     // assert(this.boxD.value.at(0) === dynamicBytes.native.at(0))
     intc_1 // 0
@@ -1074,7 +1075,7 @@ main_setBoxes_route@6:
     -
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:387
     // assert(this.boxD.value.at(-1) === dynamicBytes.native.at(-1))
     swap
@@ -1118,7 +1119,7 @@ main_setBoxes_route@6:
     -
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:388
     // assert(this.boxD.value.slice(0, -1) === dynamicBytes.native.slice(0, -1))
     dig 2
@@ -1167,7 +1168,7 @@ main_setBoxes_route@6:
     -
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:389
     // assert(this.boxD.value.slice(0, 5) === dynamicBytes.native.slice(0, 5))
     dig 3
@@ -1199,7 +1200,7 @@ main_setBoxes_route@6:
     -
     // tests/approvals/box-proxies.algo.ts:344
     // boxD = Box<bytes>({ key: 'boxD' })
-    bytec 4 // "boxD"
+    bytec_3 // "boxD"
     // tests/approvals/box-proxies.algo.ts:390
     // assert(this.boxD.value.slice(0, Uint64(2)) === dynamicBytes.native.slice(0, Uint64(2)))
     uncover 3

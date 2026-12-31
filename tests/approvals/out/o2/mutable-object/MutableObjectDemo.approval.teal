@@ -20,6 +20,9 @@ main:
     err
 
 main_setPlugin_route@14:
+    // tests/approvals/mutable-object.algo.ts:103
+    // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
+    bytec_1 // "plugins"
     // tests/approvals/mutable-object.algo.ts:123
     // public setPlugin(key: string) {
     txna ApplicationArgs 1
@@ -35,8 +38,6 @@ main_setPlugin_route@14:
     extract 2 0
     // tests/approvals/mutable-object.algo.ts:103
     // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
-    bytec_1 // "plugins"
-    swap
     concat
     // tests/approvals/mutable-object.algo.ts:124-136
     // this.plugins(key).value = {
@@ -63,6 +64,9 @@ main_setPlugin_route@14:
     return
 
 main_getMain_route@13:
+    // tests/approvals/mutable-object.algo.ts:113
+    // public getMain() {
+    bytec_0 // 0x151f7c75
     // tests/approvals/mutable-object.algo.ts:105
     // plugin = Box<PluginInfo>({ key: 'main' })
     bytec_2 // "main"
@@ -85,14 +89,18 @@ main_getMain_route@13:
     assert // Last called not zero
     // tests/approvals/mutable-object.algo.ts:113
     // public getMain() {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1
     return
 
 main_getPlugin_route@12:
+    // tests/approvals/mutable-object.algo.ts:107
+    // public getPlugin(key: string): PluginInfo {
+    bytec_0 // 0x151f7c75
+    // tests/approvals/mutable-object.algo.ts:103
+    // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
+    bytec_1 // "plugins"
     // tests/approvals/mutable-object.algo.ts:107
     // public getPlugin(key: string): PluginInfo {
     txna ApplicationArgs 1
@@ -108,8 +116,6 @@ main_getPlugin_route@12:
     extract 2 0
     // tests/approvals/mutable-object.algo.ts:103
     // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
-    bytec_1 // "plugins"
-    swap
     concat
     // tests/approvals/mutable-object.algo.ts:108
     // const value = clone(this.plugins(key).value)
@@ -129,8 +135,6 @@ main_getPlugin_route@12:
     assert // Last called not zero
     // tests/approvals/mutable-object.algo.ts:107
     // public getPlugin(key: string): PluginInfo {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1
@@ -450,6 +454,7 @@ main_implicitCastingAndSpreading_route@7:
 main_mutateVector_route@6:
     // tests/approvals/mutable-object.algo.ts:28
     // public mutateVector(v1: Vector, newX: uint64, newY: uint64): Vector {
+    bytec_0 // 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -478,8 +483,6 @@ main_mutateVector_route@6:
     replace2 8
     // tests/approvals/mutable-object.algo.ts:28
     // public mutateVector(v1: Vector, newX: uint64, newY: uint64): Vector {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1
@@ -488,6 +491,7 @@ main_mutateVector_route@6:
 main_addVectors_route@5:
     // tests/approvals/mutable-object.algo.ts:21
     // public addVectors(v1: Vector, v2: Vector): Vector {
+    bytec_0 // 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -530,8 +534,6 @@ main_addVectors_route@5:
     concat
     // tests/approvals/mutable-object.algo.ts:21
     // public addVectors(v1: Vector, v2: Vector): Vector {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1
@@ -542,12 +544,13 @@ main_testVectorCreationAndEquality_route@4:
     // const v1: Vector = { y: 1, x: 0 }
     intc_1 // 0
     itob
-    intc_2 // 1
-    itob
     // tests/approvals/mutable-object.algo.ts:15
     // log(v1.x)
-    swap
     log
+    // tests/approvals/mutable-object.algo.ts:14
+    // const v1: Vector = { y: 1, x: 0 }
+    intc_2 // 1
+    itob
     // tests/approvals/mutable-object.algo.ts:16
     // log(v1.y)
     log

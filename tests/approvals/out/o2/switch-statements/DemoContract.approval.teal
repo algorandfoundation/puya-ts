@@ -91,6 +91,9 @@ main_test_subject_evaluation_route@8:
     // case this.record(2):
     //   break
     bnz main_block@22
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:155
     // this.evalTrace.value = this.evalTrace.value * 10 + 9
     intc_0 // 0
@@ -105,12 +108,6 @@ main_test_subject_evaluation_route@8:
     *
     pushint 9
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:155
-    // this.evalTrace.value = this.evalTrace.value * 10 + 9
-    swap
     app_global_put
 
 main_block@22:
@@ -314,6 +311,9 @@ increaseEvalAndReturn:
     // tests/approvals/switch-statements.algo.ts:63
     // private increaseEvalAndReturn(n: uint64) {
     proto 1 1
+    // tests/approvals/switch-statements.algo.ts:61
+    // evalCount = GlobalState<uint64>()
+    bytec_1 // "evalCount"
     // tests/approvals/switch-statements.algo.ts:64
     // this.evalCount.value++
     intc_0 // 0
@@ -326,12 +326,6 @@ increaseEvalAndReturn:
     assert // check GlobalState exists
     intc_1 // 1
     +
-    // tests/approvals/switch-statements.algo.ts:61
-    // evalCount = GlobalState<uint64>()
-    bytec_1 // "evalCount"
-    // tests/approvals/switch-statements.algo.ts:64
-    // this.evalCount.value++
-    swap
     app_global_put
     // tests/approvals/switch-statements.algo.ts:65
     // return n
@@ -344,6 +338,9 @@ record:
     // tests/approvals/switch-statements.algo.ts:102
     // private record(id: uint64): uint64 {
     proto 1 1
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:103
     // this.evalTrace.value = this.evalTrace.value * 10 + id
     intc_0 // 0
@@ -358,12 +355,6 @@ record:
     *
     frame_dig -1
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:103
-    // this.evalTrace.value = this.evalTrace.value * 10 + id
-    swap
     app_global_put
     // tests/approvals/switch-statements.algo.ts:104
     // return id
@@ -394,6 +385,9 @@ caseEvaluationOrder:
     //   this.evalTrace.value = this.evalTrace.value * 10 + 6
     //   break
     bz caseEvaluationOrder_after_if_else@2
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:116
     // this.evalTrace.value = this.evalTrace.value * 10 + 6
     intc_0 // 0
@@ -408,12 +402,6 @@ caseEvaluationOrder:
     *
     pushint 6
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:116
-    // this.evalTrace.value = this.evalTrace.value * 10 + 6
-    swap
     app_global_put
 
 caseEvaluationOrder_block@11:
@@ -441,6 +429,9 @@ caseEvaluationOrder_after_if_else@2:
     //   this.evalTrace.value = this.evalTrace.value * 10 + 7
     //   break
     bz caseEvaluationOrder_after_if_else@4
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:122
     // this.evalTrace.value = this.evalTrace.value * 10 + 7
     intc_0 // 0
@@ -455,12 +446,6 @@ caseEvaluationOrder_after_if_else@2:
     *
     pushint 7
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:122
-    // this.evalTrace.value = this.evalTrace.value * 10 + 7
-    swap
     app_global_put
     // tests/approvals/switch-statements.algo.ts:123
     // break
@@ -478,6 +463,9 @@ caseEvaluationOrder_after_if_else@4:
     //   this.evalTrace.value = this.evalTrace.value * 10 + 8
     //   break
     bz caseEvaluationOrder_after_if_else@6
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:125
     // this.evalTrace.value = this.evalTrace.value * 10 + 8
     intc_0 // 0
@@ -492,18 +480,15 @@ caseEvaluationOrder_after_if_else@4:
     *
     pushint 8
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:125
-    // this.evalTrace.value = this.evalTrace.value * 10 + 8
-    swap
     app_global_put
     // tests/approvals/switch-statements.algo.ts:126
     // break
     b caseEvaluationOrder_block@11
 
 caseEvaluationOrder_after_if_else@6:
+    // tests/approvals/switch-statements.algo.ts:96
+    // evalTrace = GlobalState<uint64>()
+    bytec_0 // "evalTrace"
     // tests/approvals/switch-statements.algo.ts:119
     // this.evalTrace.value = this.evalTrace.value * 10 + 9
     intc_0 // 0
@@ -518,12 +503,6 @@ caseEvaluationOrder_after_if_else@6:
     *
     pushint 9
     +
-    // tests/approvals/switch-statements.algo.ts:96
-    // evalTrace = GlobalState<uint64>()
-    bytec_0 // "evalTrace"
-    // tests/approvals/switch-statements.algo.ts:119
-    // this.evalTrace.value = this.evalTrace.value * 10 + 9
-    swap
     app_global_put
     // tests/approvals/switch-statements.algo.ts:120
     // break

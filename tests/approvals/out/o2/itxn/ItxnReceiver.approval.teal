@@ -20,6 +20,7 @@ main_receivePay_route@3:
     txn ApplicationID
     &&
     assert
+    pushbytes 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -68,8 +69,6 @@ main_receivePay_route@3:
     concat
     // tests/approvals/itxn.algo.ts:227
     // public receivePay(a: uint64, b: gtxn.PaymentTxn, c: string): [uint64, uint64, string] {
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     pushint 1

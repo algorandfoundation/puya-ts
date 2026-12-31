@@ -271,44 +271,52 @@ subroutine _puya_lib.arc4.static_array_replace_byte_length_head(array_head_and_t
 
 subroutine _puya_lib.arc4._recalculate_head_for_elements_with_byte_length_head(array_head_and_tail: bytes, length: uint64, start_at_index: uint64) -> bytes:
     block@0: // L390
-        let tmp%0#0: uint64 = (* length#0 2u)
+        let tmp%0#0: bool = (!= start_at_index#0 0u)
+        goto tmp%0#0 ? block@1 : block@2
+    block@1: // if_body_L408
         let tmp%1#0: uint64 = (* start_at_index#0 2u)
         let tmp%2#0: uint64 = (extract_uint16 array_head_and_tail#0 tmp%1#0)
-        let tmp%3#0: uint64 = (select tmp%0#0 tmp%2#0 start_at_index#0)
-        let tail_offset#0: uint64 = tmp%3#0
+        let tail_offset#0: uint64 = tmp%2#0
+        goto block@3
+    block@2: // else_body_L410
+        let tmp%3#0: uint64 = (* length#0 2u)
+        let tail_offset#1: uint64 = tmp%3#0
+        goto block@3
+    block@3: // after_if_else_L407
+        let tail_offset#4: uint64 = φ(tail_offset#0 <- block@1, tail_offset#1 <- block@2)
         let tmp%4#0: uint64 = (* length#0 2u)
         let tmp%5#0: uint64 = (* start_at_index#0 2u)
         (assert 2u) // Step cannot be zero
         let value_internal%0#0: uint64 = tmp%5#0
-        goto block@1
-    block@1: // for_header_L412
-        let value_internal%0#1: uint64 = φ(value_internal%0#0 <- block@0, value_internal%0#2 <- block@3)
-        let tail_offset#1: uint64 = φ(tail_offset#0 <- block@0, tail_offset#2 <- block@3)
-        let array_head_and_tail#1: bytes = φ(array_head_and_tail#0 <- block@0, array_head_and_tail#2 <- block@3)
+        goto block@4
+    block@4: // for_header_L412
+        let value_internal%0#1: uint64 = φ(value_internal%0#0 <- block@3, value_internal%0#2 <- block@6)
+        let tail_offset#2: uint64 = φ(tail_offset#4 <- block@3, tail_offset#3 <- block@6)
+        let array_head_and_tail#1: bytes = φ(array_head_and_tail#0 <- block@3, array_head_and_tail#2 <- block@6)
         let continue_looping%0#0: bool = (< value_internal%0#1 tmp%4#0)
-        goto continue_looping%0#0 ? block@2 : block@4
-    block@2: // for_body_L413
+        goto continue_looping%0#0 ? block@5 : block@7
+    block@5: // for_body_L413
         let head_offset#0: uint64 = value_internal%0#1
-        let i#0: uint64 = tail_offset#1
-        goto block@5
-    block@5: // L26
+        let i#0: uint64 = tail_offset#2
+        goto block@8
+    block@8: // L26
         let tmp%0#1: bytes = (itob i#0)
         let tmp%1#1: bytes = ((extract 6 0) tmp%0#1)
         let tmp%6#0: bytes = tmp%1#1
-        goto block@6
-    block@6: // after_inlined__puya_lib.arc4._itob16_L413
+        goto block@9
+    block@9: // after_inlined__puya_lib.arc4._itob16_L413
         let tail_offset_bytes#0: bytes = tmp%6#0
         let tmp%7#0: bytes = (replace3 array_head_and_tail#1 head_offset#0 tail_offset_bytes#0)
         let array_head_and_tail#2: bytes = tmp%7#0
-        let tmp%8#0: uint64 = (extract_uint16 array_head_and_tail#2 tail_offset#1)
+        let tmp%8#0: uint64 = (extract_uint16 array_head_and_tail#2 tail_offset#2)
         let tmp%9#0: uint64 = (+ tmp%8#0 2u)
-        let tmp%10#0: uint64 = (+ tail_offset#1 tmp%9#0)
-        let tail_offset#2: uint64 = tmp%10#0
-        goto block@3
-    block@3: // for_footer_L412
+        let tmp%10#0: uint64 = (+ tail_offset#2 tmp%9#0)
+        let tail_offset#3: uint64 = tmp%10#0
+        goto block@6
+    block@6: // for_footer_L412
         let value_internal%0#2: uint64 = (+ value_internal%0#1 2u)
-        goto block@1
-    block@4: // after_for_L412
+        goto block@4
+    block@7: // after_for_L412
         return array_head_and_tail#1
 
 subroutine _puya_lib.arc4.dynamic_assert_index(array: bytes, index: uint64) -> void:
@@ -540,20 +548,17 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let aggregate%as_Encoded(uint64)%1#0: Encoded(uint64) = aggregate%val_as_bytes%1#0
         let tmp%3#0: Encoded(uint64) = aggregate%as_Encoded(uint64)%1#0
         (box_replace "boxLarge" tmp%2#0 tmp%3#0)
-        let (aggregate%box_get%0#0: bytes, aggregate%box_get%1#0: bool) = (box_get "b")
-        (assert aggregate%box_get%1#0) // Box must have value
-        let storage_value%1#0: bytes = aggregate%box_get%0#0
-        let bValue#0: Encoded(len+uint8[]) = storage_value%1#0
         let box%box_extract%0#0: bytes = (box_extract "b" 0u 2u)
         let box%btoi%0#0: uint64 = (btoi box%box_extract%0#0)
         let tmp%4#0: uint64 = box%btoi%0#0
-        let aggregate%array_length%0#0: uint64 = (extract_uint16 bValue#0 0u) // on error: invalid array length header
-        let tmp%5#0: uint64 = aggregate%array_length%0#0
+        let box%box_extract%1#0: bytes = (box_extract "b" 0u 2u)
+        let box%btoi%1#0: uint64 = (btoi box%box_extract%1#0)
+        let tmp%5#0: uint64 = box%btoi%1#0
         let tmp%6#0: bool = (== tmp%4#0 tmp%5#0)
         (assert tmp%6#0) // direct reference should match copy
-        let (aggregate%box_get%2#0: bytes, aggregate%box_get%3#0: bool) = (box_get "boxA")
-        (assert aggregate%box_get%3#0) // Box must have value
-        let storage_value%3#0: bytes = aggregate%box_get%2#0
+        let (aggregate%box_get%0#0: bytes, aggregate%box_get%1#0: bool) = (box_get "boxA")
+        (assert aggregate%box_get%1#0) // Box must have value
+        let storage_value%3#0: bytes = aggregate%box_get%0#0
         let maybe_value_converted%0#0: uint64 = (btoi storage_value%3#0)
         let tmp%7#0: uint64 = (+ maybe_value_converted%0#0 3u)
         let encoded_value%2#0: bytes[8] = (itob tmp%7#0)
@@ -578,8 +583,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let tmp%14#0: uint64 = (len tmp%13#0)
         let tmp%15#0: bool = (== value%3#0 tmp%14#0)
         (assert tmp%15#0)
-        let box%box_extract%1#0: bytes = (box_extract "BOX_C" 0u 1u)
-        let extract%0#0: bytes = box%box_extract%1#0
+        let box%box_extract%2#0: bytes = (box_extract "BOX_C" 0u 1u)
+        let extract%0#0: bytes = box%box_extract%2#0
         let extract%1#0: bytes = (extract3 c#0 0u 1u)
         let tmp%16#0: bool = (== extract%0#0 extract%1#0)
         (assert tmp%16#0)
@@ -587,8 +592,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         (assert box%exists%0#0) // Box must have value
         let tmp%17#0: uint64 = box%box_len%0#0
         let tmp%18#0: uint64 = (- tmp%17#0 1u)
-        let box%box_extract%2#0: bytes = (box_extract "BOX_C" tmp%18#0 1u)
-        let extract%2#0: bytes = box%box_extract%2#0
+        let box%box_extract%3#0: bytes = (box_extract "BOX_C" tmp%18#0 1u)
+        let extract%2#0: bytes = box%box_extract%3#0
         let tmp%19#0: uint64 = (len c#0)
         let tmp%20#0: uint64 = (- tmp%19#0 1u)
         let extract%3#0: bytes = (extract3 c#0 tmp%20#0 1u)
@@ -605,8 +610,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let end_before_start%0#0: bool = (< bounded_index%1#0 bounded_index%0#0)
         let end%0#0: uint64 = (select bounded_index%1#0 bounded_index%0#0 end_before_start%0#0)
         let box%substring3_length%0#0: uint64 = (- end%0#0 bounded_index%0#0)
-        let box%box_extract%3#0: bytes = (box_extract "BOX_C" bounded_index%0#0 box%substring3_length%0#0)
-        let tmp%22#0: bytes = box%box_extract%3#0
+        let box%box_extract%4#0: bytes = (box_extract "BOX_C" bounded_index%0#0 box%substring3_length%0#0)
+        let tmp%22#0: bytes = box%box_extract%4#0
         let length%1#0: uint64 = (len c#0)
         let is_out_of_bounds%2#0: bool = (>= 0u length%1#0)
         let bounded_index%2#0: uint64 = (select 0u length%1#0 is_out_of_bounds%2#0)
@@ -626,8 +631,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let is_out_of_bounds%5#0: bool = (>= 2u length%2#0)
         let bounded_index%5#0: uint64 = (select 2u length%2#0 is_out_of_bounds%5#0)
         let box%substring3_length%1#0: uint64 = (- bounded_index%5#0 bounded_index%4#0)
-        let box%box_extract%4#0: bytes = (box_extract "BOX_C" bounded_index%4#0 box%substring3_length%1#0)
-        let tmp%25#0: bytes = box%box_extract%4#0
+        let box%box_extract%5#0: bytes = (box_extract "BOX_C" bounded_index%4#0 box%substring3_length%1#0)
+        let tmp%25#0: bytes = box%box_extract%5#0
         let length%3#0: uint64 = (len c#0)
         let is_out_of_bounds%6#0: bool = (>= 0u length%3#0)
         let bounded_index%6#0: uint64 = (select 0u length%3#0 is_out_of_bounds%6#0)
@@ -636,8 +641,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let tmp%26#0: bytes = (substring3 c#0 bounded_index%6#0 bounded_index%7#0)
         let tmp%27#0: bool = (== tmp%25#0 tmp%26#0)
         (assert tmp%27#0)
-        let box%box_extract%5#0: bytes = (box_extract "boxD" 0u 1u)
-        let extract%4#0: bytes = box%box_extract%5#0
+        let box%box_extract%6#0: bytes = (box_extract "boxD" 0u 1u)
+        let extract%4#0: bytes = box%box_extract%6#0
         let tmp%28#0: bytes = ((extract 2 0) dynamicBytes#0)
         let extract%5#0: bytes = (extract3 tmp%28#0 0u 1u)
         let tmp%29#0: bool = (== extract%4#0 extract%5#0)
@@ -646,8 +651,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         (assert box%exists%3#0) // Box must have value
         let tmp%30#0: uint64 = box%box_len%3#0
         let tmp%31#0: uint64 = (- tmp%30#0 1u)
-        let box%box_extract%6#0: bytes = (box_extract "boxD" tmp%31#0 1u)
-        let extract%6#0: bytes = box%box_extract%6#0
+        let box%box_extract%7#0: bytes = (box_extract "boxD" tmp%31#0 1u)
+        let extract%6#0: bytes = box%box_extract%7#0
         let tmp%32#0: bytes = ((extract 2 0) dynamicBytes#0)
         let tmp%33#0: bytes = ((extract 2 0) dynamicBytes#0)
         let tmp%34#0: uint64 = (len tmp%33#0)
@@ -666,8 +671,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let end_before_start%2#0: bool = (< bounded_index%9#0 bounded_index%8#0)
         let end%2#0: uint64 = (select bounded_index%9#0 bounded_index%8#0 end_before_start%2#0)
         let box%substring3_length%2#0: uint64 = (- end%2#0 bounded_index%8#0)
-        let box%box_extract%7#0: bytes = (box_extract "boxD" bounded_index%8#0 box%substring3_length%2#0)
-        let tmp%37#0: bytes = box%box_extract%7#0
+        let box%box_extract%8#0: bytes = (box_extract "boxD" bounded_index%8#0 box%substring3_length%2#0)
+        let tmp%37#0: bytes = box%box_extract%8#0
         let tmp%38#0: bytes = ((extract 2 0) dynamicBytes#0)
         let length%5#0: uint64 = (len tmp%38#0)
         let is_out_of_bounds%10#0: bool = (>= 0u length%5#0)
@@ -688,8 +693,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let is_out_of_bounds%13#0: bool = (>= 5u length%6#0)
         let bounded_index%13#0: uint64 = (select 5u length%6#0 is_out_of_bounds%13#0)
         let box%substring3_length%3#0: uint64 = (- bounded_index%13#0 bounded_index%12#0)
-        let box%box_extract%8#0: bytes = (box_extract "boxD" bounded_index%12#0 box%substring3_length%3#0)
-        let tmp%41#0: bytes = box%box_extract%8#0
+        let box%box_extract%9#0: bytes = (box_extract "boxD" bounded_index%12#0 box%substring3_length%3#0)
+        let tmp%41#0: bytes = box%box_extract%9#0
         let tmp%42#0: bytes = ((extract 2 0) dynamicBytes#0)
         let length%7#0: uint64 = (len tmp%42#0)
         let is_out_of_bounds%14#0: bool = (>= 0u length%7#0)
@@ -707,8 +712,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes(a: uint
         let is_out_of_bounds%17#0: bool = (>= 2u length%8#0)
         let bounded_index%17#0: uint64 = (select 2u length%8#0 is_out_of_bounds%17#0)
         let box%substring3_length%4#0: uint64 = (- bounded_index%17#0 bounded_index%16#0)
-        let box%box_extract%9#0: bytes = (box_extract "boxD" bounded_index%16#0 box%substring3_length%4#0)
-        let tmp%45#0: bytes = box%box_extract%9#0
+        let box%box_extract%10#0: bytes = (box_extract "boxD" bounded_index%16#0 box%substring3_length%4#0)
+        let tmp%45#0: bytes = box%box_extract%10#0
         let tmp%46#0: bytes = ((extract 2 0) dynamicBytes#0)
         let length%9#0: uint64 = (len tmp%46#0)
         let is_out_of_bounds%18#0: bool = (>= 0u length%9#0)
@@ -755,7 +760,7 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.sumManyInts() ->
     block@0: // L409
         _puya_lib.util.ensure_budget(10500u, 0u)
         let total#0: uint64 = 0u
-        let (aggregate%box_get%0#0: bytes, aggregate%box_get%1#0: bool) = (box_get "manyInts")
+        let (aggregate%box_get%0#0: bytes[4104], aggregate%box_get%1#0: bool) = (box_get "manyInts")
         (assert aggregate%box_get%1#0) // Box must have value
         let storage_value%0#0: bytes = aggregate%box_get%0#0
         let array_length%0#0: uint64 = 513u
@@ -822,21 +827,16 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.deleteBoxes() ->
 
 subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.indirectExtractAndReplace() -> void:
     block@0: // L431
-        let (aggregate%box_get%0#0: bytes, aggregate%box_get%1#0: bool) = (box_get "boxLarge")
-        (assert aggregate%box_get%1#0) // Box must have value
-        let storage_value%0#0: bytes = aggregate%box_get%0#0
-        let large#0: Encoded(uint8[1024],uint8[1024],uint8[1024],uint8[1024],uint64,uint8[1024],uint8[1024],uint64) = storage_value%0#0
-        let aggregate%extract%0#0: bytes = (extract3 large#0 4096u 8u)
-        let tuple_item%0#0: Encoded(uint64) = aggregate%extract%0#0
+        let box%offset%0#0: uint64 = (+ 0u 4096u)
+        let box%box_extract%0#0: Encoded(uint64) = (box_extract "boxLarge" box%offset%0#0 8u) // on error: index out of bounds
+        let tuple_item%0#0: Encoded(uint64) = box%box_extract%0#0
         let tmp%0#0: uint64 = (btoi tuple_item%0#0)
         let tmp%1#0: uint64 = (+ tmp%0#0 1u)
         let aggregate%val_as_bytes%0#0: bytes[8] = (itob tmp%1#0)
         let aggregate%as_Encoded(uint64)%0#0: Encoded(uint64) = aggregate%val_as_bytes%0#0
         let encoded_value%0#0: Encoded(uint64) = aggregate%as_Encoded(uint64)%0#0
-        let aggregate%updated_data%0#0: bytes = (replace3 large#0 4096u encoded_value%0#0)
-        let updated_tuple%0#0: Encoded(uint8[1024],uint8[1024],uint8[1024],uint8[1024],uint64,uint8[1024],uint8[1024],uint64) = aggregate%updated_data%0#0
-        let large#1: Encoded(uint8[1024],uint8[1024],uint8[1024],uint8[1024],uint64,uint8[1024],uint8[1024],uint64) = updated_tuple%0#0
-        (box_put "boxLarge" large#1)
+        let box%offset%1#0: uint64 = (+ 0u 4096u)
+        (box_replace "boxLarge" box%offset%1#0 encoded_value%0#0) // on error: index out of bounds
         return 
 
 subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.readBoxes() -> <uint64, bytes, Encoded(len+utf8[]), uint64>:
@@ -1046,6 +1046,8 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBool(index: u
     block@0: // L506
         let aggregate%as_Encoded(bool1)%0#0: Encoded(bool1) = value#0
         let encoded_value%0#0: Encoded(bool1) = aggregate%as_Encoded(bool1)%0#0
+        let box%index_ok%0#0: bool = (< index#0 33000u)
+        (assert box%index_ok%0#0) // index out of bounds
         let box%element_byte_offset%0#0: uint64 = (/ index#0 8u)
         let box%byte_containing_bit_offset%0#0: uint64 = (+ 0u box%element_byte_offset%0#0)
         let box%element_bit_offset%0#0: uint64 = (% index#0 8u)
@@ -1061,7 +1063,7 @@ subroutine tests/approvals/box-proxies.algo.ts::Arc4BoxContract.sumBools(stopAtT
     block@0: // L510
         _puya_lib.util.ensure_budget(13000u, 0u)
         let total#0: uint64 = 0u
-        let (aggregate%box_get%0#0: bytes, aggregate%box_get%1#0: bool) = (box_get "tooManyBools")
+        let (aggregate%box_get%0#0: bytes[4125], aggregate%box_get%1#0: bool) = (box_get "tooManyBools")
         (assert aggregate%box_get%1#0) // Box must have value
         let storage_value%0#0: bytes = aggregate%box_get%0#0
         let array_length%0#0: uint64 = 33000u

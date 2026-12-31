@@ -31,6 +31,11 @@ main_setState_route@5:
     txn ApplicationID
     &&
     assert
+    // tests/approvals/state-totals.algo.ts:6
+    // twoGlobal = GlobalState<uint64>()
+    pushbytes "twoGlobal"
+    // tests/approvals/state-totals.algo.ts:9
+    // setState(n: uint64) {
     txna ApplicationArgs 1
     dup
     len
@@ -45,12 +50,8 @@ main_setState_route@5:
     // this.oneGlobal.value = n
     dig 1
     app_global_put
-    // tests/approvals/state-totals.algo.ts:6
-    // twoGlobal = GlobalState<uint64>()
-    pushbytes "twoGlobal"
     // tests/approvals/state-totals.algo.ts:11
     // this.twoGlobal.value = n
-    swap
     app_global_put
     // tests/approvals/state-totals.algo.ts:9
     // setState(n: uint64) {

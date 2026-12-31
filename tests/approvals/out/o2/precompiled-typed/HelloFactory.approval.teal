@@ -91,8 +91,7 @@ main_test_call_contract_with_reference_types_route@9:
     // args: [Global.currentApplicationId, Txn.sender, asset],
     global CurrentApplicationID
     itob
-    txn Sender
-    dig 2
+    dig 1
     itob
     // tests/approvals/precompiled-typed.algo.ts:170-173
     // const result = compiled.call.receivesReferenceTypes({
@@ -101,15 +100,22 @@ main_test_call_contract_with_reference_types_route@9:
     // })
     intc_0 // 0
     itxn_field OnCompletion
-    uncover 4
+    uncover 3
     itxn_field ApplicationID
     pushbytes 0x66698d18 // method "receivesReferenceTypes(uint64,address,uint64)void"
     itxn_field ApplicationArgs
-    uncover 2
-    itxn_field ApplicationArgs
     swap
     itxn_field ApplicationArgs
+    // tests/approvals/precompiled-typed.algo.ts:171
+    // args: [Global.currentApplicationId, Txn.sender, asset],
+    txn Sender
     itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // tests/approvals/precompiled-typed.algo.ts:170-173
+    // const result = compiled.call.receivesReferenceTypes({
+    //   args: [Global.currentApplicationId, Txn.sender, asset],
+    //   appId,
+    // })
     intc_1 // appl
     itxn_field TypeEnum
     intc_0 // 0
@@ -148,7 +154,7 @@ main_test_call_contract_with_transactions_route@8:
     // const compiled = compileArc4(ReceivesTxns)
     bytec_1 // base64(C4EBQw==)
     itxn_field ClearStateProgramPages
-    pushbytes base64(CyACAQMxG0EAujEZFEQxGESCBASPaJLvBJzYfeME02bIaQSBtnNSNhoAjgQAfwA4AB8AAQAxFoECCTgQSSMSRDEWIgk4EEkiEkRMIxJEIhJEIkMxFiIJSTgQIxJEOBeABhUffHUAIExQsCJDMRYiCUk4EEkjEkEAHEhJODxJQAAPSDghFoAEFR98dUxQsCJDRQFC/++BBhJBABJJOD1JQAAGSDgYQv/cRQFC/9dIgQBC/9GADBUffHUAAAAAAAAAAbAiQzEZFDEYFBBD)
+    pushbytes base64(CyACAQMxG0EAuTEZFEQxGESCBASPaJLvBJzYfeME02bIaQSBtnNSNhoAjgQAfgA3AB8AAQAxFoECCTgQSSMSRDEWIgk4EEkiEkRMIxJEIhJEIkOABhUffHUAIDEWIglJOBAjEkQ4F1CwIkMxFiIJSTgQSSMSQQAcSEk4PElAAA9IOCEWgAQVH3x1TFCwIkNFAUL/74EGEkEAEkk4PUlAAAZIOBhC/9xFAUL/10iBAEL/0YAMFR98dQAAAAAAAAABsCJDMRkUMRgUEEM=)
     itxn_field ApprovalProgramPages
     // tests/approvals/precompiled-typed.algo.ts:117
     // const appId = compiled.bareCreate().createdApp
@@ -415,7 +421,7 @@ main_test_compile_contract_large_route@7:
     // const compiled = compileArc4(LargeProgram)
     bytec_1 // base64(C4EBQw==)
     itxn_field ClearStateProgramPages
-    pushbytes base64(CzEbQQA4ggIEJDeNPAQCvzDPNhoAjgIAGgABADEZFDEYEESBgCCvFRaABBUffHVMULCBAUMxGYEFEjEYEEMxGRQxGBQQQw==)
+    pushbytes base64(CzEbQQA3ggIEJDeNPAQCvzDPNhoAjgIAGQABADEZFDEYEESABBUffHWBgCCvFRZQsIEBQzEZgQUSMRgQQzEZFDEYFBBD)
     itxn_field ApprovalProgramPages
     // tests/approvals/precompiled-typed.algo.ts:101
     // const largeApp = compiled.bareCreate().createdApp
@@ -492,7 +498,7 @@ main_test_compile_contract_with_template_and_custom_prefix_route@6:
     itxn_field GlobalNumByteSlice
     bytec_1 // base64(C4EBQw==)
     itxn_field ClearStateProgramPages
-    pushbytes base64(CyAEAAIBBCYECGdyZWV0aW5nASAEFR98dQdib25qb3VyMRhAAAMoK2eCAgQkN408BKDoGHI2GgCOAgC0AKwxGRREMRhBAJOCAgTQooIABFGAuiA2GgCOAgBYAAEANhoBSRVLASJZSSUSREsCSwFLA1IiWYEGCEsDI1lJSwISREsESwFLBVJJIlkjCE8DCE8EEkQiKGVEKVBOBE4EUlcCAFBMVwIAUEkVFlcGAkxQKkxQsCRDNhoBSSJZIwhLARUSRFcCACIoZUQpUExQSRUWVwYCTFAqTFCwJEOABExcYbo2GgCOAQABACRDMRklEjEYEEMxGYEFEjEYEEM=)
+    pushbytes base64(CyAEAAIBBCYECGdyZWV0aW5nBBUffHUBIAdib25qb3VyMRhAAAMoK2eCAgQkN408BKDoGHI2GgCOAgCyAKoxGRREMRhBAJGCAgTQooIABFGAuiA2GgCOAgBXAAEAKTYaAUkVSwEiWUklEkRLAksBSwNSIlmBBghLAyNZSUsCEkRLBEsBSwVSSSJZIwhPAwhPBBJEIihlRCpQTgROBFJXAgBQTFcCAFBJFRZXBgJMUFCwJEMpNhoBSSJZIwhLARUSRFcCACIoZUQqUExQSRUWVwYCTFBQsCRDgARMXGG6NhoAjgEAAQAkQzEZJRIxGBBDMRmBBRIxGBBD)
     itxn_field ApprovalProgramPages
     // tests/approvals/precompiled-typed.algo.ts:84
     // const helloApp = compiled.call.create().itxn.createdApp
@@ -585,7 +591,7 @@ main_test_compile_contract_with_template_route@5:
     itxn_field GlobalNumByteSlice
     bytec_1 // base64(C4EBQw==)
     itxn_field ClearStateProgramPages
-    pushbytes base64(CyAEAAIBBCYECGdyZWV0aW5nASAEFR98dQNoZXkxGEAAAygrZ4ICBCQ3jTwEoOgYcjYaAI4CALQArDEZFEQxGEEAk4ICBNCiggAEUYC6IDYaAI4CAFgAAQA2GgFJFUsBIllJJRJESwJLAUsDUiJZgQYISwMjWUlLAhJESwRLAUsFUkkiWSMITwMITwQSRCIoZUQpUE4ETgRSVwIAUExXAgBQSRUWVwYCTFAqTFCwJEM2GgFJIlkjCEsBFRJEVwIAIihlRClQTFBJFRZXBgJMUCpMULAkQ4AETFxhujYaAI4BAAEAJEMxGSUSMRgQQzEZgQUSMRgQQw==)
+    pushbytes base64(CyAEAAIBBCYECGdyZWV0aW5nBBUffHUBIANoZXkxGEAAAygrZ4ICBCQ3jTwEoOgYcjYaAI4CALIAqjEZFEQxGEEAkYICBNCiggAEUYC6IDYaAI4CAFcAAQApNhoBSRVLASJZSSUSREsCSwFLA1IiWYEGCEsDI1lJSwISREsESwFLBVJJIlkjCE8DCE8EEkQiKGVEKlBOBE4EUlcCAFBMVwIAUEkVFlcGAkxQULAkQyk2GgFJIlkjCEsBFRJEVwIAIihlRCpQTFBJFRZXBgJMUFCwJEOABExcYbo2GgCOAQABACRDMRklEjEYEEMxGYEFEjEYEEM=)
     itxn_field ApprovalProgramPages
     // tests/approvals/precompiled-typed.algo.ts:59
     // const helloApp = compiled.call.create().itxn.createdApp
@@ -729,7 +735,7 @@ main_test_compile_contract_route@4:
     itxn_field GlobalNumByteSlice
     bytec_1 // base64(C4EBQw==)
     itxn_field ClearStateProgramPages
-    pushbytes base64(CyAEAAIBBCYDCGdyZWV0aW5nASAEFR98dTEYQAAEKIAAZ4ICBCQ3jTwEoOgYcjYaAI4CAMcAvzEZFEQxGEEAk4ICBNCiggAEUYC6IDYaAI4CAFgAAQA2GgFJFUsBIllJJRJESwJLAUsDUiJZgQYISwMjWUlLAhJESwRLAUsFUkkiWSMITwMITwQSRCIoZUQpUE4ETgRSVwIAUExXAgBQSRUWVwYCTFAqTFCwJEM2GgFJIlkjCEsBFRJEVwIAIihlRClQTFBJFRZXBgJMUCpMULAkQ4AEAJIlrjYaAI4BAAEANhoBSSJZIwhLARUSRFcCAChMZyRDMRklEjEYEEMxGYEFEjEYEEM=)
+    pushbytes base64(CyAEAAIBBCYDCGdyZWV0aW5nBBUffHUBIDEYQAAEKIAAZ4ICBCQ3jTwEoOgYcjYaAI4CAMQAvDEZFEQxGEEAkYICBNCiggAEUYC6IDYaAI4CAFcAAQApNhoBSRVLASJZSSUSREsCSwFLA1IiWYEGCEsDI1lJSwISREsESwFLBVJJIlkjCE8DCE8EEkQiKGVEKlBOBE4EUlcCAFBMVwIAUEkVFlcGAkxQULAkQyk2GgFJIlkjCEsBFRJEVwIAIihlRCpQTFBJFRZXBgJMUFCwJEOABACSJa42GgCOAQABACg2GgFJIlkjCEsBFRJEVwIAZyRDMRklEjEYEEMxGYEFEjEYEEM=)
     itxn_field ApprovalProgramPages
     // tests/approvals/precompiled-typed.algo.ts:17-19
     // const app = compiled.call.create({
@@ -829,7 +835,7 @@ main_test_compile_contract_route@4:
     itxn_field Fee
     itxn_submit
     itxn LastLog
-    dup
+    dupn 2
     extract 4 0
     dig 1
     extract 0 4
@@ -846,10 +852,8 @@ main_test_compile_contract_route@4:
     ==
     assert // invalid number of bytes for string
     extract 6 0
-    itxn LastLog
     // tests/approvals/precompiled-typed.algo.ts:33
     // assert(result2 === 'hello abi')
-    swap
     pushbytes "hello abi"
     ==
     assert

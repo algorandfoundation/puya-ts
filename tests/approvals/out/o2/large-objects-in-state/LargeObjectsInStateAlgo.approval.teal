@@ -22,6 +22,12 @@ main:
 main_getCounts_route@7:
     // tests/approvals/large-objects-in-state.algo.ts:33
     // getCounts(index: uint64) {
+    pushbytes 0x151f7c75
+    // tests/approvals/large-objects-in-state.algo.ts:15
+    // storage = Box<FixedArray<Counts, typeof MAX_ITEMS>>({ key: 'x' })
+    bytec_0 // "x"
+    // tests/approvals/large-objects-in-state.algo.ts:33
+    // getCounts(index: uint64) {
     txna ApplicationArgs 1
     dup
     len
@@ -33,24 +39,19 @@ main_getCounts_route@7:
     // return this.storage.value[index]
     intc_1 // 9
     *
-    // tests/approvals/large-objects-in-state.algo.ts:15
-    // storage = Box<FixedArray<Counts, typeof MAX_ITEMS>>({ key: 'x' })
-    bytec_0 // "x"
-    // tests/approvals/large-objects-in-state.algo.ts:34
-    // return this.storage.value[index]
-    swap
     intc_1 // 9
     box_extract // on error: index out of bounds
     // tests/approvals/large-objects-in-state.algo.ts:33
     // getCounts(index: uint64) {
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
     return
 
 main_increaseXCount_route@6:
+    // tests/approvals/large-objects-in-state.algo.ts:15
+    // storage = Box<FixedArray<Counts, typeof MAX_ITEMS>>({ key: 'x' })
+    bytec_0 // "x"
     // tests/approvals/large-objects-in-state.algo.ts:29
     // increaseXCount(index: uint64, xCount: uint64) {
     txna ApplicationArgs 1
@@ -85,12 +86,6 @@ main_increaseXCount_route@6:
     uncover 2
     +
     itob
-    // tests/approvals/large-objects-in-state.algo.ts:15
-    // storage = Box<FixedArray<Counts, typeof MAX_ITEMS>>({ key: 'x' })
-    bytec_0 // "x"
-    // tests/approvals/large-objects-in-state.algo.ts:30
-    // this.storage.value[index].x += xCount
-    cover 2
     box_replace // on error: index out of bounds
     // tests/approvals/large-objects-in-state.algo.ts:29
     // increaseXCount(index: uint64, xCount: uint64) {

@@ -102,6 +102,7 @@ main_testBoxMap_route@5:
     // tests/approvals/box-proxies.algo.ts:175
     // boxMap1 = BoxMap<string, [string, bytes, boolean]>({ keyPrefix: 'tm1' })
     bytec_0 // "tm1a"
+    dup
     // tests/approvals/box-proxies.algo.ts:213
     // assert(this.boxMap1('a').value[1].equals(Bytes('world')))
     intc_0 // 2
@@ -119,12 +120,6 @@ main_testBoxMap_route@5:
     btoi
     intc_0 // 2
     +
-    // tests/approvals/box-proxies.algo.ts:175
-    // boxMap1 = BoxMap<string, [string, bytes, boolean]>({ keyPrefix: 'tm1' })
-    bytec_0 // "tm1a"
-    // tests/approvals/box-proxies.algo.ts:213
-    // assert(this.boxMap1('a').value[1].equals(Bytes('world')))
-    cover 2
     box_extract
     extract 2 0
     bytec 6 // "world"
@@ -167,6 +162,7 @@ main_testBoxMap_route@5:
     // tests/approvals/box-proxies.algo.ts:176
     // boxMap2 = BoxMap<string, BoxMap2>({ keyPrefix: 'tm2' })
     bytec_2 // "tm2a"
+    dup
     // tests/approvals/box-proxies.algo.ts:218
     // assert(this.boxMap2('a').value.b.equals(Bytes('world')))
     intc_0 // 2
@@ -184,12 +180,6 @@ main_testBoxMap_route@5:
     btoi
     intc_0 // 2
     +
-    // tests/approvals/box-proxies.algo.ts:176
-    // boxMap2 = BoxMap<string, BoxMap2>({ keyPrefix: 'tm2' })
-    bytec_2 // "tm2a"
-    // tests/approvals/box-proxies.algo.ts:218
-    // assert(this.boxMap2('a').value.b.equals(Bytes('world')))
-    cover 2
     box_extract
     extract 2 0
     bytec 6 // "world"
@@ -340,6 +330,7 @@ main_testBox_route@4:
     // tests/approvals/box-proxies.algo.ts:173
     // box1 = Box<[string, bytes, boolean]>({ key: 't1' })
     bytec_1 // "t1"
+    dup
     // tests/approvals/box-proxies.algo.ts:189
     // assert(this.box1.value[1].equals(Bytes('world')))
     intc_0 // 2
@@ -357,12 +348,6 @@ main_testBox_route@4:
     btoi
     intc_0 // 2
     +
-    // tests/approvals/box-proxies.algo.ts:173
-    // box1 = Box<[string, bytes, boolean]>({ key: 't1' })
-    bytec_1 // "t1"
-    // tests/approvals/box-proxies.algo.ts:189
-    // assert(this.box1.value[1].equals(Bytes('world')))
-    cover 2
     box_extract
     extract 2 0
     bytec 6 // "world"
@@ -421,6 +406,7 @@ main_testBox_route@4:
     // tests/approvals/box-proxies.algo.ts:174
     // box2 = Box<{ a: string; b: bytes; c: boolean }>({ key: 't2' })
     bytec_3 // "t2"
+    dup
     // tests/approvals/box-proxies.algo.ts:194
     // assert(this.box2.value.b.equals(Bytes('world')))
     intc_0 // 2
@@ -438,12 +424,6 @@ main_testBox_route@4:
     btoi
     intc_0 // 2
     +
-    // tests/approvals/box-proxies.algo.ts:174
-    // box2 = Box<{ a: string; b: bytes; c: boolean }>({ key: 't2' })
-    bytec_3 // "t2"
-    // tests/approvals/box-proxies.algo.ts:194
-    // assert(this.box2.value.b.equals(Bytes('world')))
-    cover 2
     box_extract
     extract 2 0
     bytec 6 // "world"

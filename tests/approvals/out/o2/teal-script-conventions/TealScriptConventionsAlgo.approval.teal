@@ -79,6 +79,11 @@ main_createApplication_route@4:
     !
     &&
     assert
+    // tests/approvals/teal-script-conventions.algo.ts:6
+    // global = GlobalState<bytes>()
+    pushbytes "global"
+    // tests/approvals/teal-script-conventions.algo.ts:12
+    // @abimethod({ allowActions: ['NoOp', 'DeleteApplication'] })
     txna ApplicationArgs 1
     dup
     intc_2 // 0
@@ -90,12 +95,8 @@ main_createApplication_route@4:
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
     extract 2 0
-    // tests/approvals/teal-script-conventions.algo.ts:6
-    // global = GlobalState<bytes>()
-    pushbytes "global"
     // tests/approvals/teal-script-conventions.algo.ts:14
     // this.global.value = value
-    swap
     app_global_put
     // tests/approvals/teal-script-conventions.algo.ts:12
     // @abimethod({ allowActions: ['NoOp', 'DeleteApplication'] })
@@ -111,14 +112,13 @@ main_noMoreThanks_route@3:
     txn ApplicationID
     &&
     assert
+    pushbytes 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1

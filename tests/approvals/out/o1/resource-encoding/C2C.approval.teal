@@ -230,23 +230,23 @@ testCallToEchoResource:
     //   appId,
     // })
     itxn_begin
+    intc_0 // 0
+    itxn_field OnCompletion
+    dig 1
+    itxn_field ApplicationID
+    dup
+    itxn_field Assets
     // tests/approvals/resource-encoding.algo.ts:94
     // args: [asset, Global.currentApplicationId, Txn.sender],
-    txn Sender
     global CurrentApplicationID
+    itxn_field Applications
+    txn Sender
+    itxn_field Accounts
     // tests/approvals/resource-encoding.algo.ts:93-96
     // const { returnValue: indexes } = compiled.call.echoResourceByIndex({
     //   args: [asset, Global.currentApplicationId, Txn.sender],
     //   appId,
     // })
-    intc_0 // 0
-    itxn_field OnCompletion
-    dig 3
-    itxn_field ApplicationID
-    dig 2
-    itxn_field Assets
-    itxn_field Applications
-    itxn_field Accounts
     pushbytes 0x77e28d74 // method "echoResourceByIndex(asset,application,account)(uint64,uint64,address)"
     itxn_field ApplicationArgs
     // tests/approvals/resource-encoding.algo.ts:94
@@ -312,7 +312,6 @@ testCallToEchoResource:
     itob
     global CurrentApplicationID
     itob
-    txn Sender
     // tests/approvals/resource-encoding.algo.ts:99-102
     // const { returnValue: resources } = compiled.call.echoResourceByValue({
     //   args: [asset, Global.currentApplicationId, Txn.sender],
@@ -320,15 +319,22 @@ testCallToEchoResource:
     // })
     intc_0 // 0
     itxn_field OnCompletion
-    uncover 4
+    uncover 3
     itxn_field ApplicationID
     pushbytes 0x4d370276 // method "echoResourceByValue(uint64,uint64,address)(uint64,uint64,address)"
-    itxn_field ApplicationArgs
-    uncover 2
     itxn_field ApplicationArgs
     swap
     itxn_field ApplicationArgs
     itxn_field ApplicationArgs
+    // tests/approvals/resource-encoding.algo.ts:100
+    // args: [asset, Global.currentApplicationId, Txn.sender],
+    txn Sender
+    itxn_field ApplicationArgs
+    // tests/approvals/resource-encoding.algo.ts:99-102
+    // const { returnValue: resources } = compiled.call.echoResourceByValue({
+    //   args: [asset, Global.currentApplicationId, Txn.sender],
+    //   appId,
+    // })
     intc_2 // appl
     itxn_field TypeEnum
     intc_0 // 0

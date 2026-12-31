@@ -20,6 +20,9 @@ main:
     err
 
 main_emitDynamicBytes_route@6:
+    // tests/approvals/arc-28-events.algo.ts:60
+    // emit('DB(byte[],byte[])', x, y)
+    pushbytes 0x4524e1dd // method "DB(byte[],byte[])"
     // tests/approvals/arc-28-events.algo.ts:58
     // emitDynamicBytes(x: bytes, y: DynamicBytes) {
     txna ApplicationArgs 1
@@ -58,8 +61,6 @@ main_emitDynamicBytes_route@6:
     concat
     swap
     concat
-    pushbytes 0x4524e1dd // method "DB(byte[],byte[])"
-    swap
     concat
     log
     // tests/approvals/arc-28-events.algo.ts:58
@@ -68,6 +69,9 @@ main_emitDynamicBytes_route@6:
     return
 
 main_emitCustom_route@5:
+    // tests/approvals/arc-28-events.algo.ts:54
+    // emit('Custom', arg0, arg1)
+    pushbytes 0xa313c066 // method "Custom(string,bool)"
     // tests/approvals/arc-28-events.algo.ts:53
     // emitCustom(arg0: string, arg1: boolean) {
     txna ApplicationArgs 1
@@ -80,6 +84,11 @@ main_emitCustom_route@5:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // tests/approvals/arc-28-events.algo.ts:54
+    // emit('Custom', arg0, arg1)
+    bytec_1 // 0x0003
+    // tests/approvals/arc-28-events.algo.ts:53
+    // emitCustom(arg0: string, arg1: boolean) {
     txna ApplicationArgs 2
     dup
     len
@@ -88,13 +97,9 @@ main_emitCustom_route@5:
     assert // invalid number of bytes for arc4.bool
     // tests/approvals/arc-28-events.algo.ts:54
     // emit('Custom', arg0, arg1)
-    bytec_1 // 0x0003
-    swap
     concat
     swap
     concat
-    pushbytes 0xa313c066 // method "Custom(string,bool)"
-    swap
     concat
     dup
     log
@@ -107,6 +112,9 @@ main_emitCustom_route@5:
     return
 
 main_emitSwapped_route@4:
+    // tests/approvals/arc-28-events.algo.ts:50
+    // emit('Swapped12(uint64[],uint64)', [bUint64, bUint64], aUint64)
+    pushbytes 0x5bf09e07 // method "Swapped12(uint64[],uint64)"
     // tests/approvals/arc-28-events.algo.ts:21
     // emitSwapped(a: Uint8, b: Uint8) {
     txna ApplicationArgs 1
@@ -248,8 +256,6 @@ main_emitSwapped_route@4:
     concat
     swap
     concat
-    pushbytes 0x5bf09e07 // method "Swapped12(uint64[],uint64)"
-    swap
     concat
     log
     // tests/approvals/arc-28-events.algo.ts:21

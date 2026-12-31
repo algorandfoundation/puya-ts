@@ -21,6 +21,11 @@ main_testMatches_route@3:
     txn ApplicationID
     &&
     assert
+    // tests/approvals/match-expr.algo.ts:15
+    // const xArray = [x]
+    pushbytes 0x0001
+    // tests/approvals/match-expr.algo.ts:5
+    // public testMatches(x: uint64) {
     txna ApplicationArgs 1
     dup
     len
@@ -77,8 +82,6 @@ main_testMatches_route@3:
     assert
     // tests/approvals/match-expr.algo.ts:15
     // const xArray = [x]
-    pushbytes 0x0001
-    swap
     concat
     // tests/approvals/match-expr.algo.ts:17
     // assert(match(xArray, [5]))
