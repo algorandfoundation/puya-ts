@@ -86,7 +86,7 @@ export const Constants = {
     zeroAddressB32: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ',
   },
 
-  supportedAvmVersions: [10n, 11n, 12n, 13n],
+  supportedAvmVersions: [10n, 11n, 12n, 13n, 14n],
   targetedPuyaVersion: '5.10.1',
   puyaGithubRepo: 'algorandfoundation/puya',
   minNodeVersion: '22.11.0',

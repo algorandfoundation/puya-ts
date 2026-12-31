@@ -43,7 +43,7 @@ export type ContractOptions = {
    * Determines which AVM version to use, this affects what operations are supported.
    * Defaults to value provided on command line (which defaults to current mainnet version)
    */
-  avmVersion?: 10 | 11 | 12 | 13
+  avmVersion?: 10 | 11 | 12 | 13 | 14
 
   /**
    * Controls whether the assembler adds an off-curve salt to the program. Contracts are not
