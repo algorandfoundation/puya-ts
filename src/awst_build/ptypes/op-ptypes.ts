@@ -28,12 +28,28 @@ export const ecdsaPType = new IntrinsicEnumType({
     ['Secp256r1', 'Secp256r1'],
   ],
 })
+export const falconConfigurationsPType = new IntrinsicEnumType({
+  name: 'FalconConfigurations',
+  module: `${Constants.algoTsPackage}/op.d.ts`,
+  members: [
+    ['FalconDet1024', 'FalconDet1024'],
+    ['FalconDet512', 'FalconDet512'],
+  ],
+})
 export const mimcConfigurationsPType = new IntrinsicEnumType({
   name: 'MimcConfigurations',
   module: `${Constants.algoTsPackage}/op.d.ts`,
   members: [
     ['BN254Mp110', 'BN254Mp110'],
     ['BLS12_381Mp111', 'BLS12_381Mp111'],
+  ],
+})
+export const mlDsaConfigurationsPType = new IntrinsicEnumType({
+  name: 'MlDsaConfigurations',
+  module: `${Constants.algoTsPackage}/op.d.ts`,
+  members: [
+    ['MLDSA44', 'MLDSA44'],
+    ['MLDSA65', 'MLDSA65'],
   ],
 })
 export const poseidon2ConfigurationsPType = new IntrinsicEnumType({
@@ -49,4 +65,13 @@ export const vrfVerifyPType = new IntrinsicEnumType({
   module: `${Constants.algoTsPackage}/op.d.ts`,
   members: [['VrfAlgorand', 'VrfAlgorand']],
 })
-export const ALL_OP_ENUMS = [base64PType, ecPType, ecdsaPType, mimcConfigurationsPType, poseidon2ConfigurationsPType, vrfVerifyPType]
+export const ALL_OP_ENUMS = [
+  base64PType,
+  ecPType,
+  ecdsaPType,
+  falconConfigurationsPType,
+  mimcConfigurationsPType,
+  mlDsaConfigurationsPType,
+  poseidon2ConfigurationsPType,
+  vrfVerifyPType,
+]

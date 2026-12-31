@@ -1163,6 +1163,22 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
       },
     },
   },
+  bmodexp: {
+    type: 'op-mapping',
+    op: 'bmodexp',
+    signatures: [
+      {
+        argNames: ['a', 'b', 'c'],
+        immediateArgs: [],
+        stackArgs: [
+          { name: 'a', ptypes: [ptypes.biguintPType] },
+          { name: 'b', ptypes: [ptypes.biguintPType] },
+          { name: 'c', ptypes: [ptypes.biguintPType] },
+        ],
+        returnType: ptypes.biguintPType,
+      },
+    ],
+  },
   Box: {
     type: 'op-grouping',
     name: 'Box',
@@ -1606,22 +1622,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
       },
     ],
   },
-  falconVerify: {
-    type: 'op-mapping',
-    op: 'falcon_verify',
-    signatures: [
-      {
-        argNames: ['a', 'b', 'c'],
-        immediateArgs: [],
-        stackArgs: [
-          { name: 'a', ptypes: [ptypes.bytesPType] },
-          { name: 'b', ptypes: [ptypes.bytesPType] },
-          { name: 'c', ptypes: [new ptypes.BytesPType({ length: 1793n }), ptypes.bytesPType] },
-        ],
-        returnType: ptypes.boolPType,
-      },
-    ],
-  },
   gaid: {
     type: 'op-mapping',
     op: 'gaids',
@@ -1975,18 +1975,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      applicationArgs: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ApplicationArgs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numAppArgs: {
         type: 'op-mapping',
         op: 'gitxn',
@@ -1996,18 +1984,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'NumAppArgs'],
             stackArgs: [],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      accounts: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Accounts'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.accountPType,
           },
         ],
       },
@@ -2239,18 +2215,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      assets: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Assets'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.assetPType,
-          },
-        ],
-      },
       numAssets: {
         type: 'op-mapping',
         op: 'gitxn',
@@ -2260,18 +2224,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'NumAssets'],
             stackArgs: [],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      applications: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Applications'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.applicationPType,
           },
         ],
       },
@@ -2359,18 +2311,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      logs: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Logs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numLogs: {
         type: 'op-mapping',
         op: 'gitxn',
@@ -2431,18 +2371,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      approvalProgramPages: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ApprovalProgramPages'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numApprovalProgramPages: {
         type: 'op-mapping',
         op: 'gitxn',
@@ -2452,18 +2380,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'NumApprovalProgramPages'],
             stackArgs: [],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      clearStateProgramPages: {
-        type: 'op-mapping',
-        op: 'gitxnas',
-        signatures: [
-          {
-            argNames: ['t', 'a'],
-            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ClearStateProgramPages'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
           },
         ],
       },
@@ -2488,6 +2404,90 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'RejectVersion'],
             stackArgs: [],
             returnType: ptypes.uint64PType,
+          },
+        ],
+      },
+      applicationArgs: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ApplicationArgs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      accounts: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Accounts'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.accountPType,
+          },
+        ],
+      },
+      assets: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Assets'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.assetPType,
+          },
+        ],
+      },
+      applications: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Applications'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.applicationPType,
+          },
+        ],
+      },
+      logs: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'Logs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      approvalProgramPages: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ApprovalProgramPages'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      clearStateProgramPages: {
+        type: 'op-mapping',
+        op: 'gitxnas',
+        signatures: [
+          {
+            argNames: ['t', 'a'],
+            immediateArgs: [{ name: 't', ptypes: [ptypes.uint64PType] }, 'ClearStateProgramPages'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
           },
         ],
       },
@@ -2960,21 +2960,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      applicationArgs: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['ApplicationArgs'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numAppArgs: {
         type: 'op-mapping',
         op: 'gtxns',
@@ -2984,21 +2969,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: ['NumAppArgs'],
             stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      accounts: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['Accounts'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.accountPType,
           },
         ],
       },
@@ -3230,21 +3200,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      assets: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['Assets'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.assetPType,
-          },
-        ],
-      },
       numAssets: {
         type: 'op-mapping',
         op: 'gtxns',
@@ -3254,21 +3209,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: ['NumAssets'],
             stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      applications: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['Applications'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.applicationPType,
           },
         ],
       },
@@ -3356,21 +3296,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      logs: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['Logs'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numLogs: {
         type: 'op-mapping',
         op: 'gtxns',
@@ -3431,21 +3356,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      approvalProgramPages: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['ApprovalProgramPages'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numApprovalProgramPages: {
         type: 'op-mapping',
         op: 'gtxns',
@@ -3455,21 +3365,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: ['NumApprovalProgramPages'],
             stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
             returnType: ptypes.uint64PType,
-          },
-        ],
-      },
-      clearStateProgramPages: {
-        type: 'op-mapping',
-        op: 'gtxnsas',
-        signatures: [
-          {
-            argNames: ['a', 'b'],
-            immediateArgs: ['ClearStateProgramPages'],
-            stackArgs: [
-              { name: 'a', ptypes: [ptypes.uint64PType] },
-              { name: 'b', ptypes: [ptypes.uint64PType] },
-            ],
-            returnType: ptypes.bytesPType,
           },
         ],
       },
@@ -3494,6 +3389,111 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             immediateArgs: ['RejectVersion'],
             stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
             returnType: ptypes.uint64PType,
+          },
+        ],
+      },
+      applicationArgs: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['ApplicationArgs'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      accounts: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['Accounts'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.accountPType,
+          },
+        ],
+      },
+      assets: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['Assets'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.assetPType,
+          },
+        ],
+      },
+      applications: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['Applications'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.applicationPType,
+          },
+        ],
+      },
+      logs: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['Logs'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      approvalProgramPages: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['ApprovalProgramPages'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      clearStateProgramPages: {
+        type: 'op-mapping',
+        op: 'gtxnsas',
+        signatures: [
+          {
+            argNames: ['a', 'b'],
+            immediateArgs: ['ClearStateProgramPages'],
+            stackArgs: [
+              { name: 'a', ptypes: [ptypes.uint64PType] },
+              { name: 'b', ptypes: [ptypes.uint64PType] },
+            ],
+            returnType: ptypes.bytesPType,
           },
         ],
       },
@@ -3645,34 +3645,10 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['OnCompletion'], stackArgs: [], returnType: ptypes.onCompleteActionType.memberType }],
       },
-      applicationArgs: {
-        type: 'op-mapping',
-        op: 'itxnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['ApplicationArgs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numAppArgs: {
         type: 'op-mapping',
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['NumAppArgs'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      accounts: {
-        type: 'op-mapping',
-        op: 'itxnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Accounts'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.accountPType,
-          },
-        ],
       },
       numAccounts: {
         type: 'op-mapping',
@@ -3771,34 +3747,10 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['FreezeAssetFrozen'], stackArgs: [], returnType: ptypes.boolPType }],
       },
-      assets: {
-        type: 'op-mapping',
-        op: 'itxnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Assets'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.assetPType,
-          },
-        ],
-      },
       numAssets: {
         type: 'op-mapping',
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['NumAssets'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      applications: {
-        type: 'op-mapping',
-        op: 'itxnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Applications'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.applicationPType,
-          },
-        ],
       },
       numApplications: {
         type: 'op-mapping',
@@ -3835,18 +3787,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['Nonparticipation'], stackArgs: [], returnType: ptypes.boolPType }],
       },
-      logs: {
-        type: 'op-mapping',
-        op: 'itxnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Logs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numLogs: {
         type: 'op-mapping',
         op: 'itxn',
@@ -3872,6 +3812,81 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'itxn',
         signatures: [{ argNames: [], immediateArgs: ['StateProofPK'], stackArgs: [], returnType: new ptypes.BytesPType({ length: 64n }) }],
       },
+      numApprovalProgramPages: {
+        type: 'op-mapping',
+        op: 'itxn',
+        signatures: [{ argNames: [], immediateArgs: ['NumApprovalProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      numClearStateProgramPages: {
+        type: 'op-mapping',
+        op: 'itxn',
+        signatures: [{ argNames: [], immediateArgs: ['NumClearStateProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      rejectVersion: {
+        type: 'op-mapping',
+        op: 'itxn',
+        signatures: [{ argNames: [], immediateArgs: ['RejectVersion'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      applicationArgs: {
+        type: 'op-mapping',
+        op: 'itxnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['ApplicationArgs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      accounts: {
+        type: 'op-mapping',
+        op: 'itxnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Accounts'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.accountPType,
+          },
+        ],
+      },
+      assets: {
+        type: 'op-mapping',
+        op: 'itxnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Assets'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.assetPType,
+          },
+        ],
+      },
+      applications: {
+        type: 'op-mapping',
+        op: 'itxnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Applications'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.applicationPType,
+          },
+        ],
+      },
+      logs: {
+        type: 'op-mapping',
+        op: 'itxnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Logs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
       approvalProgramPages: {
         type: 'op-mapping',
         op: 'itxnas',
@@ -3884,11 +3899,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      numApprovalProgramPages: {
-        type: 'op-mapping',
-        op: 'itxn',
-        signatures: [{ argNames: [], immediateArgs: ['NumApprovalProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
       clearStateProgramPages: {
         type: 'op-mapping',
         op: 'itxnas',
@@ -3900,16 +3910,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             returnType: ptypes.bytesPType,
           },
         ],
-      },
-      numClearStateProgramPages: {
-        type: 'op-mapping',
-        op: 'itxn',
-        signatures: [{ argNames: [], immediateArgs: ['NumClearStateProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      rejectVersion: {
-        type: 'op-mapping',
-        op: 'itxn',
-        signatures: [{ argNames: [], immediateArgs: ['RejectVersion'], stackArgs: [], returnType: ptypes.uint64PType }],
       },
     },
   },
@@ -4687,6 +4687,23 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
       },
     ],
   },
+  mldsaVerify: {
+    type: 'op-mapping',
+    op: 'mldsa_verify',
+    signatures: [
+      {
+        argNames: ['p', 'a', 'b', 'c', 'd'],
+        immediateArgs: [{ name: 'p', ptypes: [ptypes.mlDsaConfigurationsPType] }],
+        stackArgs: [
+          { name: 'a', ptypes: [ptypes.bytesPType] },
+          { name: 'b', ptypes: [ptypes.bytesPType] },
+          { name: 'c', ptypes: [ptypes.bytesPType] },
+          { name: 'd', ptypes: [ptypes.bytesPType] },
+        ],
+        returnType: ptypes.boolPType,
+      },
+    ],
+  },
   mulw: {
     type: 'op-mapping',
     op: 'mulw',
@@ -4998,34 +5015,10 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['OnCompletion'], stackArgs: [], returnType: ptypes.onCompleteActionType.memberType }],
       },
-      applicationArgs: {
-        type: 'op-mapping',
-        op: 'txnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['ApplicationArgs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numAppArgs: {
         type: 'op-mapping',
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['NumAppArgs'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      accounts: {
-        type: 'op-mapping',
-        op: 'txnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Accounts'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.accountPType,
-          },
-        ],
       },
       numAccounts: {
         type: 'op-mapping',
@@ -5124,34 +5117,10 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['FreezeAssetFrozen'], stackArgs: [], returnType: ptypes.boolPType }],
       },
-      assets: {
-        type: 'op-mapping',
-        op: 'txnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Assets'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.assetPType,
-          },
-        ],
-      },
       numAssets: {
         type: 'op-mapping',
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['NumAssets'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      applications: {
-        type: 'op-mapping',
-        op: 'txnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Applications'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.applicationPType,
-          },
-        ],
       },
       numApplications: {
         type: 'op-mapping',
@@ -5188,18 +5157,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['Nonparticipation'], stackArgs: [], returnType: ptypes.boolPType }],
       },
-      logs: {
-        type: 'op-mapping',
-        op: 'txnas',
-        signatures: [
-          {
-            argNames: ['a'],
-            immediateArgs: ['Logs'],
-            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
-            returnType: ptypes.bytesPType,
-          },
-        ],
-      },
       numLogs: {
         type: 'op-mapping',
         op: 'txn',
@@ -5225,6 +5182,81 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
         op: 'txn',
         signatures: [{ argNames: [], immediateArgs: ['StateProofPK'], stackArgs: [], returnType: new ptypes.BytesPType({ length: 64n }) }],
       },
+      numApprovalProgramPages: {
+        type: 'op-mapping',
+        op: 'txn',
+        signatures: [{ argNames: [], immediateArgs: ['NumApprovalProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      numClearStateProgramPages: {
+        type: 'op-mapping',
+        op: 'txn',
+        signatures: [{ argNames: [], immediateArgs: ['NumClearStateProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      rejectVersion: {
+        type: 'op-mapping',
+        op: 'txn',
+        signatures: [{ argNames: [], immediateArgs: ['RejectVersion'], stackArgs: [], returnType: ptypes.uint64PType }],
+      },
+      applicationArgs: {
+        type: 'op-mapping',
+        op: 'txnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['ApplicationArgs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
+      accounts: {
+        type: 'op-mapping',
+        op: 'txnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Accounts'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.accountPType,
+          },
+        ],
+      },
+      assets: {
+        type: 'op-mapping',
+        op: 'txnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Assets'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.assetPType,
+          },
+        ],
+      },
+      applications: {
+        type: 'op-mapping',
+        op: 'txnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Applications'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.applicationPType,
+          },
+        ],
+      },
+      logs: {
+        type: 'op-mapping',
+        op: 'txnas',
+        signatures: [
+          {
+            argNames: ['a'],
+            immediateArgs: ['Logs'],
+            stackArgs: [{ name: 'a', ptypes: [ptypes.uint64PType] }],
+            returnType: ptypes.bytesPType,
+          },
+        ],
+      },
       approvalProgramPages: {
         type: 'op-mapping',
         op: 'txnas',
@@ -5237,11 +5269,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           },
         ],
       },
-      numApprovalProgramPages: {
-        type: 'op-mapping',
-        op: 'txn',
-        signatures: [{ argNames: [], immediateArgs: ['NumApprovalProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
       clearStateProgramPages: {
         type: 'op-mapping',
         op: 'txnas',
@@ -5253,16 +5280,6 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
             returnType: ptypes.bytesPType,
           },
         ],
-      },
-      numClearStateProgramPages: {
-        type: 'op-mapping',
-        op: 'txn',
-        signatures: [{ argNames: [], immediateArgs: ['NumClearStateProgramPages'], stackArgs: [], returnType: ptypes.uint64PType }],
-      },
-      rejectVersion: {
-        type: 'op-mapping',
-        op: 'txn',
-        signatures: [{ argNames: [], immediateArgs: ['RejectVersion'], stackArgs: [], returnType: ptypes.uint64PType }],
       },
     },
   },
@@ -5386,6 +5403,32 @@ export const OP_METADATA: Record<string, IntrinsicOpMapping | IntrinsicOpGroupin
           { name: 'c', ptypes: [ptypes.uint64PType] },
         ],
         returnType: ptypes.uint64PType,
+      },
+    ],
+  },
+  falconVerify: {
+    type: 'op-mapping',
+    op: 'falcon_verify',
+    signatures: [
+      {
+        argNames: ['f', 'a', 'b', 'c'],
+        immediateArgs: [{ name: 'f', ptypes: [ptypes.falconConfigurationsPType] }],
+        stackArgs: [
+          { name: 'a', ptypes: [ptypes.bytesPType] },
+          { name: 'b', ptypes: [ptypes.bytesPType] },
+          { name: 'c', ptypes: [ptypes.bytesPType] },
+        ],
+        returnType: ptypes.boolPType,
+      },
+      {
+        argNames: ['a', 'b', 'c'],
+        immediateArgs: ['FalconDet1024'],
+        stackArgs: [
+          { name: 'a', ptypes: [ptypes.bytesPType] },
+          { name: 'b', ptypes: [ptypes.bytesPType] },
+          { name: 'c', ptypes: [new ptypes.BytesPType({ length: 1793n }), ptypes.bytesPType] },
+        ],
+        returnType: ptypes.boolPType,
       },
     ],
   },

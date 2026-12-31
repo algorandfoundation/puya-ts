@@ -5,7 +5,13 @@ import { Account, Application, Asset } from './reference'
 import { OnCompleteAction } from './on-complete-action'
 import { TransactionType } from './transactions'
 export enum Base64 {
+  /**
+   * The base64url alphabet, RFC 4648 section 5
+   */
   URLEncoding = 'URLEncoding',
+  /**
+   * The standard base64 alphabet, RFC 4648 section 4
+   */
   StdEncoding = 'StdEncoding',
 }
 export enum Ec {
@@ -36,6 +42,16 @@ export enum Ecdsa {
    */
   Secp256r1 = 'Secp256r1',
 }
+export enum FalconConfigurations {
+  /**
+   * Deterministic Falcon-1024 (FALCON-DET1024)
+   */
+  FalconDet1024 = 'FalconDet1024',
+  /**
+   * Deterministic Falcon-512 (FALCON-DET512)
+   */
+  FalconDet512 = 'FalconDet512',
+}
 export enum MimcConfigurations {
   /**
    * MiMC configuration for the BN254 curve with Miyaguchi-Preneel mode, 110 rounds, exponent 5, seed "seed"
@@ -45,6 +61,16 @@ export enum MimcConfigurations {
    * MiMC configuration for the BLS12-381 curve with Miyaguchi-Preneel mode, 111 rounds, exponent 5, seed "seed"
    */
   BLS12_381Mp111 = 'BLS12_381Mp111',
+}
+export enum MlDsaConfigurations {
+  /**
+   * ML-DSA-44 (FIPS 204), with a 1312 byte public key and 2420 byte signature
+   */
+  MLDSA44 = 'MLDSA44',
+  /**
+   * ML-DSA-65 (FIPS 204), with a 1952 byte public key and 3309 byte signature
+   */
+  MLDSA65 = 'MLDSA65',
 }
 export enum Poseidon2Configurations {
   /**
@@ -57,6 +83,9 @@ export enum Poseidon2Configurations {
   BLS12_381t2 = 'BLS12_381t2',
 }
 export enum VrfVerify {
+  /**
+   * ECVRF-ED25519-SHA512-Elligator2, the VRF used by Algorand consensus
+   */
   VrfAlgorand = 'VrfAlgorand',
 }
 export const AcctParams = {
@@ -195,7 +224,7 @@ export function addw(a: uint64, b: uint64): readonly [uint64, uint64] {
  */
 export const AppBox = {
   /**
-   * create a box named B, of length C, for app A. Fail if the name B is empty or C exceeds 32,768. Returns 0 if B already existed, else 1
+   * create a box named B, of length C, for app A. Fail if the name B is empty or longer than 64 bytes, or C exceeds 32,768. Returns 0 if B already existed, else 1
    * Newly created boxes are filled with 0 bytes. `app_box_create` will fail if the referenced box already exists with a different size. Otherwise, existing boxes are unchanged by `app_box_create`.
    * @see Native TEAL opcode: [`app_box_create`](https://dev.algorand.co/reference/algorand-teal/opcodes#app_box_create)
    * Min AVM version: 13
@@ -261,7 +290,7 @@ export const AppBox = {
   },
 
   /**
-   * change the size of box named B of app A to be of length C, adding zero bytes to end or removing bytes from the end, as needed. Fail if the name B is empty, B is not an existing box, or C exceeds 32,768.
+   * change the size of box named B of app A to be of length C, adding zero bytes to end or removing bytes from the end, as needed. Fail if the name B is empty or longer than 64 bytes, B is not an existing box, or C exceeds 32,768.
    * @see Native TEAL opcode: [`app_box_resize`](https://dev.algorand.co/reference/algorand-teal/opcodes#app_box_resize)
    * Min AVM version: 13
    */
@@ -555,6 +584,7 @@ export const AppParamsSet = {
 
 /**
  * Ath LogicSig argument
+ * LogicSig arguments are supplied outside of any signature, and are part of neither the transaction ID nor the group hash, so a third party can alter them while a transaction is in flight. From AVM v14 a LogicSig may therefore carry no argument it does not read: none at all above the highest index it reads, and none below that index unless the argument is empty or is read.
  * @see Native TEAL opcode: [`args`](https://dev.algorand.co/reference/algorand-teal/opcodes#args)
  * Min AVM version: 5
  */
@@ -679,7 +709,7 @@ export const AssetParams = {
 
 /**
  * balance for account A, in microalgos. The balance is observed after the effects of previous transactions in the group, and after the fee for the current transaction is deducted. Changes caused by inner transactions are observable immediately following `itxn_submit`
- * @param a Txn.Accounts offset (or, since v4, an _available_ account address), _available_ application id (or, since v4, a Txn.ForeignApps offset).
+ * @param a Txn.Accounts offset (or, since v4, an _available_ account address).
  * @return value.
  * @see Native TEAL opcode: [`balance`](https://dev.algorand.co/reference/algorand-teal/opcodes#balance)
  * Min AVM version: 2
@@ -709,61 +739,126 @@ export function bitLength(a: bytes | uint64): uint64 {
   throw new NoImplementation()
 }
 export const Block = {
+  /**
+   * The block's sortition seed
+   * Min AVM version: 7
+   */
   blkSeed(a: uint64): bytes<32> {
     throw new NoImplementation()
   },
 
+  /**
+   * The block's timestamp, in seconds since the Unix epoch. Fails if negative
+   * Min AVM version: 7
+   */
   blkTimestamp(a: uint64): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The account that proposed the block
+   * Min AVM version: 11
+   */
   blkProposer(a: uint64): Account {
     throw new NoImplementation()
   },
 
+  /**
+   * The sum of the fees paid by the transactions in the block, in microalgos
+   * Min AVM version: 11
+   */
   blkFeesCollected(a: uint64): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The bonus incentive available for proposing this block, in microalgos. It begins at a consensus parameter value and decays periodically. See BlkProposerPayout for the amount actually paid
+   * Min AVM version: 11
+   */
   blkBonus(a: uint64): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The sha512_256 hash of the previous block's header
+   * Min AVM version: 11
+   */
   blkBranch(a: uint64): bytes<32> {
     throw new NoImplementation()
   },
 
+  /**
+   * The fee sink account for the block's round
+   * Min AVM version: 11
+   */
   blkFeeSink(a: uint64): Account {
     throw new NoImplementation()
   },
 
+  /**
+   * The ConsensusVersion of the block
+   * Min AVM version: 11
+   */
   blkProtocol(a: uint64): bytes {
     throw new NoImplementation()
   },
 
+  /**
+   * The number of the next transaction to be committed after this block, counted from the beginning of the chain. Genesis blocks start at 1000
+   * Min AVM version: 11
+   */
   blkTxnCounter(a: uint64): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The amount actually moved from the FeeSink to the proposer, in microalgos. 0 if the proposer was not eligible
+   * Min AVM version: 11
+   */
   blkProposerPayout(a: uint64): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The sha512 hash of the previous block's header
+   * Min AVM version: 13
+   */
   blkBranch512(a: uint64): bytes<64> {
     throw new NoImplementation()
   },
 
+  /**
+   * Root of the sha512_256 merkle tree over the block's transactions and their ApplyData, the "Algorand native" commitment
+   * Min AVM version: 13
+   */
   blkSha512_256TxnCommitment(a: uint64): bytes<32> {
     throw new NoImplementation()
   },
 
+  /**
+   * Root of the sha256 vector commitment merkle tree over the block's transactions and their ApplyData
+   * Min AVM version: 13
+   */
   blkSha256TxnCommitment(a: uint64): bytes<32> {
     throw new NoImplementation()
   },
 
+  /**
+   * Root of the sha512 vector commitment merkle tree over the block's transactions and their ApplyData
+   * Min AVM version: 13
+   */
   blkSha512TxnCommitment(a: uint64): bytes<64> {
     throw new NoImplementation()
   },
+}
+
+/**
+ * A raised to the Bth power modulo C. A, B and C are interpreted as big-endian unsigned integers limited to 4096 bytes. Fail if C is zero, or if A and B are both zero.
+ * @see Native TEAL opcode: [`bmodexp`](https://dev.algorand.co/reference/algorand-teal/opcodes#bmodexp)
+ * Min AVM version: 14
+ */
+export function bmodexp(a: biguint, b: biguint, c: biguint): biguint {
+  throw new NoImplementation()
 }
 
 /**
@@ -771,7 +866,7 @@ export const Block = {
  */
 export const Box = {
   /**
-   * create a box named A, of length B. Fail if the name A is empty or B exceeds 32,768. Returns 0 if A already existed, else 1
+   * create a box named A, of length B. Fail if the name A is empty or longer than 64 bytes, or B exceeds 32,768. Returns 0 if A already existed, else 1
    * Newly created boxes are filled with 0 bytes. `box_create` will fail if the referenced box already exists with a different size. Otherwise, existing boxes are unchanged by `box_create`.
    * @see Native TEAL opcode: [`box_create`](https://dev.algorand.co/reference/algorand-teal/opcodes#box_create)
    * Min AVM version: 8
@@ -837,7 +932,7 @@ export const Box = {
   },
 
   /**
-   * change the size of box named A to be of length B, adding zero bytes to end or removing bytes from the end, as needed. Fail if the name A is empty, A is not an existing box, or B exceeds 32,768.
+   * change the size of box named A to be of length B, adding zero bytes to end or removing bytes from the end, as needed. Fail if the name A is empty or longer than 64 bytes, A is not an existing box, or B exceeds 32,768.
    * @see Native TEAL opcode: [`box_resize`](https://dev.algorand.co/reference/algorand-teal/opcodes#box_resize)
    * Min AVM version: 10
    */
@@ -867,7 +962,6 @@ export function bsqrt(a: biguint): biguint {
 
 /**
  * converts big-endian byte array A to uint64. Fails if len(A) > 8. Padded by leading 0s if len(A) < 8.
- * `btoi` fails if the input is longer than 8 bytes.
  * @see Native TEAL opcode: [`btoi`](https://dev.algorand.co/reference/algorand-teal/opcodes#btoi)
  * Min AVM version: 1
  */
@@ -876,7 +970,7 @@ export function btoi(a: bytes): uint64 {
 }
 
 /**
- * zero filled byte-array of length A
+ * zero filled byte-array of length A. Fail if A exceeds 4096
  * @see Native TEAL opcode: [`bzero`](https://dev.algorand.co/reference/algorand-teal/opcodes#bzero)
  * Min AVM version: 4
  */
@@ -895,7 +989,7 @@ export function concat(a: bytes, b: bytes): bytes {
 }
 
 /**
- * W,X = (A,B / C,D); Y,Z = (A,B modulo C,D)
+ * W,X = (A,B / C,D); Y,Z = (A,B modulo C,D). Fail if C,D == 0
  * The notation J,K indicates that two uint64 values J and K are interpreted as a uint128 value, with J as the high uint64 and K the low.
  * @see Native TEAL opcode: [`divmodw`](https://dev.algorand.co/reference/algorand-teal/opcodes#divmodw)
  * Min AVM version: 4
@@ -949,7 +1043,7 @@ export const EllipticCurve = {
   /**
    * for curve points A and scalars B, return curve point B0A0 + B1A1 + B2A2 + ... + BnAn
    * A is a list of concatenated points, encoded and checked as described in `ec_add`. B is a list of concatenated scalars which, unlike ec_scalar_mul, must all be exactly 32 bytes long.
-   * The name `ec_multi_scalar_mul` was chosen to reflect common usage, but a more consistent name would be `ec_multi_scalar_mul`. AVM values are limited to 4096 bytes, so `ec_multi_scalar_mul` is limited by the size of the points in the group being operated upon.
+   * The operation computes the sum of the individual scalar multiplications, and is often called multi-exponentiation. AVM values are limited to 4096 bytes, so `ec_multi_scalar_mul` is limited by the size of the points in the group being operated upon.
    * @see Native TEAL opcode: [`ec_multi_scalar_mul`](https://dev.algorand.co/reference/algorand-teal/opcodes#ec_multi_scalar_mul)
    * Min AVM version: 10
    */
@@ -999,7 +1093,7 @@ export function ecdsaPkDecompress(v: Ecdsa, a: bytes<33> | bytes): readonly [byt
 
 /**
  * for (data A, recovery id B, signature C, D) recover a public key
- * S (top) and R elements of a signature, recovery id and data (bottom) are expected on the stack and used to deriver a public key. All values are big-endian encoded. The signed data must be 32 bytes long.
+ * S (top) and R elements of a signature, recovery id and data (bottom) are expected on the stack and used to derive a public key. All values are big-endian encoded. The signed data must be 32 bytes long.
  * @see Native TEAL opcode: [`ecdsa_pk_recover`](https://dev.algorand.co/reference/algorand-teal/opcodes#ecdsa_pk_recover)
  * Min AVM version: 5
  */
@@ -1095,16 +1189,6 @@ export function extractUint64(a: bytes, b: uint64): uint64 {
 }
 
 /**
- * for (data A, deterministic FALCON-1024 compressed-format signature B, pubkey C) verify the signature of data against the pubkey => {0 or 1}
- * Signature B is variable-length, with maximum size 1423 bytes.
- * @see Native TEAL opcode: [`falcon_verify`](https://dev.algorand.co/reference/algorand-teal/opcodes#falcon_verify)
- * Min AVM version: 12
- */
-export function falconVerify(a: bytes, b: bytes, c: bytes<1793> | bytes): boolean {
-  throw new NoImplementation()
-}
-
-/**
  * ID of the asset or application created in the Ath transaction of the current group
  * `gaids` fails unless the requested transaction created an asset or application and A < GroupIndex.
  * @see Native TEAL opcode: [`gaids`](https://dev.algorand.co/reference/algorand-teal/opcodes#gaids)
@@ -1178,7 +1262,7 @@ export const GITxn = {
   },
 
   /**
-   * Any data up to 1024 bytes
+   * Any data up to 4096 bytes
    * Min AVM version: 1
    */
   note(t: uint64): bytes {
@@ -1218,7 +1302,7 @@ export const GITxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte participation public key
    * Min AVM version: 1
    */
   votePk(t: uint64): bytes<32> {
@@ -1226,7 +1310,7 @@ export const GITxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte VRF public key
    * Min AVM version: 1
    */
   selectionPk(t: uint64): bytes<32> {
@@ -1346,26 +1430,10 @@ export const GITxn = {
   },
 
   /**
-   * Arguments passed to the application in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  applicationArgs(t: uint64, a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of ApplicationArgs
    * Min AVM version: 2
    */
   numAppArgs(t: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Accounts listed in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  accounts(t: uint64, a: uint64): Account {
     throw new NoImplementation()
   },
 
@@ -1522,26 +1590,10 @@ export const GITxn = {
   },
 
   /**
-   * Foreign Assets listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  assets(t: uint64, a: uint64): Asset {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Assets
    * Min AVM version: 3
    */
   numAssets(t: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Foreign Apps listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  applications(t: uint64, a: uint64): Application {
     throw new NoImplementation()
   },
 
@@ -1602,14 +1654,6 @@ export const GITxn = {
   },
 
   /**
-   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
-   * Min AVM version: 5
-   */
-  logs(t: uint64, a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Logs (only with `itxn` in v5). Application mode only
    * Min AVM version: 5
    */
@@ -1650,26 +1694,10 @@ export const GITxn = {
   },
 
   /**
-   * Approval Program as an array of pages
-   * Min AVM version: 7
-   */
-  approvalProgramPages(t: uint64, a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Approval Program pages
    * Min AVM version: 7
    */
   numApprovalProgramPages(t: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * ClearState Program as an array of pages
-   * Min AVM version: 7
-   */
-  clearStateProgramPages(t: uint64, a: uint64): bytes {
     throw new NoImplementation()
   },
 
@@ -1686,6 +1714,62 @@ export const GITxn = {
    * Min AVM version: 12
    */
   rejectVersion(t: uint64): uint64 {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Arguments passed to the application in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  applicationArgs(t: uint64, a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Accounts listed in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  accounts(t: uint64, a: uint64): Account {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Assets listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  assets(t: uint64, a: uint64): Asset {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Apps listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  applications(t: uint64, a: uint64): Application {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
+   * Min AVM version: 5
+   */
+  logs(t: uint64, a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Approval Program as an array of pages
+   * Min AVM version: 7
+   */
+  approvalProgramPages(t: uint64, a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * ClearState Program as an array of pages
+   * Min AVM version: 7
+   */
+  clearStateProgramPages(t: uint64, a: uint64): bytes {
     throw new NoImplementation()
   },
 }
@@ -1938,7 +2022,7 @@ export const GTxn = {
   },
 
   /**
-   * Any data up to 1024 bytes
+   * Any data up to 4096 bytes
    * Min AVM version: 1
    */
   note(a: uint64): bytes {
@@ -1978,7 +2062,7 @@ export const GTxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte participation public key
    * Min AVM version: 1
    */
   votePk(a: uint64): bytes<32> {
@@ -1986,7 +2070,7 @@ export const GTxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte VRF public key
    * Min AVM version: 1
    */
   selectionPk(a: uint64): bytes<32> {
@@ -2106,26 +2190,10 @@ export const GTxn = {
   },
 
   /**
-   * Arguments passed to the application in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  applicationArgs(a: uint64, b: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of ApplicationArgs
    * Min AVM version: 2
    */
   numAppArgs(a: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Accounts listed in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  accounts(a: uint64, b: uint64): Account {
     throw new NoImplementation()
   },
 
@@ -2282,26 +2350,10 @@ export const GTxn = {
   },
 
   /**
-   * Foreign Assets listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  assets(a: uint64, b: uint64): Asset {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Assets
    * Min AVM version: 3
    */
   numAssets(a: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Foreign Apps listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  applications(a: uint64, b: uint64): Application {
     throw new NoImplementation()
   },
 
@@ -2362,14 +2414,6 @@ export const GTxn = {
   },
 
   /**
-   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
-   * Min AVM version: 5
-   */
-  logs(a: uint64, b: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Logs (only with `itxn` in v5). Application mode only
    * Min AVM version: 5
    */
@@ -2410,26 +2454,10 @@ export const GTxn = {
   },
 
   /**
-   * Approval Program as an array of pages
-   * Min AVM version: 7
-   */
-  approvalProgramPages(a: uint64, b: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Approval Program pages
    * Min AVM version: 7
    */
   numApprovalProgramPages(a: uint64): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * ClearState Program as an array of pages
-   * Min AVM version: 7
-   */
-  clearStateProgramPages(a: uint64, b: uint64): bytes {
     throw new NoImplementation()
   },
 
@@ -2446,6 +2474,62 @@ export const GTxn = {
    * Min AVM version: 12
    */
   rejectVersion(a: uint64): uint64 {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Arguments passed to the application in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  applicationArgs(a: uint64, b: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Accounts listed in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  accounts(a: uint64, b: uint64): Account {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Assets listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  assets(a: uint64, b: uint64): Asset {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Apps listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  applications(a: uint64, b: uint64): Application {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
+   * Min AVM version: 5
+   */
+  logs(a: uint64, b: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Approval Program as an array of pages
+   * Min AVM version: 7
+   */
+  approvalProgramPages(a: uint64, b: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * ClearState Program as an array of pages
+   * Min AVM version: 7
+   */
+  clearStateProgramPages(a: uint64, b: uint64): bytes {
     throw new NoImplementation()
   },
 }
@@ -2504,7 +2588,7 @@ export const ITxn = {
   },
 
   /**
-   * Any data up to 1024 bytes
+   * Any data up to 4096 bytes
    * Min AVM version: 1
    */
   get note(): bytes {
@@ -2544,7 +2628,7 @@ export const ITxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte participation public key
    * Min AVM version: 1
    */
   get votePk(): bytes<32> {
@@ -2552,7 +2636,7 @@ export const ITxn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte VRF public key
    * Min AVM version: 1
    */
   get selectionPk(): bytes<32> {
@@ -2672,26 +2756,10 @@ export const ITxn = {
   },
 
   /**
-   * Arguments passed to the application in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  applicationArgs(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of ApplicationArgs
    * Min AVM version: 2
    */
   get numAppArgs(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Accounts listed in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  accounts(a: uint64): Account {
     throw new NoImplementation()
   },
 
@@ -2848,26 +2916,10 @@ export const ITxn = {
   },
 
   /**
-   * Foreign Assets listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  assets(a: uint64): Asset {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Assets
    * Min AVM version: 3
    */
   get numAssets(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Foreign Apps listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  applications(a: uint64): Application {
     throw new NoImplementation()
   },
 
@@ -2928,14 +2980,6 @@ export const ITxn = {
   },
 
   /**
-   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
-   * Min AVM version: 5
-   */
-  logs(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Logs (only with `itxn` in v5). Application mode only
    * Min AVM version: 5
    */
@@ -2976,26 +3020,10 @@ export const ITxn = {
   },
 
   /**
-   * Approval Program as an array of pages
-   * Min AVM version: 7
-   */
-  approvalProgramPages(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Approval Program pages
    * Min AVM version: 7
    */
   get numApprovalProgramPages(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * ClearState Program as an array of pages
-   * Min AVM version: 7
-   */
-  clearStateProgramPages(a: uint64): bytes {
     throw new NoImplementation()
   },
 
@@ -3014,6 +3042,62 @@ export const ITxn = {
   get rejectVersion(): uint64 {
     throw new NoImplementation()
   },
+
+  /**
+   * Arguments passed to the application in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  applicationArgs(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Accounts listed in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  accounts(a: uint64): Account {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Assets listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  assets(a: uint64): Asset {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Apps listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  applications(a: uint64): Application {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
+   * Min AVM version: 5
+   */
+  logs(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Approval Program as an array of pages
+   * Min AVM version: 7
+   */
+  approvalProgramPages(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * ClearState Program as an array of pages
+   * Min AVM version: 7
+   */
+  clearStateProgramPages(a: uint64): bytes {
+    throw new NoImplementation()
+  },
 }
 
 /**
@@ -3022,7 +3106,8 @@ export const ITxn = {
 export const ITxnCreate = {
   /**
    * begin preparation of a new inner transaction in a new transaction group
-   * `itxn_begin` initializes Sender to the application address; Fee to the minimum allowable, taking into account MinTxnFee and credit from overpaying in earlier transactions; FirstValid/LastValid to the values in the invoking transaction, and all other fields to zero or empty values.
+   * `itxn_begin` initializes Sender to the application address; Fee to a default, described below; FirstValid/LastValid to the values in the invoking transaction, and all other fields to zero or empty values.
+   * The default Fee is the additional amount that would make the group's fees sufficient so far: MinTxnFee times the fee usage of the transactions already in the group plus one base fee for this new transaction, less the fees already set and any credit from overpaying in earlier transactions. Because the new transaction's own cost is counted as a single base fee, extra costs from fields set later, such as a large note or program, are not reflected in the default. The group fee is checked and charged at `itxn_submit`, so changing Fee, setting fields that cost more, or adding transactions with `itxn_next` all change what is owed.
    * @see Native TEAL opcode: [`itxn_begin`](https://dev.algorand.co/reference/algorand-teal/opcodes#itxn_begin)
    * Min AVM version: 5
    */
@@ -3047,7 +3132,7 @@ export const ITxnCreate = {
   },
 
   /**
-   * Any data up to 1024 bytes
+   * Any data up to 4096 bytes
    * Min AVM version: 6
    */
   setNote(a: bytes): void {
@@ -3079,7 +3164,7 @@ export const ITxnCreate = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte participation public key
    * Min AVM version: 6
    */
   setVotePk(a: bytes<32> | bytes): void {
@@ -3087,7 +3172,7 @@ export const ITxnCreate = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte VRF public key
    * Min AVM version: 6
    */
   setSelectionPk(a: bytes<32> | bytes): void {
@@ -3468,14 +3553,26 @@ export const ITxnCreate = {
 }
 
 export const JsonRef = {
+  /**
+   * The value is a JSON string, returned without its surrounding quotes
+   * Min AVM version: 7
+   */
   jsonString(a: bytes, b: bytes): bytes {
     throw new NoImplementation()
   },
 
+  /**
+   * The value is a JSON number, returned as a uint64
+   * Min AVM version: 7
+   */
   jsonUint64(a: bytes, b: bytes): uint64 {
     throw new NoImplementation()
   },
 
+  /**
+   * The value is a JSON object, returned as its raw bytes
+   * Min AVM version: 7
+   */
   jsonObject(a: bytes, b: bytes): bytes {
     throw new NoImplementation()
   },
@@ -3504,7 +3601,7 @@ export function len(a: bytes): uint64 {
  */
 export const Scratch = {
   /**
-   * Ath scratch space value.  All scratch spaces are 0 at program start.
+   * Ath scratch space value. All scratch spaces are 0 at program start.
    * @see Native TEAL opcode: [`loads`](https://dev.algorand.co/reference/algorand-teal/opcodes#loads)
    * Min AVM version: 5
    */
@@ -3513,7 +3610,7 @@ export const Scratch = {
   },
 
   /**
-   * Ath scratch space value.  All scratch spaces are 0 at program start.
+   * Ath scratch space value. All scratch spaces are 0 at program start.
    * @see Native TEAL opcode: [`loads`](https://dev.algorand.co/reference/algorand-teal/opcodes#loads)
    * Min AVM version: 5
    */
@@ -3533,7 +3630,7 @@ export const Scratch = {
 
 /**
  * MiMC hash of scalars A, using curve and parameters specified by configuration C
- * A is a non-empty list of concatenated 32 byte big-endian unsigned integer scalars.  Fail if A's length is not a multiple of 32 or any element is greater than or equal to the scalar field modulus.
+ * A is a non-empty list of concatenated 32 byte big-endian unsigned integer scalars. Fail if A's length is not a multiple of 32 or any element is greater than or equal to the scalar field modulus.
  * MiMC hashes field elements, not arbitrary byte strings; reducing external inputs modulo the scalar field modulus makes congruent inputs hash identically. MiMC is thus not a general purpose hash function, but meant to be used in zero knowledge applications to match a zk-circuit implementation.
  * @see Native TEAL opcode: [`mimc`](https://dev.algorand.co/reference/algorand-teal/opcodes#mimc)
  * Min AVM version: 11
@@ -3544,12 +3641,22 @@ export function mimc(c: MimcConfigurations, a: bytes): bytes<32> {
 
 /**
  * minimum required balance for account A, in microalgos. Required balance is affected by ASA, App, and Box usage. When creating or opting into an app, the minimum balance grows before the app code runs, therefore the increase is visible there. When deleting or closing out, the minimum balance decreases after the app executes. Changes caused by inner transactions or box usage are observable immediately following the opcode effecting the change.
- * @param a Txn.Accounts offset (or, since v4, an _available_ account address), _available_ application id (or, since v4, a Txn.ForeignApps offset).
+ * @param a Txn.Accounts offset (or, since v4, an _available_ account address).
  * @return value.
  * @see Native TEAL opcode: [`min_balance`](https://dev.algorand.co/reference/algorand-teal/opcodes#min_balance)
  * Min AVM version: 3
  */
 export function minBalance(a: Account | uint64): uint64 {
+  throw new NoImplementation()
+}
+
+/**
+ * for (data A, signature B, pubkey C, context D) verify the ML-DSA signature of the data against the pubkey and context => {0 or 1}
+ * Pure ML-DSA verification (NIST FIPS 204), with context string D. Use an empty D for the default context. Signature B must be exactly 2420 bytes for MLDSA44, or 3309 bytes for MLDSA65. Pubkey C must be exactly 1312 bytes for MLDSA44, or 1952 bytes for MLDSA65. Context D must be at most 255 bytes.
+ * @see Native TEAL opcode: [`mldsa_verify`](https://dev.algorand.co/reference/algorand-teal/opcodes#mldsa_verify)
+ * Min AVM version: 14
+ */
+export function mldsaVerify(p: MlDsaConfigurations, a: bytes, b: bytes, c: bytes, d: bytes): boolean {
   throw new NoImplementation()
 }
 
@@ -3563,7 +3670,7 @@ export function mulw(a: uint64, b: uint64): readonly [uint64, uint64] {
 }
 
 /**
- * the total online stake in the agreement round
+ * the total online stake as of the balance round: 320 rounds before the current round
  * @see Native TEAL opcode: [`online_stake`](https://dev.algorand.co/reference/algorand-teal/opcodes#online_stake)
  * Min AVM version: 11
  */
@@ -3637,7 +3744,7 @@ export function sha512_256(a: bytes): bytes<32> {
 }
 
 /**
- * A times 2^B, modulo 2^64
+ * A times 2^B, modulo 2^64. Fail if B > 63
  * @see Native TEAL opcode: [`shl`](https://dev.algorand.co/reference/algorand-teal/opcodes#shl)
  * Min AVM version: 4
  */
@@ -3646,7 +3753,7 @@ export function shl(a: uint64, b: uint64): uint64 {
 }
 
 /**
- * A divided by 2^B
+ * A divided by 2^B. Fail if B > 63
  * @see Native TEAL opcode: [`shr`](https://dev.algorand.co/reference/algorand-teal/opcodes#shr)
  * Min AVM version: 4
  */
@@ -3726,7 +3833,7 @@ export const Txn = {
   },
 
   /**
-   * Any data up to 1024 bytes
+   * Any data up to 4096 bytes
    * Min AVM version: 1
    */
   get note(): bytes {
@@ -3766,7 +3873,7 @@ export const Txn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte participation public key
    * Min AVM version: 1
    */
   get votePk(): bytes<32> {
@@ -3774,7 +3881,7 @@ export const Txn = {
   },
 
   /**
-   * 32 byte address
+   * 32 byte VRF public key
    * Min AVM version: 1
    */
   get selectionPk(): bytes<32> {
@@ -3894,26 +4001,10 @@ export const Txn = {
   },
 
   /**
-   * Arguments passed to the application in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  applicationArgs(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of ApplicationArgs
    * Min AVM version: 2
    */
   get numAppArgs(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Accounts listed in the ApplicationCall transaction
-   * Min AVM version: 2
-   */
-  accounts(a: uint64): Account {
     throw new NoImplementation()
   },
 
@@ -4070,26 +4161,10 @@ export const Txn = {
   },
 
   /**
-   * Foreign Assets listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  assets(a: uint64): Asset {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Assets
    * Min AVM version: 3
    */
   get numAssets(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * Foreign Apps listed in the ApplicationCall transaction
-   * Min AVM version: 3
-   */
-  applications(a: uint64): Application {
     throw new NoImplementation()
   },
 
@@ -4150,14 +4225,6 @@ export const Txn = {
   },
 
   /**
-   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
-   * Min AVM version: 5
-   */
-  logs(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Logs (only with `itxn` in v5). Application mode only
    * Min AVM version: 5
    */
@@ -4198,26 +4265,10 @@ export const Txn = {
   },
 
   /**
-   * Approval Program as an array of pages
-   * Min AVM version: 7
-   */
-  approvalProgramPages(a: uint64): bytes {
-    throw new NoImplementation()
-  },
-
-  /**
    * Number of Approval Program pages
    * Min AVM version: 7
    */
   get numApprovalProgramPages(): uint64 {
-    throw new NoImplementation()
-  },
-
-  /**
-   * ClearState Program as an array of pages
-   * Min AVM version: 7
-   */
-  clearStateProgramPages(a: uint64): bytes {
     throw new NoImplementation()
   },
 
@@ -4234,6 +4285,62 @@ export const Txn = {
    * Min AVM version: 12
    */
   get rejectVersion(): uint64 {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Arguments passed to the application in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  applicationArgs(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Accounts listed in the ApplicationCall transaction
+   * Min AVM version: 2
+   */
+  accounts(a: uint64): Account {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Assets listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  assets(a: uint64): Asset {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Foreign Apps listed in the ApplicationCall transaction
+   * Min AVM version: 3
+   */
+  applications(a: uint64): Application {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Log messages emitted by an application call (only with `itxn` in v5). Application mode only
+   * Min AVM version: 5
+   */
+  logs(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * Approval Program as an array of pages
+   * Min AVM version: 7
+   */
+  approvalProgramPages(a: uint64): bytes {
+    throw new NoImplementation()
+  },
+
+  /**
+   * ClearState Program as an array of pages
+   * Min AVM version: 7
+   */
+  clearStateProgramPages(a: uint64): bytes {
     throw new NoImplementation()
   },
 }
@@ -4302,5 +4409,25 @@ export function setBit(target: bytes, n: uint64, c: uint64): bytes
  */
 export function setBit(target: uint64, n: uint64, c: uint64): uint64
 export function setBit(target: bytes | uint64, n: uint64 | uint64, c: uint64 | uint64): bytes | uint64 {
+  throw new NoImplementation()
+}
+
+/**
+ * for (data A, deterministic Falcon compressed-format signature B, pubkey C) verify the signature of data against the pubkey => {0 or 1}
+ * Since v14, the Falcon variant is named by immediate F. Before that, `falcon_verify` took no immediate and always used FALCON-DET1024.
+ * Signature B is variable-length, with maximum size 1423 bytes for FalconDet1024, or 713 bytes for FalconDet512. Pubkey C must be exactly 1793 bytes for FalconDet1024, or 897 bytes for FalconDet512.
+ * @see Native TEAL opcode: [`falcon_verify`](https://dev.algorand.co/reference/algorand-teal/opcodes#falcon_verify)
+ * Min AVM version: 12 (FalconDet512 requires AVM 14)
+ */
+export function falconVerify(f: FalconConfigurations, a: bytes, b: bytes, c: bytes): boolean
+
+/**
+ * for (data A, deterministic Falcon-1024 compressed-format signature B, pubkey C) verify the signature of data against the pubkey => {0 or 1}
+ * Equivalent to calling falconVerify with FalconConfigurations.FalconDet1024
+ * @see Native TEAL opcode: [`falcon_verify`](https://dev.algorand.co/reference/algorand-teal/opcodes#falcon_verify)
+ * Min AVM version: 12
+ */
+export function falconVerify(a: bytes, b: bytes, c: bytes<1793> | bytes): boolean
+export function falconVerify(f: FalconConfigurations | bytes, a: bytes | bytes, b: bytes | bytes<1793> | bytes, c?: bytes): boolean {
   throw new NoImplementation()
 }
