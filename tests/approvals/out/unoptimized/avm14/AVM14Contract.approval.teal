@@ -1,0 +1,322 @@
+#pragma version 14
+#pragma typetrack false
+#pragma autosalt false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 1 0 1793
+    bytecblock 0x 0x010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    b main_block@0
+
+main_block@0:
+    b main_block@1
+
+main_block@1:
+    // tests/approvals/avm14.algo.ts:24-25
+    // @contract({ name: 'AVM14Contract', avmVersion: 14 })
+    // export class Avm14Contract extends Contract {
+    txn NumAppArgs
+    intc_1 // 0
+    !=
+    bz main___algots__.defaultCreate@12
+    b main_abi_routing@2
+
+main_abi_routing@2:
+    // tests/approvals/avm14.algo.ts:24-25
+    // @contract({ name: 'AVM14Contract', avmVersion: 14 })
+    // export class Avm14Contract extends Contract {
+    txn OnCompletion
+    intc_1 // NoOp
+    ==
+    assert
+    txn ApplicationID
+    intc_1 // 0
+    !=
+    bz main_create_NoOp@10
+    b main_call_NoOp@3
+
+main_call_NoOp@3:
+    // tests/approvals/avm14.algo.ts:24-25
+    // @contract({ name: 'AVM14Contract', avmVersion: 14 })
+    // export class Avm14Contract extends Contract {
+    txna ApplicationArgs 0
+    pushbytes 0xd1280dd0 // method "testBmodexp()void"
+    pushbytes 0xc6977312 // method "testLargeBiguint(uint64)void"
+    pushbytes 0x02f4a501 // method "testFalconVerify()void"
+    pushbytes 0x9477c76a // method "testMldsaVerify()void"
+    pushbytes 0x20cfeb2b // method "testSumhash512()void"
+    uncover 5
+    match main_testBmodexp_route@4 main_testLargeBiguint_route@5 main_testFalconVerify_route@6 main_testMldsaVerify_route@7 main_testSumhash512_route@8
+    b main_switch_case_next@9
+
+main_switch_case_next@9:
+    b main_after_if_else@11
+
+main_after_if_else@11:
+    b main_after_if_else@13
+
+main_after_if_else@13:
+    // tests/approvals/avm14.algo.ts:24-25
+    // @contract({ name: 'AVM14Contract', avmVersion: 14 })
+    // export class Avm14Contract extends Contract {
+    err
+
+main_testSumhash512_route@8:
+    // tests/approvals/avm14.algo.ts:49
+    // testSumhash512() {
+    callsub testSumhash512
+    b main_switch_case_next@9
+
+main_testMldsaVerify_route@7:
+    // tests/approvals/avm14.algo.ts:44
+    // testMldsaVerify() {
+    callsub testMldsaVerify
+    b main_switch_case_next@9
+
+main_testFalconVerify_route@6:
+    // tests/approvals/avm14.algo.ts:38
+    // testFalconVerify() {
+    callsub testFalconVerify
+    b main_switch_case_next@9
+
+main_testLargeBiguint_route@5:
+    // tests/approvals/avm14.algo.ts:30
+    // testLargeBiguint(a: uint64) {
+    callsub testLargeBiguint
+    b main_switch_case_next@9
+
+main_testBmodexp_route@4:
+    // tests/approvals/avm14.algo.ts:26
+    // testBmodexp() {
+    callsub testBmodexp
+    b main_switch_case_next@9
+
+main_create_NoOp@10:
+    b main_after_if_else@11
+
+main___algots__.defaultCreate@12:
+    // tests/approvals/avm14.algo.ts:24-25
+    // @contract({ name: 'AVM14Contract', avmVersion: 14 })
+    // export class Avm14Contract extends Contract {
+    txn OnCompletion
+    intc_1 // NoOp
+    ==
+    txn ApplicationID
+    intc_1 // 0
+    ==
+    &&
+    assert
+    callsub __algots__.defaultCreate
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp[routing]() -> void:
+testBmodexp:
+    b testBmodexp_block@0
+
+testBmodexp_block@0:
+    // tests/approvals/avm14.algo.ts:26
+    // testBmodexp() {
+    callsub tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint[routing]() -> void:
+testLargeBiguint:
+    b testLargeBiguint_block@0
+
+testLargeBiguint_block@0:
+    // tests/approvals/avm14.algo.ts:30
+    // testLargeBiguint(a: uint64) {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    callsub tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify[routing]() -> void:
+testFalconVerify:
+    b testFalconVerify_block@0
+
+testFalconVerify_block@0:
+    // tests/approvals/avm14.algo.ts:38
+    // testFalconVerify() {
+    callsub tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify[routing]() -> void:
+testMldsaVerify:
+    b testMldsaVerify_block@0
+
+testMldsaVerify_block@0:
+    // tests/approvals/avm14.algo.ts:44
+    // testMldsaVerify() {
+    callsub tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512[routing]() -> void:
+testSumhash512:
+    b testSumhash512_block@0
+
+testSumhash512_block@0:
+    // tests/approvals/avm14.algo.ts:49
+    // testSumhash512() {
+    callsub tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512
+    intc_0 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp() -> void:
+tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp:
+    b tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp_block@0
+
+tests/approvals/avm14.algo.ts::Avm14Contract.testBmodexp_block@0:
+    // tests/approvals/avm14.algo.ts:27
+    // assert(op.bmodexp(BigUint(2), BigUint(10), BigUint(1000)) === 24n)
+    pushbytes 0x02
+    pushbytes 0x0a
+    pushbytes 0x03e8
+    bmodexp
+    pushbytes 0x18
+    b==
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint(a: uint64) -> void:
+tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint:
+    // tests/approvals/avm14.algo.ts:30
+    // testLargeBiguint(a: uint64) {
+    proto 1 0
+    b tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint_block@0
+
+tests/approvals/avm14.algo.ts::Avm14Contract.testLargeBiguint_block@0:
+    // tests/approvals/avm14.algo.ts:33
+    // const big: biguint = BigUint(a) * factor
+    frame_dig -1
+    itob
+    bytec_1 // 0x010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    b*
+    // tests/approvals/avm14.algo.ts:34
+    // assert(big < max)
+    dup
+    pushbytes 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    b<
+    assert
+    // tests/approvals/avm14.algo.ts:35
+    // assert(big / factor === BigUint(a))
+    bytec_1 // 0x010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    b/
+    frame_dig -1
+    itob
+    b==
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify() -> void:
+tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify:
+    b tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify_block@0
+
+tests/approvals/avm14.algo.ts::Avm14Contract.testFalconVerify_block@0:
+    // tests/approvals/avm14.algo.ts:39
+    // assert(!op.falconVerify(Bytes(), Bytes(), op.bzero(1793)))
+    intc_2 // 1793
+    bzero
+    bytec_0 // 0x
+    bytec_0 // 0x
+    uncover 2
+    falcon_verify FalconDet1024
+    !
+    assert
+    // tests/approvals/avm14.algo.ts:40
+    // assert(!op.falconVerify(FalconConfigurations.FalconDet1024, Bytes(), Bytes(), op.bzero(1793)))
+    intc_2 // 1793
+    bzero
+    bytec_0 // 0x
+    bytec_0 // 0x
+    uncover 2
+    falcon_verify FalconDet1024
+    !
+    assert
+    // tests/approvals/avm14.algo.ts:41
+    // assert(!op.falconVerify(FalconConfigurations.FalconDet512, Bytes(), Bytes(), op.bzero(897)))
+    pushint 897
+    bzero
+    bytec_0 // 0x
+    bytec_0 // 0x
+    uncover 2
+    falcon_verify FalconDet512
+    !
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify() -> void:
+tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify:
+    b tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify_block@0
+
+tests/approvals/avm14.algo.ts::Avm14Contract.testMldsaVerify_block@0:
+    // tests/approvals/avm14.algo.ts:45
+    // assert(!op.mldsaVerify(MlDsaConfigurations.MLDSA44, Bytes(), op.bzero(2420), op.bzero(1312), Bytes()))
+    pushint 2420
+    bzero
+    pushint 1312
+    bzero
+    bytec_0 // 0x
+    uncover 2
+    uncover 2
+    bytec_0 // 0x
+    mldsa_verify MLDSA44
+    !
+    assert
+    // tests/approvals/avm14.algo.ts:46
+    // assert(!op.mldsaVerify(MlDsaConfigurations.MLDSA65, Bytes(), op.bzero(3309), op.bzero(1952), Bytes()))
+    pushint 3309
+    bzero
+    pushint 1952
+    bzero
+    bytec_0 // 0x
+    uncover 2
+    uncover 2
+    bytec_0 // 0x
+    mldsa_verify MLDSA65
+    !
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512() -> void:
+tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512:
+    b tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512_block@0
+
+tests/approvals/avm14.algo.ts::Avm14Contract.testSumhash512_block@0:
+    // tests/approvals/avm14.algo.ts:50
+    // assert(op.sumhash512(Bytes()) !== op.sumhash512(Bytes('a')))
+    bytec_0 // 0x
+    sumhash512
+    pushbytes "a"
+    sumhash512
+    !=
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm14Contract.__algots__.defaultCreate() -> void:
+__algots__.defaultCreate:
+    b __algots__.defaultCreate_block@0
+
+__algots__.defaultCreate_block@0:
+    retsub

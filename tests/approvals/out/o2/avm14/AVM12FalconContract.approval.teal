@@ -1,0 +1,47 @@
+#pragma version 12
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@5
+    pushbytes 0x02f4a501 // method "testFalconVerify()void"
+    txna ApplicationArgs 0
+    match main_testFalconVerify_route@3
+    err
+
+main_testFalconVerify_route@3:
+    // tests/approvals/avm14.algo.ts:56
+    // testFalconVerify() {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    assert
+    // tests/approvals/avm14.algo.ts:58
+    // assert(!op.falconVerify(FalconConfigurations.FalconDet1024, Bytes(), Bytes(), op.bzero(1793)))
+    pushbytes 0x
+    dup
+    pushint 1793
+    bzero
+    falcon_verify
+    !
+    assert
+    // tests/approvals/avm14.algo.ts:56
+    // testFalconVerify() {
+    pushint 1
+    return
+
+main___algots__.defaultCreate@5:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
