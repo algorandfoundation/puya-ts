@@ -35,6 +35,9 @@ main:
     bytec_2 // "testing 123"
     ==
     assert // Base class state should be initialized after super call
+    // tests/approvals/global-state.algo.ts:21
+    // noInitialInt = GlobalState<uint64>()
+    pushbytes "noInitialInt"
     // tests/approvals/global-state.algo.ts:29
     // this.noInitialInt.value = someValue * this.testState.value
     intc_0 // 0
@@ -47,12 +50,6 @@ main:
     assert // check GlobalState exists
     pushint 72057594037927936
     *
-    // tests/approvals/global-state.algo.ts:21
-    // noInitialInt = GlobalState<uint64>()
-    pushbytes "noInitialInt"
-    // tests/approvals/global-state.algo.ts:29
-    // this.noInitialInt.value = someValue * this.testState.value
-    swap
     app_global_put
 
 main_after_if_else@2:
@@ -71,16 +68,13 @@ main_after_if_else@2:
     intc_1 // 2
     ==
     assert // Value should equal 2
-    // tests/approvals/global-state.algo.ts:36
-    // this.testState.value = op.btoi(Txn.applicationArgs(0))
-    txna ApplicationArgs 0
-    btoi
     // tests/approvals/global-state.algo.ts:22
     // testState = GlobalState({ initialValue: Uint64(2) })
     bytec_0 // "testState"
     // tests/approvals/global-state.algo.ts:36
     // this.testState.value = op.btoi(Txn.applicationArgs(0))
-    swap
+    txna ApplicationArgs 0
+    btoi
     app_global_put
     // tests/approvals/global-state.algo.ts:20
     // noInitial = GlobalState<bytes>()

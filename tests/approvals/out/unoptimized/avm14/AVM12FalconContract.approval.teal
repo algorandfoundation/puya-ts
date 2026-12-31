@@ -1,0 +1,107 @@
+#pragma version 12
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1
+    b main_block@0
+
+main_block@0:
+    b main_block@1
+
+main_block@1:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    txn NumAppArgs
+    intc_0 // 0
+    !=
+    bz main___algots__.defaultCreate@5
+    b main_abi_routing@2
+
+main_abi_routing@2:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    txna ApplicationArgs 0
+    pushbytes 0x02f4a501 // method "testFalconVerify()void"
+    uncover 1
+    match main_testFalconVerify_route@3
+    b main_switch_case_next@4
+
+main_switch_case_next@4:
+    b main_after_if_else@6
+
+main_after_if_else@6:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    err
+
+main_testFalconVerify_route@3:
+    // tests/approvals/avm14.algo.ts:56
+    // testFalconVerify() {
+    txn OnCompletion
+    intc_0 // NoOp
+    ==
+    txn ApplicationID
+    intc_0 // 0
+    !=
+    &&
+    assert
+    callsub testFalconVerify
+    b main_switch_case_next@4
+
+main___algots__.defaultCreate@5:
+    // tests/approvals/avm14.algo.ts:54-55
+    // @contract({ name: 'AVM12FalconContract', avmVersion: 12 })
+    // export class Avm12FalconContract extends Contract {
+    txn OnCompletion
+    intc_0 // NoOp
+    ==
+    txn ApplicationID
+    intc_0 // 0
+    ==
+    &&
+    assert
+    callsub __algots__.defaultCreate
+    intc_1 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify[routing]() -> void:
+testFalconVerify:
+    b testFalconVerify_block@0
+
+testFalconVerify_block@0:
+    // tests/approvals/avm14.algo.ts:56
+    // testFalconVerify() {
+    callsub tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify
+    intc_1 // 1
+    return
+
+
+// tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify() -> void:
+tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify:
+    b tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify_block@0
+
+tests/approvals/avm14.algo.ts::Avm12FalconContract.testFalconVerify_block@0:
+    // tests/approvals/avm14.algo.ts:58
+    // assert(!op.falconVerify(FalconConfigurations.FalconDet1024, Bytes(), Bytes(), op.bzero(1793)))
+    pushint 1793
+    bzero
+    pushbytes 0x
+    pushbytes 0x
+    uncover 2
+    falcon_verify
+    !
+    assert
+    retsub
+
+
+// tests/approvals/avm14.algo.ts::Avm12FalconContract.__algots__.defaultCreate() -> void:
+__algots__.defaultCreate:
+    b __algots__.defaultCreate_block@0
+
+__algots__.defaultCreate_block@0:
+    retsub

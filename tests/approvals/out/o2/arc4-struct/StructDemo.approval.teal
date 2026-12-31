@@ -20,6 +20,9 @@ main:
     err
 
 main_setPlugin_route@13:
+    // tests/approvals/arc4-struct.algo.ts:48
+    // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
+    bytec_1 // "plugins"
     // tests/approvals/arc4-struct.algo.ts:68
     // public setPlugin(key: string) {
     txna ApplicationArgs 1
@@ -35,8 +38,6 @@ main_setPlugin_route@13:
     extract 2 0
     // tests/approvals/arc4-struct.algo.ts:48
     // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
-    bytec_1 // "plugins"
-    swap
     concat
     // tests/approvals/arc4-struct.algo.ts:69-81
     // this.plugins(key).value = new PluginInfo({
@@ -109,6 +110,9 @@ main_setLastCalled_route@12:
     return
 
 main_getMain_route@11:
+    // tests/approvals/arc4-struct.algo.ts:58
+    // public getMain() {
+    bytec_0 // 0x151f7c75
     // tests/approvals/arc4-struct.algo.ts:50
     // plugin = Box<PluginInfo>({ key: 'main' })
     bytec_2 // "main"
@@ -131,14 +135,18 @@ main_getMain_route@11:
     assert // Last called not zero
     // tests/approvals/arc4-struct.algo.ts:58
     // public getMain() {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
     return
 
 main_getPlugin_route@10:
+    // tests/approvals/arc4-struct.algo.ts:52
+    // public getPlugin(key: string): PluginInfo {
+    bytec_0 // 0x151f7c75
+    // tests/approvals/arc4-struct.algo.ts:48
+    // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
+    bytec_1 // "plugins"
     // tests/approvals/arc4-struct.algo.ts:52
     // public getPlugin(key: string): PluginInfo {
     txna ApplicationArgs 1
@@ -154,8 +162,6 @@ main_getPlugin_route@10:
     extract 2 0
     // tests/approvals/arc4-struct.algo.ts:48
     // plugins = BoxMap<string, PluginInfo>({ keyPrefix: 'plugins' })
-    bytec_1 // "plugins"
-    swap
     concat
     // tests/approvals/arc4-struct.algo.ts:53
     // const value = clone(this.plugins(key).value)
@@ -175,8 +181,6 @@ main_getPlugin_route@10:
     assert // Last called not zero
     // tests/approvals/arc4-struct.algo.ts:52
     // public getPlugin(key: string): PluginInfo {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
@@ -185,14 +189,13 @@ main_getPlugin_route@10:
 main_toAndFromBytes_route@8:
     // tests/approvals/arc4-struct.algo.ts:39
     // public toAndFromBytes(v1: Vector): Vector {
+    bytec_0 // 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
     intc_2 // 16
     ==
     assert // invalid number of bytes for Vector
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
@@ -239,6 +242,7 @@ main_implicitCastingAndSpreading_route@7:
 main_mutateVector_route@6:
     // tests/approvals/arc4-struct.algo.ts:26
     // public mutateVector(v1: Vector, newX: ARC4Uint64, newY: ARC4Uint64): Vector {
+    bytec_0 // 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -267,8 +271,6 @@ main_mutateVector_route@6:
     replace2 8
     // tests/approvals/arc4-struct.algo.ts:26
     // public mutateVector(v1: Vector, newX: ARC4Uint64, newY: ARC4Uint64): Vector {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1
@@ -277,6 +279,7 @@ main_mutateVector_route@6:
 main_addVectors_route@5:
     // tests/approvals/arc4-struct.algo.ts:19
     // public addVectors(v1: Vector, v2: Vector) {
+    bytec_0 // 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -317,8 +320,6 @@ main_addVectors_route@5:
     concat
     // tests/approvals/arc4-struct.algo.ts:19
     // public addVectors(v1: Vector, v2: Vector) {
-    bytec_0 // 0x151f7c75
-    swap
     concat
     log
     intc_0 // 1

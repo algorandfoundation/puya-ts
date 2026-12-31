@@ -108,7 +108,8 @@ subroutine _puya_lib.arc4.dynamic_assert_index(array: bytes, index: uint64) -> v
 
 subroutine tests/approvals/arc4-clone.algo.ts::echo(s: Encoded((len+uint8[]),uint8)) -> <Encoded((len+uint8[]),uint8), Encoded((len+uint8[]),uint8)>:
     block@0: // L60
-        return s#0 s#0
+        let s%out#0: Encoded((len+uint8[]),uint8) = s#0
+        return s#0 s%out#0
 
 subroutine tests/approvals/arc4-clone.algo.ts::Arc4CloneAlgo.aliasing[routing]() -> void:
     block@0: // L17

@@ -325,8 +325,9 @@ subroutine tests/approvals/arc4-struct.algo.ts::StructDemo.getPlugin(key: string
         (assert aggregate%box_get%1#0) // Box must have value
         let storage_value%0#0: bytes = aggregate%box_get%0#0
         let value#0: Encoded(uint64,uint64,uint64,bool1,(len+(uint8[4],uint64,uint64)[])) = storage_value%0#0
-        let aggregate%extract%0#0: bytes = (extract3 value#0 16u 8u)
-        let tuple_item%0#0: Encoded(uint64) = aggregate%extract%0#0
+        let box%offset%0#0: uint64 = (+ 0u 16u)
+        let box%box_extract%0#0: Encoded(uint64) = (box_extract map_prefixed_key%0#0 box%offset%0#0 8u) // on error: index out of bounds
+        let tuple_item%0#0: Encoded(uint64) = box%box_extract%0#0
         let tmp%0#0: uint64 = (btoi tuple_item%0#0)
         let tmp%1#0: bool = (> tmp%0#0 0u)
         (assert tmp%1#0) // Last called not zero
@@ -338,8 +339,9 @@ subroutine tests/approvals/arc4-struct.algo.ts::StructDemo.getMain() -> Encoded(
         (assert aggregate%box_get%1#0) // Box must have value
         let storage_value%0#0: bytes = aggregate%box_get%0#0
         let value#0: Encoded(uint64,uint64,uint64,bool1,(len+(uint8[4],uint64,uint64)[])) = storage_value%0#0
-        let aggregate%extract%0#0: bytes = (extract3 value#0 16u 8u)
-        let tuple_item%0#0: Encoded(uint64) = aggregate%extract%0#0
+        let box%offset%0#0: uint64 = (+ 0u 16u)
+        let box%box_extract%0#0: Encoded(uint64) = (box_extract "main" box%offset%0#0 8u) // on error: index out of bounds
+        let tuple_item%0#0: Encoded(uint64) = box%box_extract%0#0
         let tmp%0#0: uint64 = (btoi tuple_item%0#0)
         let tmp%1#0: bool = (> tmp%0#0 0u)
         (assert tmp%1#0) // Last called not zero

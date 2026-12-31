@@ -19,6 +19,12 @@ main:
     err
 
 main_test2_route@5:
+    // tests/approvals/jsdoc.algo.ts:39-42
+    // test2(a: bytes): DemoType {
+    //   return {
+    //     a,
+    //   }
+    pushbytes 0x151f7c750002
     // tests/approvals/jsdoc.algo.ts:39
     // test2(a: bytes): DemoType {
     txna ApplicationArgs 1
@@ -47,15 +53,6 @@ main_test2_route@5:
     //   return {
     //     a,
     //   }
-    pushbytes 0x151f7c750002
-    // tests/approvals/jsdoc.algo.ts:39
-    // test2(a: bytes): DemoType {
-    swap
-    // tests/approvals/jsdoc.algo.ts:39-42
-    // test2(a: bytes): DemoType {
-    //   return {
-    //     a,
-    //   }
     concat
     // tests/approvals/jsdoc.algo.ts:39
     // test2(a: bytes): DemoType {
@@ -66,6 +63,7 @@ main_test2_route@5:
 main_test_route@4:
     // tests/approvals/jsdoc.algo.ts:30
     // test(a: uint64, b: bytes): DemoStruct {
+    pushbytes 0x151f7c75
     txna ApplicationArgs 1
     dup
     len
@@ -82,8 +80,6 @@ main_test_route@4:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1

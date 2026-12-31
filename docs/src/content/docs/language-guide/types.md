@@ -15,7 +15,7 @@ are `uint64` and `bytes`, representing unsigned 64-bit integers and byte arrays 
 In Algorand TypeScript, these are represented by [`uint64`](#uint64) and [`bytes`](#bytes) types.
 
 There are further "bounded" types supported by the AVM, which are backed by these two simple primitives.
-For example, `biguint` represents a variably sized (up to 512-bits), unsigned integer, but is actually
+For example, `biguint` represents a variably sized (up to 32768-bits), unsigned integer, but is actually
 backed by a `byte[]`. This is represented by [`biguint`](#biguint) in Algorand TypeScript.
 
 ### Number and BigInt
@@ -85,7 +85,7 @@ const d = Uint64(a * x)
 
 ### BigUint
 
-`biguint` represents an unsigned integer of up to 512-bit. The leading `0` padding is variable and not guaranteed. Operations made using a `biguint` are more expensive in terms of [opcode budget](https://dev.algorand.co/concepts/smart-contracts/languages/teal/#dynamic-operational-cost) by an order of magnitude. As such, the `biguint` type should only be used when dealing with integers which are larger than 64-bit. A `biguint` can be declared with a bigint literal (A number with an `n` suffix) and a type annotation of `biguint`, or by using the `BigUint` factory method. The same constraints of the `uint64` type apply here with regards to required type annotations.
+`biguint` represents an unsigned integer of up to 32768-bit (4096 bytes). Prior to AVM 14, math operations only support values of up to 512-bit. The leading `0` padding is variable and not guaranteed. Operations made using a `biguint` are more expensive in terms of [opcode budget](https://dev.algorand.co/concepts/smart-contracts/languages/teal/#dynamic-operational-cost) by an order of magnitude. As such, the `biguint` type should only be used when dealing with integers which are larger than 64-bit. A `biguint` can be declared with a bigint literal (A number with an `n` suffix) and a type annotation of `biguint`, or by using the `BigUint` factory method. The same constraints of the `uint64` type apply here with regards to required type annotations.
 
 ```ts
 import { BigUint, bigint } from '@algorandfoundation/algorand-typescript'

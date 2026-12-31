@@ -114,7 +114,7 @@ const explicitNodeFactory = {
     sourceLocation: SourceLocation
     errorLocation?: SourceLocation
   }): IntegerConstant {
-    if (value < 0n || value >= 2n ** 512n) {
+    if (value < 0n || value >= 2n ** 32768n) {
       throw new CodeError(`biguint overflow or underflow: ${value}`, { sourceLocation: errorLocation ?? sourceLocation })
     }
     return new IntegerConstant({

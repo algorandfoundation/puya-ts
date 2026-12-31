@@ -150,11 +150,10 @@ main_testRejectVersion_route@5:
 main_testFalconVerify_route@4:
     // tests/approvals/avm12.algo.ts:17
     // assert(!op.falconVerify(Bytes(), Bytes(), op.bzero(1793)))
-    pushint 1793
-    bzero
     pushbytes 0x
     dup
-    uncover 2
+    pushint 1793
+    bzero
     falcon_verify
     !
     assert

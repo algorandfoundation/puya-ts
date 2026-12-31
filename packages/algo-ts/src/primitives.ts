@@ -55,7 +55,7 @@ Uint64.MAX_VALUE = NoImplementation.value<uint64>()
 Uint64.MIN_VALUE = NoImplementation.value<uint64>()
 
 /**
- * An unsigned integer of up to 512 bits
+ * An unsigned integer of up to 32768 bits (4096 bytes). Math on values over 512 bits requires AVM 14 or later
  *
  * Stored as a big-endian variable byte array
  */

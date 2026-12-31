@@ -20,6 +20,11 @@ main_testAsset_route@3:
     txn ApplicationID
     &&
     assert
+    // tests/approvals/asset-proxy.algo.ts:21
+    // log(asset.frozen(Txn.sender))
+    txn Sender
+    // tests/approvals/asset-proxy.algo.ts:5
+    // testAsset(asset: Asset): void {
     txna ApplicationArgs 1
     dup
     len
@@ -117,8 +122,6 @@ main_testAsset_route@3:
     log
     // tests/approvals/asset-proxy.algo.ts:21
     // log(asset.frozen(Txn.sender))
-    txn Sender
-    swap
     asset_holding_get AssetFrozen
     assert // account opted into asset
     itob

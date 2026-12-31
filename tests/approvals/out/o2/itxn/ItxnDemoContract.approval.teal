@@ -131,17 +131,16 @@ main_test5_route@10:
     return
 
 main_test4_route@9:
+    // tests/approvals/itxn.algo.ts:187
+    // const approval2 = Bytes.fromHex('80' + 'FC0f')
+    pushbytes 0x80fc0f
     // tests/approvals/itxn.algo.ts:185
     // const lotsOfBytes = op.bzero(2044)
     pushint 2044
     bzero
-    // tests/approvals/itxn.algo.ts:187
-    // const approval2 = Bytes.fromHex('80' + 'FC0f')
-    pushbytes 0x80fc0f
     // tests/approvals/itxn.algo.ts:187-188
     // const approval2 = Bytes.fromHex('80' + 'FC0f')
     //   .concat(lotsOfBytes)
-    swap
     concat
     // tests/approvals/itxn.algo.ts:189
     // .concat(Bytes.fromHex('48'))
@@ -195,7 +194,6 @@ main_test4_route@9:
     // tests/approvals/itxn.algo.ts:198
     // const app1 = appTxn1.submit()
     itxn_submit
-    itxn NumApprovalProgramPages
     itxn NumClearStateProgramPages
     itxn ExtraProgramPages
     // tests/approvals/itxn.algo.ts:199
@@ -203,9 +201,9 @@ main_test4_route@9:
     intc_3 // 3
     ==
     assert // extra pages = 3
+    itxn NumApprovalProgramPages
     // tests/approvals/itxn.algo.ts:200
     // assert(app1.numApprovalProgramPages === 2, 'approval pages = 2')
-    swap
     pushint 2
     ==
     assert // approval pages = 2

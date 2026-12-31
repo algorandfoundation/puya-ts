@@ -3,7 +3,7 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 1 0 8 2 4096
+    intcblock 1 0 8 2 4096 33000
     bytecblock "BOX_C" "blob" "boxD" "boxA" "b" "boxLarge" "d" "tooManyBools" 0x151f7c75 "manyInts" "42" "0" "Hello" "hello" "boxRef" 0x068101
     b main_block@0
 
@@ -710,22 +710,24 @@ tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBoxes_block@0:
     // tests/approvals/box-proxies.algo.ts:342
     // boxB = Box<arc4.DynamicBytes>({ key: 'b' })
     bytec 4 // "b"
-    // tests/approvals/box-proxies.algo.ts:369
-    // const bValue = clone(this.boxB.value)
-    box_get
-    assert // Box must have value
-    // tests/approvals/box-proxies.algo.ts:342
-    // boxB = Box<arc4.DynamicBytes>({ key: 'b' })
-    bytec 4 // "b"
     // tests/approvals/box-proxies.algo.ts:370
     // assert(this.boxB.value.length === bValue.length, 'direct reference should match copy')
     intc_1 // 0
     intc_3 // 2
     box_extract
     btoi
-    uncover 1
+    // tests/approvals/box-proxies.algo.ts:342
+    // boxB = Box<arc4.DynamicBytes>({ key: 'b' })
+    bytec 4 // "b"
+    // tests/approvals/box-proxies.algo.ts:369-370
+    // const bValue = clone(this.boxB.value)
+    // assert(this.boxB.value.length === bValue.length, 'direct reference should match copy')
     intc_1 // 0
-    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    box_extract
+    btoi
+    // tests/approvals/box-proxies.algo.ts:370
+    // assert(this.boxB.value.length === bValue.length, 'direct reference should match copy')
     ==
     assert // direct reference should match copy
     // tests/approvals/box-proxies.algo.ts:341
@@ -1463,34 +1465,42 @@ tests/approvals/box-proxies.algo.ts::Arc4BoxContract.indirectExtractAndReplace:
     b tests/approvals/box-proxies.algo.ts::Arc4BoxContract.indirectExtractAndReplace_block@0
 
 tests/approvals/box-proxies.algo.ts::Arc4BoxContract.indirectExtractAndReplace_block@0:
+    // tests/approvals/box-proxies.algo.ts:432-433
+    // const large = clone(this.boxLarge.value)
+    // large.e += 1
+    intc_1 // 0
+    intc 4 // 4096
+    +
     // tests/approvals/box-proxies.algo.ts:347
     // boxLarge = Box<LargeStruct>({ key: 'boxLarge' })
     bytec 5 // "boxLarge"
-    // tests/approvals/box-proxies.algo.ts:432
+    // tests/approvals/box-proxies.algo.ts:432-433
     // const large = clone(this.boxLarge.value)
-    box_get
-    assert // Box must have value
+    // large.e += 1
+    uncover 1
+    intc_2 // 8
+    box_extract // on error: index out of bounds
     // tests/approvals/box-proxies.algo.ts:433
     // large.e += 1
-    dup
-    intc 4 // 4096
-    intc_2 // 8
-    extract3
     btoi
     intc_0 // 1
     +
     itob
-    uncover 1
+    // tests/approvals/box-proxies.algo.ts:433-434
+    // large.e += 1
+    // this.boxLarge.value = clone(large)
+    intc_1 // 0
     intc 4 // 4096
-    uncover 2
-    replace3
+    +
     // tests/approvals/box-proxies.algo.ts:347
     // boxLarge = Box<LargeStruct>({ key: 'boxLarge' })
     bytec 5 // "boxLarge"
-    // tests/approvals/box-proxies.algo.ts:434
+    // tests/approvals/box-proxies.algo.ts:433-434
+    // large.e += 1
     // this.boxLarge.value = clone(large)
     uncover 1
-    box_put
+    uncover 2
+    box_replace // on error: index out of bounds
     retsub
 
 
@@ -2010,6 +2020,10 @@ tests/approvals/box-proxies.algo.ts::Arc4BoxContract.setBool_block@0:
     // this.tooManyBools.value[index] = value
     frame_dig -1
     frame_dig -2
+    intc 5 // 33000
+    <
+    assert // index out of bounds
+    frame_dig -2
     intc_2 // 8
     /
     intc_1 // 0
@@ -2077,7 +2091,7 @@ tests/approvals/box-proxies.algo.ts::Arc4BoxContract.sumBools_for_header@1:
     // tests/approvals/box-proxies.algo.ts:513
     // for (const value of this.tooManyBools.value) {
     frame_dig 3
-    pushint 33000
+    intc 5 // 33000
     <
     bz tests/approvals/box-proxies.algo.ts::Arc4BoxContract.sumBools_after_for@8
     b tests/approvals/box-proxies.algo.ts::Arc4BoxContract.sumBools_for_body@2

@@ -19,6 +19,9 @@ main:
     err
 
 main_read_enums_route@5:
+    // tests/approvals/box-enum-contract.algo.ts:14
+    // @arc4.abimethod({ name: 'read_enums' })
+    pushbytes 0x151f7c75
     // tests/approvals/box-enum-contract.algo.ts:16
     // assert(op.Box.get(Bytes('oca'))[0] === op.itob(this.oca.value))
     bytec_0 // "oca"
@@ -48,35 +51,27 @@ main_read_enums_route@5:
     concat
     // tests/approvals/box-enum-contract.algo.ts:14
     // @arc4.abimethod({ name: 'read_enums' })
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     pushint 1
     return
 
 main_store_enums_route@4:
-    // tests/approvals/box-enum-contract.algo.ts:10
-    // this.oca.value = OnCompleteAction.OptIn
-    pushint 1
-    itob
     // tests/approvals/box-enum-contract.algo.ts:5
     // oca = Box<OnCompleteAction>({ key: Bytes('oca') })
     bytec_0 // "oca"
     // tests/approvals/box-enum-contract.algo.ts:10
     // this.oca.value = OnCompleteAction.OptIn
-    swap
-    box_put
-    // tests/approvals/box-enum-contract.algo.ts:11
-    // this.txn.value = TransactionType.ApplicationCall
-    pushint 6
+    pushint 1
     itob
+    box_put
     // tests/approvals/box-enum-contract.algo.ts:6
     // txn = Box<TransactionType>({ key: Bytes('txn') })
     bytec_1 // "txn"
     // tests/approvals/box-enum-contract.algo.ts:11
     // this.txn.value = TransactionType.ApplicationCall
-    swap
+    pushint 6
+    itob
     box_put
     // tests/approvals/box-enum-contract.algo.ts:8
     // @arc4.abimethod({ name: 'store_enums' })

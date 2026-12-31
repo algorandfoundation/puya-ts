@@ -8,7 +8,16 @@ function range(start: number, end: number) {
     .fill(0)
     .map((_, i) => start + i)
 }
-export const ENUMS_TO_EXPOSE = new Set(['EC', 'ECDSA', 'vrf_verify', 'base64', 'Mimc Configurations', 'Poseidon2 Configurations'])
+export const ENUMS_TO_EXPOSE = new Set([
+  'EC',
+  'ECDSA',
+  'vrf_verify',
+  'base64',
+  'Mimc Configurations',
+  'Poseidon2 Configurations',
+  'Falcon Configurations',
+  'ML-DSA Configurations',
+])
 
 const EXCLUDED_OPCODES = new Set([
   // low level flow control
@@ -76,6 +85,7 @@ const EXCLUDED_OPCODES = new Set([
   // Special handling
   'select',
   'setbit',
+  'falcon_verify',
 ])
 
 const OPERATOR_OPCODES = new Set([
@@ -413,7 +423,14 @@ type EnumArgMeta = {
 export type OpOverloadedFunction = {
   type: 'op-overloaded-function'
   minAvmVersion: number
-  signatures: Array<{ immediateArgs: OpArg[]; stackArgs: OpArg[]; returnTypes: AlgoTsType[]; docs: string[] | string }>
+  signatures: Array<{
+    /** Immediate values which are always emitted for this signature and are not exposed as arguments */
+    fixedImmediates?: string[]
+    immediateArgs: OpArg[]
+    stackArgs: OpArg[]
+    returnTypes: AlgoTsType[]
+    docs: string[] | string
+  }>
   name: string
   opCode: string
 }
@@ -704,6 +721,43 @@ export function buildOpModule() {
       },
     ],
     opCode: 'setbit',
+  })
+
+  // Manually handle falcon_verify overloads. Since AVM 14 falcon_verify takes a variant immediate, keep the original
+  // signature (defaulting to FalconDet1024) to remain backwards compatible
+  const falconVerifyDef = langSpec.ops.falcon_verify
+  const falconConfigurationsType = getMappedType('arg_enum', 'Falcon Configurations')
+  const falconVerifyStackArgs = falconVerifyDef.stack_inputs.map((sa) => ({
+    name: camelCase(sa.name),
+    type: getInputTypes(getMappedType(sa.stack_type, null)),
+  }))
+  const falconVerifyReturnTypes = falconVerifyDef.stack_outputs.map((o) => getMappedType(o.stack_type, null))
+  opModule.items.push({
+    type: 'op-overloaded-function',
+    name: 'falconVerify',
+    minAvmVersion: falconVerifyDef.min_avm_version,
+    signatures: [
+      {
+        immediateArgs: [{ name: 'f', type: falconConfigurationsType }],
+        stackArgs: falconVerifyStackArgs,
+        returnTypes: falconVerifyReturnTypes,
+        docs: [...getOpDocs(falconVerifyDef), `Min AVM version: ${falconVerifyDef.min_avm_version} (FalconDet512 requires AVM 14)`],
+      },
+      {
+        fixedImmediates: ['FalconDet1024'],
+        immediateArgs: [],
+        // FalconDet1024 pubkeys are always 1793 bytes
+        stackArgs: falconVerifyStackArgs.map((sa) => (sa.name === 'c' ? { ...sa, type: getInputTypes(new BytesAlgoTsType(1793)) } : sa)),
+        returnTypes: falconVerifyReturnTypes,
+        docs: [
+          'for (data A, deterministic Falcon-1024 compressed-format signature B, pubkey C) verify the signature of data against the pubkey => {0 or 1}',
+          'Equivalent to calling falconVerify with FalconConfigurations.FalconDet1024',
+          `@see Native TEAL opcode: [\`falcon_verify\`](https://dev.algorand.co/reference/algorand-teal/opcodes#falcon_verify)`,
+          `Min AVM version: ${falconVerifyDef.min_avm_version}`,
+        ],
+      },
+    ],
+    opCode: 'falcon_verify',
   })
 
   return opModule

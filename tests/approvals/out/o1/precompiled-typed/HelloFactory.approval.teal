@@ -949,8 +949,7 @@ test_call_contract_with_reference_types:
     // args: [Global.currentApplicationId, Txn.sender, asset],
     global CurrentApplicationID
     itob
-    txn Sender
-    dig 2
+    dig 1
     itob
     // tests/approvals/precompiled-typed.algo.ts:170-173
     // const result = compiled.call.receivesReferenceTypes({
@@ -959,15 +958,22 @@ test_call_contract_with_reference_types:
     // })
     intc_0 // 0
     itxn_field OnCompletion
-    uncover 4
+    uncover 3
     itxn_field ApplicationID
     pushbytes 0x66698d18 // method "receivesReferenceTypes(uint64,address,uint64)void"
     itxn_field ApplicationArgs
-    uncover 2
-    itxn_field ApplicationArgs
     swap
     itxn_field ApplicationArgs
+    // tests/approvals/precompiled-typed.algo.ts:171
+    // args: [Global.currentApplicationId, Txn.sender, asset],
+    txn Sender
     itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // tests/approvals/precompiled-typed.algo.ts:170-173
+    // const result = compiled.call.receivesReferenceTypes({
+    //   args: [Global.currentApplicationId, Txn.sender, asset],
+    //   appId,
+    // })
     intc_1 // appl
     itxn_field TypeEnum
     intc_0 // 0

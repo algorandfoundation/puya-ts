@@ -111,19 +111,17 @@ main_bool_merge@11:
     assert
     // tests/approvals/box-proxies.algo.ts:38
     // assert(boxA.get({ default: defaultVal }) === box.get({ default: defaultVal }))
+    pushbytes "O"
     bytec_2 // "A"
     box_get
-    pushbytes "O"
-    cover 2
     select
+    pushbytes "O"
     // tests/approvals/box-proxies.algo.ts:106
     // boxOne = Box<string>({ key: 'one' })
     bytec_0 // "one"
     // tests/approvals/box-proxies.algo.ts:38
     // assert(boxA.get({ default: defaultVal }) === box.get({ default: defaultVal }))
     box_get
-    pushbytes "O"
-    cover 2
     select
     ==
     assert
@@ -202,15 +200,11 @@ main_bool_merge@11:
     assert // delete failed
     // tests/approvals/box-proxies.algo.ts:69
     // assert(box(`${key}x`).get({ default: Bytes('b') }) === boxMap(`${key}x`).get({ default: Bytes('b') }))
-    pushbytes "twowhat?x"
+    pushbytess "b" "twowhat?x"
     box_get
-    pushbytes "b"
-    cover 2
     select
-    pushbytes "what?x"
+    pushbytess "b" "what?x"
     box_get
-    pushbytes "b"
-    cover 2
     select
     ==
     assert

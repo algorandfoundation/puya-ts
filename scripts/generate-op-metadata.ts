@@ -163,6 +163,9 @@ export type IntrinsicOpGrouping = {
         yield signature.stackArgs.map((a) => `'${a.name}'`).join(', ')
         yield '],'
         yield 'immediateArgs: ['
+        for (const fixedImmediate of signature.fixedImmediates ?? []) {
+          yield `'${fixedImmediate}',`
+        }
         for (const ia of signature.immediateArgs) {
           yield `{ name: '${ia.name}', ptypes: [${Array.from(algoTsToPType(ia.type)).join(', ')}] },`
         }

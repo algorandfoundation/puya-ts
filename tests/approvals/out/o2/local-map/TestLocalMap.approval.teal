@@ -124,6 +124,12 @@ main_testKeyPrefix_route@11:
 main_hasValue_route@10:
     // tests/approvals/local-map.algo.ts:36
     // hasValue(key: string): boolean {
+    pushbytes 0x151f7c75
+    // tests/approvals/local-map.algo.ts:6
+    // uintMap = LocalMap<string, uint64>()
+    bytec_0 // "uintMap"
+    // tests/approvals/local-map.algo.ts:36
+    // hasValue(key: string): boolean {
     txna ApplicationArgs 1
     dup
     intc_0 // 0
@@ -137,8 +143,6 @@ main_hasValue_route@10:
     extract 2 0
     // tests/approvals/local-map.algo.ts:6
     // uintMap = LocalMap<string, uint64>()
-    bytec_0 // "uintMap"
-    swap
     concat
     // tests/approvals/local-map.algo.ts:37
     // return this.uintMap(key, Txn.sender).hasValue
@@ -153,14 +157,15 @@ main_hasValue_route@10:
     intc_0 // 0
     uncover 2
     setbit
-    pushbytes 0x151f7c75
-    swap
     concat
     log
     intc_2 // 1
     return
 
 main_deleteValue_route@9:
+    // tests/approvals/local-map.algo.ts:6
+    // uintMap = LocalMap<string, uint64>()
+    bytec_0 // "uintMap"
     // tests/approvals/local-map.algo.ts:29
     // deleteValue(key: string) {
     txna ApplicationArgs 1
@@ -176,8 +181,6 @@ main_deleteValue_route@9:
     extract 2 0
     // tests/approvals/local-map.algo.ts:6
     // uintMap = LocalMap<string, uint64>()
-    bytec_0 // "uintMap"
-    swap
     concat
     // tests/approvals/local-map.algo.ts:30
     // this.uintMap(key, Txn.sender).value = 123
